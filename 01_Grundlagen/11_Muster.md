@@ -95,3 +95,14 @@ is not <bool>
 ```
 
 Für die Typprüfung und die anschließende Typverengung gelten die Regeln aus [Abschnitt 1.6](./06_Typensystem.md).
+
+### 1.11.2.7 Regex-Muster
+
+Regex-Muster prüfen Zeichenketten anhand eines regulären Ausdrucks. Dafür wird die in [Abschnitt 2.8](../02_Datenstrukturen/08_Regex.md) definierte Syntax für reguläre Ausdrücke verwendet.
+
+```pulsar
+r"\d+"g
+r"(.+)-([^abc]+)$"i
+```
+
+Die Prüfung erfolgt anhand des jeweiligen regulären Ausdrucks und seiner Flags.
