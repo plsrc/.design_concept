@@ -106,3 +106,15 @@ r"(.+)-([^abc]+)$"i
 ```
 
 Die Prüfung erfolgt anhand des jeweiligen regulären Ausdrucks und seiner Flags.
+
+### 1.11.2.8 Tupelmuster
+
+Tupelmuster prüfen die Struktur und die einzelnen Positionen eines Tupels. Die Positionen werden durch Kommata getrennt und können jeweils eigene Muster enthalten.
+
+```pulsar
+( 0, 0 )
+( 0, > 0 )
+( is <int>, is <string> )
+```
+
+Tupelmuster können beliebig verschachtelt werden. Die einzelnen Positionen können wiederum einfache, logische oder strukturelle Muster enthalten. Vgl. [Abschnitt 2.5](../02_Datenstrukturen/05_Tupel.md) zur Syntax und Verwendung von Tupeln.
