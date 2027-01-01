@@ -86,3 +86,19 @@ a : .5
 b : 1.
 c : -.25
 ```
+
+## 1.7.5 Exponentialschreibweise
+
+Dezimale Fließkommazahlen können in Exponentialschreibweise angegeben werden. Dabei wird der Exponent durch `e` eingeleitet.
+
+Der Exponent kann ein optionales positives oder negatives Vorzeichen enthalten. Die Mantisse kann sowohl mit als auch ohne Dezimalpunkt angegeben werden.
+
+```pulsar
+a : 1e10
+b : 1.5e10
+c : 2.5e-3
+d : 6.02214076e23
+e : 1E+6
+```
+
+Die Exponentialschreibweise ist uneingeschränkt zulässig und eignet sich insbesondere zur Darstellung sehr großer oder sehr kleiner Zahlen.
