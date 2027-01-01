@@ -317,3 +317,7 @@ Für assoziative und eindeutige Sammlungen sieht Pulsar folgende Typen vor, die 
 
 - `map<K, V>` – Sammlung von Schlüssel-Wert-Paaren mit festgelegten Schlüssel- und Werttypen.
 - `set<T>` – Sammlung eindeutiger Werte eines einheitlichen Typs.
+
+### 1.6.11.3 Objekttypen
+
+`obj<{...}>` ist ein strukturierter Typ mit benannten Eigenschaften und jeweils festgelegten Typen. Details in [Abschnitt 2.6](../02_Datenstrukturen/06_Objekte.md).
