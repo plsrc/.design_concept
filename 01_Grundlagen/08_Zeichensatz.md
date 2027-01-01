@@ -44,3 +44,11 @@ Die grundlegenden String-Operationen orientieren sich an dieser Sequenz:
 Die konkrete interne Repräsentation und Verarbeitung von Strings bleibt implementierungsabhängig. Das beobachtbare Verhalten muss jedoch der beschriebenen Sequenzsemantik entsprechen.
 
 Die Anzahl der `<char>`-Werte entspricht nicht zwangsläufig der Anzahl der UTF-8-Bytes oder der Anzahl der wahrgenommenen Zeichen (Graphemcluster).
+
+## 1.8.5 Unicode-Normalisierung
+
+Pulsar führt keine automatische Unicode-Normalisierung durch.
+
+Die ursprüngliche Codepointfolge eines Strings bleibt unverändert erhalten. Auch dann, wenn unterschiedliche Codepointfolgen bei der Darstellung identisch oder nahezu identisch erscheinen.
+
+Die verschiedenen Unicode-Normalisierungsformen NFC, NFD, NFKC und NFKD können ausdrücklich über Funktionen der Standardbibliothek angewendet werden.
