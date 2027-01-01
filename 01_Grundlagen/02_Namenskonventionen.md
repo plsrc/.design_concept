@@ -59,7 +59,7 @@ Die Liste der reservierten Schlüsselwörter kann im Zuge der Sprachentwicklung 
 
 ## 1.2.4 Namensklassen
 
-Pulsar unterscheidet anhand der Schreibweise zwischen zwei Namensklassen für Variablenbindungen. Die Zuordnung zu einer Namensklasse bestimmt, ob eine Variablenbindung nach ihrer Definition erneut zugewiesen werden kann.
+Pulsar unterscheidet anhand der Schreibweise zwischen zwei Namensklassen für [Variablenbindungen](../03_Funktionen/02_Variablen.md). Die Zuordnung zu einer Namensklasse bestimmt, ob eine Variablenbindung nach ihrer Definition erneut zugewiesen werden kann.
 
 ### 1.2.4.1 Konstanten-Namensklasse
 
@@ -78,7 +78,7 @@ _INTERNAL_CACHE : []
 
 Variablenbindungen dieser Namensklasse sind unveränderlich. Eine erneute Zuweisung nach der Definition ist nicht zulässig.
 
-Die Unveränderlichkeit betrifft ausschließlich die Variablenbindung selbst. Die darüber gebundenen Werte werden dadurch nicht automatisch unveränderlich. Eigenschaften von Objekten und Elemente von Arrays bleiben grundsätzlich veränderlich.
+Die Unveränderlichkeit betrifft ausschließlich die Variablenbindung selbst. Die darüber gebundenen Werte werden dadurch nicht automatisch unveränderlich. Eigenschaften von [Objekten](../02_Datenstrukturen/06_Objekte.md) und Elemente von [Arrays](../02_Datenstrukturen/04_Arrays.md) bleiben grundsätzlich veränderlich.
 
 Diese Schreibweise darf ausdrücklich nur in Verbindung mit Konstanten genutzt werden.
 
@@ -106,13 +106,13 @@ Nicht-variable Definitionen müssen Namen aus der gewöhnlichen Namensklasse ver
 
 Dies betrifft insbesondere:
 
-- Funktionen
+- [Funktionen](../03_Funktionen/03_Funktionen.md)
 - Methoden
-- Namensräume
-- Dateimodule
-- Typen
-- Klassen
-- Enums
+- [Namensräume](../05_Erweitert/01_Namensräume.md)
+- [Dateimodule](../06_Umgebung/03_Dateimodule.md)
+- [Typen](../05_Erweitert/10_Typensystem.md)
+- [Klassen](../03_Funktionen/07_OOP.md)
+- [Enums](../02_Datenstrukturen/10_Enums.md)
 
 Beispiele:
 
