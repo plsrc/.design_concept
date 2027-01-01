@@ -201,3 +201,18 @@ x : 3.14
 Der deklarierte Typ bleibt auch bei einer Zuweisung unverändert. Eine Zuweisung eines Wertes aus einem anderen Bestandteil der Union ändert lediglich den enthaltenen Wert.
 
 Die Verwendung eines Union-Wertes richtet sich nach den Operationen, die für seinen jeweils möglichen Typ zulässig sind. Ist eine Operation nicht für alle möglichen Typen gültig, muss der tatsächliche Typ zunächst durch [Type Narrowing]() eingegrenzt werden.
+
+## 1.6.6 Optionale Typen
+
+Ein Fragezeichen `?` am Ende einer Typangabe erweitert den angegebenen Typ um `null` und `undefined`.
+
+Die Schreibweise ist eine Kurzform für einen entsprechenden Union-Typ.
+
+```pulsar
+<int?>       -- Entspricht <int|null|undefined>
+<int|float?> -- Entspricht <int|float|null|undefined>
+```
+
+Das Fragezeichen muss sich auf mindestens einen konkreten Typ beziehen. Eine alleinstehende Angabe `<?>` ist unzulässig.
+
+Die optionale Erweiterung betrifft ausschließlich die Menge der zulässigen Werte. Sie verändert nicht den Initialisierungszustand einer Variablen.
