@@ -331,3 +331,11 @@ Tensoren werden in Pulsar nativ unterstützt, ihre Typen werden in [Abschnitt 2.
 - `matrix<T>` – zweidimensionale Ausprägung eines Tensors.
 
 `vector<T>` und `matrix<T>` sind spezialisierte Formen von `tensor<T>` und keine unabhängigen Typfamilien.
+
+## 1.6.12 Besondere Typen
+
+Pulsar stellt neben den allgemeinen primitiven und komplexen Typen weitere native Typen für spezielle Aufgabenbereiche bereit. Diese besitzen eigene Sprach- und Laufzeitunterstützung und sind nicht lediglich durch Bibliotheken definierte Datentypen.
+
+- `regex` – Typ zur Darstellung und Verarbeitung regulärer Ausdrücke, vgl. [2.8 Reguläre Ausdrücke](../02_Datenstrukturen/08_Regex.md).
+- `process` – Typ zur Repräsentation und Verwaltung von Prozessen. Er bildet insbesondere die Grundlage für das Starten und Verwalten von Subprozessen und unterstützt damit die Parallelitätskonzepte der Sprache. Details im Zusammenhang mit [Nebenläufigkeit](../05_Erweitert/05_Nebenläufigkeit.md) und [Runtime](../05_Erweitert/08_Runtime.md).
+- `buf` – Typ zur Darstellung und Verarbeitung von Byte-Puffern, vgl. [2.9 Byte-Puffer](../02_Datenstrukturen/09_Puffer.md).
