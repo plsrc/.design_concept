@@ -223,3 +223,39 @@ Die Schreibweise ist für sämtliche Importquellen zulässig. Sie unterliegt den
 Da ein globaler Import zahlreiche Namen im TL-Scope reservieren kann, ist seine Verwendung mit [besonderer Sorgfalt](../01_Grundlagen/13_Codeformatierung.md) abzuwägen. Insbesondere können zusätzliche Exporte eines importierten Moduls bei späteren Änderungen zu Namenskollisionen führen.
 
 Der Compiler kann deshalb einen Hinweis auf mögliche Wartbarkeitsprobleme und die Risiken eines globalen Imports ausgeben. Ein solcher Hinweis verhindert die Kompilierung nicht.
+
+## 6.2.6 Explizite Elementimporte
+
+Neben dem Import eines vollständigen Moduls können einzelne exportierte Definitionen unmittelbar importiert werden.
+
+Dazu werden die gewünschten Bezeichner innerhalb geschweifter Klammern angegeben. Mehrere Definitionen werden durch Kommata voneinander getrennt.
+
+```pulsar
+import lib.io.{print}
+import lib.fs.{read, write}
+import http.{fetch}
+```
+
+Bei dieser Schreibweise werden ausschließlich die ausdrücklich angegebenen Definitionen unter ihren jeweiligen Namen im TL-Scope reserviert. Der Name des übergeordneten Moduls wird nicht zusätzlich eingebunden.
+
+Ein Alias kann für jedes importierte Element unabhängig angegeben werden:
+
+```pulsar
+import lib.io.{print as out}
+
+out( 42 )
+```
+
+Die Regeln zur Namensauflösung und zu Namenskollisionen gelten auch für Elementimporte uneingeschränkt.
+
+Ein Alias für die gesamte Elementimportliste ist nicht vorgesehen. Folgende Schreibweise ist deshalb unzulässig:
+
+```pulsar
+import http.{fetch} as x
+```
+
+Der Alias muss unmittelbar innerhalb der Importliste dem jeweiligen Bezeichner zugeordnet werden:
+
+```pulsar
+import http.{fetch as x}
+```
