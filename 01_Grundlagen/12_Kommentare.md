@@ -411,3 +411,11 @@ Mehrfach verwendbar sind insbesondere `@see`, `@link`, `@throws`, `@example`, `@
 Metadaten wie `@author`, `@version`, `@since`, `@copyright` und `@license` sind grundsätzlich einmal pro Kommentarblock vorgesehen. `@deprecated` ist ebenfalls einmal pro Definition vorgesehen.
 
 Die Dokumentation muss nicht bzw. nicht vollständig sein. Es ist beispielsweise zulässig, nur ein einzelnes Argument, eine bestimmte Property oder einen Teil des Rückgabewerts zu beschreiben. Fehlende Dokumentation ist kein Fehler.
+
+## 1.12.6 Umgang mit ungültigen und unbekannten Direktiven
+
+Unbekannte oder syntaktisch ungültige Dokumentationsdirektiven erzeugen eine Warnung. Sie stellen keinen Fehler des Programmquellcodes dar und verhindern dessen Kompilierung nicht.
+
+Unbekannte Direktiven können von Werkzeugen, die ausschließlich die offizielle Sprachreferenz unterstützen, nicht ausgewertet werden.
+
+Die genaue Behandlung und Darstellung solcher Warnungen bleibt den jeweiligen Entwicklungswerkzeugen überlassen.
