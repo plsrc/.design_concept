@@ -159,3 +159,13 @@ Der Typ `undefined` kann ausdrücklich angegeben und als Bestandteil eines ander
 Unabhängig davon kennzeichnet `undefined` den anfänglichen Initialisierungszustand einer Variablen, solange noch kein Initialisierungswert zugewiesen wurde. Dieser Zustand ist vom deklarierten Typ der Variablen unabhängig.
 
 Eine noch nicht initialisierte Variable darf nicht wie eine regulär initialisierte Variable verwendet werden. Der Compiler muss eine Verwendung verhindern, wenn der nicht initialisierte Zustand zur Compilezeit feststeht.
+
+### 1.6.4.7 Unbekannter Typ
+
+`unknown` repräsentiert einen Wert, dessen konkreter Typ erst zur Laufzeit bekannt ist.
+
+Es ist der oberste Typ des Typsystems und kann Werte beliebiger anderer Typen aufnehmen, einschließlich `null`, `void` und `undefined`.
+
+Ein Wert vom Typ `unknown` darf nicht unmittelbar wie ein Wert eines konkreten Typs verwendet oder diesem zugewiesen werden. Vor einer solchen Verwendung muss sein tatsächlicher Typ durch Type Narrowing eingegrenzt werden.
+
+[Type Narrowing]() ist Bestandteil der nativen Sprachsemantik.
