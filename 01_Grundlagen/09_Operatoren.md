@@ -31,3 +31,16 @@ Das unäre Plus und Minus sind eigenständige Präfixoperatoren.
 | `-a` | Kehrt das Vorzeichen des Operanden um |
 
 Vorzeichen sind keine Bestandteile numerischer Literale, sondern werden durch die entsprechenden unären Operatoren gebildet.
+
+### 1.9.1.3 Inkrement- und Dekrementoperatoren
+
+Die Operatoren verändern den Wert ihres Operanden um eins.
+
+| Typ | Operator | Beschreibung |
+|---|:-:|---|
+| Post-Inkrement | `a++` | Erhöht den Wert von `a` um eins und liefert den vorherigen Wert von `a`. |
+| Post-Dekrement | `a--` | Verringert den Wert von `a` um eins und liefert den vorherigen Wert von `a`. |
+| Prä-Inkrement | `++a` | Erhöht den Wert von `a` um eins und liefert den neuen Wert von `a`. |
+| Prä-Dekrement | `--a` | Verringert den Wert von `a` um eins und liefert den neuen Wert von `a`. |
+
+Präfix- und Postfixvarianten folgen der klassischen Semantik.
