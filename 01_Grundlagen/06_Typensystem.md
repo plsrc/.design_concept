@@ -226,3 +226,34 @@ Dies ist insbesondere bei Vererbung relevant, da `this` den konkreten Typ der In
 `this` ist ausschließlich innerhalb eines gültigen Instanzkontexts verfügbar. Außerhalb dieses Kontexts ist die Verwendung unzulässig.
 
 vgl. [3.7 Objektorientierte Programmierung](../03_Funktionen/07_OOP.md)
+
+## 1.6.8 Type Narrowing
+
+Type Narrowing bezeichnet die kontextabhängige Verengung eines bestehenden Typs anhand einer Typprüfung. Der deklarierte Typ einer Variablen bleibt dabei unverändert. Lediglich der für den jeweiligen Kontext bekannte mögliche Typ wird eingeschränkt.
+
+Für explizite Typprüfungen stehen `is` und `is not` zur Verfügung. Beide Ausdrücke liefern einen booleschen Wert.
+
+```pulsar
+value <int|string>
+
+if value is <int> :
+  -- value ist hier int
+else :
+  -- value ist hier string
+```
+
+Auch mehrere Typen können gleichzeitig geprüft werden:
+
+```pulsar
+x <char|string|bool|int>
+
+if x is <char|string> :
+  -- x ist hier char|string
+
+if x is not <int> :
+  -- x ist hier char|string|bool
+```
+
+Ergibt eine Typenverengung keinen möglichen Typ, entspricht das Ergebnis `never`.
+
+Type Narrowing kann unter anderem innerhalb von `if/else`, `switch` und `match` genutzt werden.
