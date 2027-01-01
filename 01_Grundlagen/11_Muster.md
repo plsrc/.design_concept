@@ -143,3 +143,15 @@ Das erste Element muss den Wert `5` besitzen. Das zweite Element wird nicht gepr
 Die Positionsangaben können auch innerhalb verschachtelter Strukturen verwendet werden. Die Syntax gilt gleichermaßen für Tensoren.
 
 Details zu Arrays in [Abschnitt 2.4](../02_Datenstrukturen/04_Arrays.md) und Tensoren in [Abschnitt 2.7](../02_Datenstrukturen/07_Tensoren.md).
+
+### 1.11.2.10 Restoperator
+
+Der Restoperator `...` kann innerhalb von Array- und Tensormustern am Ende verwendet werden. Er erfasst die verbleibenden Elemente, ohne diese auf weitere Bedingungen zu prüfen.
+
+```pulsar
+[ 5, > 0, ... ]
+```
+
+Die ersten beiden Elemente werden geprüft. Alle weiteren Elemente werden durch `...` erfasst und bleiben ungeprüft.
+
+Der Restoperator ist optional. Ohne ihn muss die Anzahl der Elemente exakt mit dem angegebenen Muster übereinstimmen.
