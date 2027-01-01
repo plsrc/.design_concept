@@ -183,3 +183,21 @@ Beispiel:
 ```pulsar
 error ( message <string> ) <never> : throw message
 ```
+
+## 1.6.5 Union-Typen
+
+Ein Union-Typ fasst mehrere mögliche Typen zu einem gemeinsamen Typ zusammen. Die einzelnen Bestandteile werden durch `|` getrennt.
+
+Ein Wert kann einem Union-Typ zugewiesen werden, wenn sein tatsächlicher Typ mit mindestens einem Bestandteil der Union kompatibel ist.
+
+Beispiel:
+
+```pulsar
+x <int|float>
+x : 42
+x : 3.14
+```
+
+Der deklarierte Typ bleibt auch bei einer Zuweisung unverändert. Eine Zuweisung eines Wertes aus einem anderen Bestandteil der Union ändert lediglich den enthaltenen Wert.
+
+Die Verwendung eines Union-Wertes richtet sich nach den Operationen, die für seinen jeweils möglichen Typ zulässig sind. Ist eine Operation nicht für alle möglichen Typen gültig, muss der tatsächliche Typ zunächst durch [Type Narrowing]() eingegrenzt werden.
