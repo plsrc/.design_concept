@@ -302,3 +302,15 @@ Präfixoperatoren werden entsprechend ihrer Verschachtelung von rechts nach link
 Die Gruppierung legt nicht die tatsächliche Auswertungsreihenfolge fest. Diese richtet sich nach [Abschnitt 1.9.4]() und den jeweiligen Sonderregeln.
 
 Verkettete Vergleichsoperatoren bilden eine Ausnahme. Sie werden als zusammenhängende Vergleichskette behandelt und nicht entsprechend einer gewöhnlichen binären Assoziativität gruppiert.
+
+## 1.9.4 Auswertungsreihenfolge
+
+Operanden werden grundsätzlich von links nach rechts ausgewertet.
+
+Bei binären Operatoren wird somit zuerst der linke und anschließend der rechte Operand ausgewertet.
+
+Die durch Priorität und Klammerung festgelegte Gruppierung bleibt davon unberührt. Die Auswertungsreihenfolge bestimmt lediglich, wann die einzelnen Operanden ausgewertet werden.
+
+Operatoren mit bedingter oder kurzschließender Auswertung folgen den dafür festgelegten Sonderregeln.
+
+vgl. [Auswertung von Ausdrücken](../03_Funktionen/01_Auswertung.md)
