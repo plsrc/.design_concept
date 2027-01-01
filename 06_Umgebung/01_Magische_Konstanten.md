@@ -101,3 +101,15 @@ Die konkrete Struktur und die verfügbaren Eigenschaften des Objekts werden in [
 `__endian__` bezeichnet die Byte-Reihenfolge des Systems. Die möglichen Werte sind `little` und `big`.
 
 `__ptrbits__` gibt die Breite eines gewöhnlichen Datenpointers der verwendeten ABI in Bit an. Der Wert beschreibt die Pointerbreite des tatsächlich ausgeführten Programms und nicht lediglich die theoretische Adressbreite des Prozessors.
+
+## 6.1.8 Projekt- und Runtime-Informationen
+
+`__env__` stellt die über die Präambeldeklaration `#env` festgelegte Runtime-Konfiguration als unveränderliches Objekt bereit. Die enthaltenen Werte behalten ihre jeweiligen Datentypen. Betriebssystem-Umgebungsvariablen sind davon unabhängig und nicht Bestandteil dieser Konstante, siehe [Abschnitt 6.4](./04_Programmausführung.md).
+
+`__cfg__` stellt die aufgelösten Konfigurationsinhalte des Programms bereit. Dazu gehören die durch das Konfigurationssystem ermittelten und zusammengeführten Konfigurationswerte. Einzelheiten zur Konfigurationsauflösung sind in [Abschnitt 6.5](./05_Konfiguration.md) festgelegt.
+
+`__pkg__` enthält das Manifest des aktuellen Pakets als unveränderliches Objekt. Die Struktur und die Bedeutung der Manifestinhalte richten sich nach den [Regeln der Paketverwaltung](../07_Ökosystem/05_Paketverwaltung.md).
+
+`__meta__` stellt übergreifende Metainformationen über das aktuelle Projekt, installierte Pakete und die Runtime bereit. Dadurch können beispielsweise Informationen über installierte Pakete und deren Versionen abgerufen werden, ohne die jeweiligen Pakete selbst importieren zu müssen.
+
+Die Struktur und der Umfang der bereitgestellten Metadaten werden im Zusammenhang mit der [Paketverwaltung](../07_Ökosystem/05_Paketverwaltung.md) und der [Runtime](./04_Programmausführung.md) festgelegt.
