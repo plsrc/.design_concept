@@ -169,3 +169,27 @@ DatabaseConnection
 ```
 
 Ein führender Unterstrich kann auch bei diesen Bezeichnern verwendet werden, um einen internen Namen zu kennzeichnen.
+
+## 1.2.8 Lesbarkeit und Sprache der Bezeichner
+
+Bezeichner sollten aussagekräftig und gut lesbar, gleichzeitig aber möglichst kurz gehalten werden. Übermäßig lange Namen ohne zusätzlichen Informationswert sollten vermieden werden.
+
+Beispielsweise ist:
+
+```text
+user_name
+```
+
+einem unnötig langen Namen wie:
+
+```text
+dies_ist_kein_besonders_guter_name_einer_variable
+```
+
+vorzuziehen.
+
+In geeigneten Kontexten sind kurze Bezeichner wie `i`, `j`, `k` oder `x` längeren Namen vorzuziehen. Dies gilt beispielsweise für Schleifenvariablen oder interne Zähler.
+
+Bezeichner sollten nach Möglichkeit in englischer Sprache gewählt werden. Dies gilt gleichermaßen für [Datei- und Verzeichnisnamen](./03_Projektstruktur.md) sowie für Variablen, Funktionen, Namensräume, Typen, `def`-Definitionen und Konstanten.
+
+Insbesondere bei veröffentlichtem Code sollte eine einheitliche englische Benennung angestrebt werden, um die internationale Verständlichkeit und Zugänglichkeit zu verbessern.
