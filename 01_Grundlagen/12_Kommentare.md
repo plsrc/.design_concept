@@ -187,3 +187,54 @@ add <T extends int|float> ( a <T>, b <T> ) <T> : a + b
 Die Typangabe kann gegenüber der tatsächlichen Constraint-Deklaration vereinfacht sein. Die dokumentierten Typen müssen jedoch mit den tatsächlichen Einschränkungen übereinstimmen. Eine entsprechende Konsistenzprüfung kann beispielsweise durch einen Linter erfolgen.
 
 Die Direktive kann für unterschiedliche generische Parameter jeweils einmal verwendet werden.
+
+### 1.12.3.3 Argumente und Eigenschaften
+
+**`@arg`**
+
+```pulsar
+-- @arg name [<type>] [default] [description]
+```
+
+Dokumentiert ein Funktionsargument oder einen Bestandteil eines Arguments.
+
+Die Bestandteile sind:
+
+- `name`: Name beziehungsweise Pfad des Arguments.
+- `<type>`: optionale Typangabe.
+- `default`: optionaler Standardwert in der Schreibweise `[=value]`.
+- `description`: optionale Beschreibung.
+
+Beispiel:
+
+```pulsar
+-- @arg user <User> Der Benutzer
+-- @arg user.name <string> Vollständiger Name
+-- @arg user.age <int> Alter
+createUser ( user <User> ) : ...
+```
+
+Die Pfadangabe unterstützt verschachtelte Properties, Array- und Tupelindizes sowie beliebige Kombinationen daraus.
+
+Beispiele:
+
+```pulsar
+-- @arg lines[0] <int> Die erste Zeile
+-- @arg lines[3].name <string> Namensfeld der vierten Zeile
+
+-- @arg users <arr<User>> Ein Array von Users
+-- @arg users[] Ein einzelner User
+-- @arg users[].name Der Name eines Users
+-- @arg users[0].name Der Name des ersten Users
+
+-- @arg users[].addresses[] <Address> Eine Adresse eines beliebigen Users
+-- @arg users[].addresses[].city <string> Stadt der Adresse
+```
+
+Ein leerer Index `[]` bezeichnet ein beliebiges Element einer Sammlung. Ein numerischer Index bezeichnet ein konkretes Element.
+
+Auch optionale Argumente und Properties können über die Pfadnotation dokumentiert werden:
+
+```pulsar
+-- @arg a? <int> [=5] Anzahl der Loops
+```
