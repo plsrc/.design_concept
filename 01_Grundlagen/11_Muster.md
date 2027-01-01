@@ -13,3 +13,20 @@ Die einzelnen Musterarten können miteinander kombiniert werden. Für logische V
 Muster selbst legen weder den [Kontrollfluss](../04_Kontrollfluss/01_Kontrollfluss.md) noch die Ausführung nach einer erfolgreichen Prüfung fest. Das jeweilige Sprachkonstrukt bestimmt, wie ein Muster verwendet und auf ein erfolgreiches oder erfolgloses Ergebnis reagiert wird.
 
 Werte können im Rahmen der Prüfung außerdem durch Blöcke an Namen gebunden werden. Diese Bindung ist keine eigene Musterart, sondern folgt den allgemeinen [Blockregeln aus Abschnitt 1.4](./04_Blöcke_und_Zeilen.md).
+
+## 1.11.2 Musterarten
+
+Die folgenden Musterarten stehen als allgemeine Sprachfunktion zur Verfügung. Sie können einzeln oder in Kombination verwendet werden.
+
+### 1.11.2.1 Wert- und Konstantenmuster
+
+Wertmuster vergleichen den geprüften Wert mit einem konkreten Wert. Dafür können [Literale und Konstanten](../02_Datenstrukturen/01_Primitive.md) verwendet werden.
+
+```pulsar
+0
+42
+"Hallo"
+true
+```
+
+Für den Vergleich gelten die allgemeinen Regeln der Gleichheitsprüfung.
