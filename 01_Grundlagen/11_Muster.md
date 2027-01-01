@@ -54,3 +54,20 @@ Vergleichsmuster ermöglichen die Prüfung anhand relationaler Vergleichsoperato
 ```
 
 Es gelten die allgemeinen [Regeln für Vergleichsoperatoren](./09_Operatoren.md#1916-vergleichsoperatoren). Auch verkettete Vergleiche sind zulässig.
+
+### 1.11.2.4 Mitgliedschaftsmuster
+
+Mitgliedschaftsmuster prüfen mithilfe der Operatoren `in` und `not in`, ob ein Wert in einer zusammengesetzten Datenstruktur enthalten ist.
+
+Bei [Tupeln](../02_Datenstrukturen/05_Tupel.md), [Tensoren](../02_Datenstrukturen/07_Tensoren.md), [Arrays und Sets](../02_Datenstrukturen/04_Arrays.md) wird die Mitgliedschaft anhand der enthaltenen Elemente geprüft. Bei [Objekten](../02_Datenstrukturen/06_Objekte.md) und Maps wird geprüft, ob ein bestimmter Schlüssel vorhanden ist.
+
+```pulsar
+in ( 1, 2, 3 )
+in [ 1, 2, 3 ]
+in { name = "Peter", age = 42 }
+in map
+in set
+not in [ 0, 1, 2 ]
+```
+
+Für die Mitgliedschaftsprüfung gelten die allgemeinen [Regeln der Operatoren `in` und `not in`](./09_Operatoren.md#1917-zugehörigkeits--und-typprüfungsoperatoren).
