@@ -259,3 +259,15 @@ Der Alias muss unmittelbar innerhalb der Importliste dem jeweiligen Bezeichner z
 ```pulsar
 import http.{fetch as x}
 ```
+
+### 6.2.6.1 Umfang von Importen
+
+Standardmäßig sollte möglichst nur das importiert werden, was tatsächlich benötigt wird. Explizite Elementimporte ermöglichen eine genaue Angabe der benötigten Definitionen und machen Abhängigkeiten unmittelbar sichtbar.
+
+Pulsar unterstützt grundsätzlich Tree Shaking für Standardbibliotheken, installierte Pakete und projektinterne Module. Der Compiler erkennt nicht benötigte Bestandteile und kann diese bei der Kompilierung entfernen.
+
+Auch vollständige Modulimporte bleiben zulässig. Sie sollten jedoch möglichst vermieden werden, wenn tatsächlich nur einzelne Definitionen benötigt werden.
+
+Der Compiler kann einen Hinweis ausgeben, wenn beispielsweise aus einem Modul mit 300 exportierten Definitionen lediglich eine Hand voll Definition verwendet wird. Der Hinweis soll zur Verwendung eines gezielteren Elementimports anregen.
+
+Tree Shaking bleibt unabhängig von der gewählten Importform möglich. Auch ein vollständiger Modulimport oder ein globaler Import verhindert die Erkennung und Entfernung nicht benötigter Bestandteile nicht.
