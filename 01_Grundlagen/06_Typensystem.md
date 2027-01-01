@@ -302,3 +302,11 @@ Im Gegensatz zur Typenverengung bestätigt eine Type Assertion den Typ des zurü
 Neben den primitiven Typen unterstützt Pulsar native komplexe Typen. Sie ermöglichen die Darstellung strukturierter Daten und verschiedener Arten von Sammlungen, ohne dafür auf externe Bibliotheken angewiesen zu sein.
 
 Die folgenden Typen sind Bestandteil der Sprache. Ihre konkreten Eigenschaften, Zugriffsmöglichkeiten und Operationen werden in den jeweils angegebenen Abschnitten beschrieben.
+
+### 1.6.11.1 Geordnete Sammlungen
+
+Pulsar unterstützt sprachinterne Typen für geordnete Sammlungen:
+
+- `arr<T>` – geordnete Sammlung von Elementen eines einheitlichen Typs, vgl. [2.4 Arrays, Maps und Sets](../02_Datenstrukturen/04_Arrays.md)
+- `tuple<T1, T2, ...>` – geordnete, strukturell definierte Sammlung, deren Elemente unterschiedliche Typen besitzen können, vgl. [2.5 Tupel und Paare](../02_Datenstrukturen/05_Tupel.md).
+- `pair<A, B>` – spezieller Tupeltyp mit genau zwei Elementen
