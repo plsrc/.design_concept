@@ -29,3 +29,18 @@ Der elementare Datentyp `<char>` repräsentiert genau einen gültigen Unicode Sc
 Ein Wert dieses Typs entspricht somit genau einem Unicode-Codepoint und nicht notwendigerweise einem einzelnen, vom Menschen wahrgenommenen Zeichen.
 
 Graphemcluster, die aus mehreren Codepoints bestehen können, sind kein Bestandteil des elementaren Zeichentyps. Ihre Erkennung und Verarbeitung gehört zur weiterführenden String-Verarbeitung.
+
+## 1.8.4 Strings und Codepoint-Verarbeitung
+
+Ein `<string>` entspricht auf Sprachebene einer geordneten Sequenz von `<char>`-Werten und damit konzeptionell einem `<char>[]`. Jeder String enthält ausschließlich gültige UTF-8-Daten.
+
+Die grundlegenden String-Operationen orientieren sich an dieser Sequenz:
+
+- **Indexierung:** Der Zugriff auf eine String-Position liefert einen einzelnen `<char>`-Wert.
+- **Iteration:** Die Iteration über einen String liefert nacheinander dessen einzelne `<char>`-Werte.
+- **Länge:** Die normale String-Länge entspricht der Anzahl enthaltener `<char>`-Werte.
+- **Zerlegung:** Die Zerlegung eines Strings auf Zeichenebene liefert ein Array vom Typ `<char>[]`.
+
+Die konkrete interne Repräsentation und Verarbeitung von Strings bleibt implementierungsabhängig. Das beobachtbare Verhalten muss jedoch der beschriebenen Sequenzsemantik entsprechen.
+
+Die Anzahl der `<char>`-Werte entspricht nicht zwangsläufig der Anzahl der UTF-8-Bytes oder der Anzahl der wahrgenommenen Zeichen (Graphemcluster).
