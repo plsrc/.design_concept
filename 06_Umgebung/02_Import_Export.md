@@ -333,3 +333,46 @@ Reine Typimporte können sich gegenseitig referenzieren, da sie ausschließlich 
 Sobald ein Import Seiteneffektpotential besitzt, sind zirkuläre Abhängigkeiten unzulässig. Dies betrifft insbesondere gewöhnliche Modulimporte und Importe, die eine [Modulinitialisierung](./03_Dateimodule.md) zur Laufzeit erforderlich machen.
 
 Ein erkannter zirkulärer Import mit Seiteneffektpotential ist ein Compilerfehler.
+
+## 6.2.9 Sortierung und Compiler-Hinweise
+
+Importdeklarationen innerhalb einer Datei müssen einer festgelegten Reihenfolge folgen. Die Sortierung erfolgt grundsätzlich in drei aufeinanderfolgenden Kategorien:
+
+1. Standardbibliotheken
+2. Installierte Pakete
+3. Projekteigene Dateien
+
+Innerhalb jeder Kategorie werden die Importe alphabetisch nach ihrem Namen sortiert. Bei projektinternen Importen erfolgt die Sortierung anhand der üblichen lexikalischen Pfadsortierung.
+
+Auch die einzelnen Bezeichner innerhalb einer Elementimportliste müssen lexikalisch sortiert werden.
+
+Beispielsweise:
+
+```pulsar
+import lib.fs.{read, write}
+import lib.io.{print, read, write}
+
+import http.{fetch, get, post}
+import type http.{Request, Response}
+```
+
+Abweichungen von der vorgesehenen Reihenfolge können vom Compiler mit einem Hinweis quittiert werden.
+
+Mehrere Importdeklarationen aus derselben Quelle sind grundsätzlich zulässig, sollten jedoch nach Möglichkeit zusammengefasst werden.
+
+Beispielsweise:
+
+```pulsar
+import http.{fetch, get}
+import http.{request}
+```
+
+Der Compiler gibt für solche Mehrfachimporte einen Hinweis aus und kann eine Zusammenfassung vorschlagen:
+
+```pulsar
+import http.{fetch, get, request}
+```
+
+Die getrennte Angabe von Typ- und Runtime-Importen bleibt davon ausdrücklich unberührt und kann insbesondere bei umfangreichen Importlisten sinnvoll sein. Der Compiler kann auch hier eine entsprechende Strukturierung empfehlen.
+
+Compiler-Hinweise zur Importstruktur dienen ausschließlich der [Verbesserung von Lesbarkeit, Übersichtlichkeit und Wartbarkeit](../01_Grundlagen/13_Codeformatierung.md). Sie verhindern die Kompilierung nicht.
