@@ -64,3 +64,19 @@ Der Export verändert grundsätzlich nicht die Eigenschaften einer Definition. I
 Gewöhnliche Variablen bleiben veränderlich. Eigenschaften von Objekten und Elemente von Arrays sowie anderen zusammengesetzten Datentypen bleiben ebenfalls veränderlich, sofern sie nicht ausdrücklich als `readonly` gekennzeichnet sind.
 
 Die übrigen exportierten Definitionen sind grundsätzlich nicht veränderlich.
+
+### 6.2.2.3 Reexport
+
+Bereits importierte Definitionen können wiederum exportiert werden. Dadurch können Dateimodule eine eigene öffentliche Schnittstelle bereitstellen, die Definitionen aus anderen Modulen weiterreicht.
+
+Für den Reexport gelten dieselben Regeln und Schreibweisen wie für gewöhnliche Exporte.
+
+Beispielsweise:
+
+```pulsar
+import lib.io.{print}
+
+export print
+```
+
+Die ursprüngliche Definition wird dabei nicht erneut definiert. Der Export stellt lediglich die bereits importierte Definition unter dem lokalen Namen erneut zur Verfügung.
