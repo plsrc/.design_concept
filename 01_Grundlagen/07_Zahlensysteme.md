@@ -120,3 +120,16 @@ Das erste Beispiel entspricht dem Dezimalwert `6.0`. Die hexadezimale Mantisse `
 Der Exponent beschreibt stets eine Potenz zur Basis 2 und ermöglicht dadurch eine eindeutige Darstellung des Zahlenwerts.
 
 Für hexadezimale Fließkommaliterale ist ein Exponent mit `p` erforderlich. Dadurch lassen sie sich eindeutig von ganzzahligen hexadezimalen Literalen unterscheiden.
+
+## 1.7.7 Vorzeichen
+
+Ein vorangestelltes positives oder negatives Vorzeichen ist nicht Bestandteil des Zahlenliterals selbst, sondern wird als entsprechender unärer Operator verarbeitet.
+
+Vorzeichen können sowohl bei ganzzahligen als auch bei Fließkommaliteralen verwendet werden.
+
+```pulsar
+a : -42
+b : +255
+c : -1.5e-3
+d : -0x1.8p+2
+```
