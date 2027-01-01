@@ -50,3 +50,13 @@ Zusätzlich gelten folgende Einschränkungen:
 Kleinschreibung wird grundsätzlich bevorzugt, insbesondere bei Verzeichnisnamen.
 
 Die Schreibweise eines Dateinamens bleibt bei der Ableitung des Modulnamens erhalten. Beispielsweise ergibt `User.puls` den Modulnamen `User` und nicht `user`.
+
+## 1.3.4 Dateitypen und Dateiendungen
+
+Pulsar unterscheidet drei grundlegende Dateitypen:
+
+- **Runtime-Code:** `.puls`
+- **Typendateien:** `.pult`
+- **Konfigurationsdateien:** `.pulc`
+
+Die Dateiendung kennzeichnet den jeweiligen Dateityp. Sie ist nicht Bestandteil des Modulnamens und wird bei der Angabe eines Importpfads nicht berücksichtigt.
