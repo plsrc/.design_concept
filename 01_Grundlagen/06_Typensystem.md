@@ -124,3 +124,18 @@ Die Wertebereiche, Genauigkeiten und arithmetischen Eigenschaften der numerische
 `string` repräsentiert eine geordnete Sequenz von Zeichen.
 
 Die Verarbeitung und interne Repräsentation von Zeichen und Zeichenketten werden in [Abschnitt 1.8](./08_Zeichensatz.md) sowie für weiterführende Operationen in [Abschnitt 2.3](../02_Datenstrukturen/03_Zeichenketten.md) definiert.
+
+### 1.6.4.4 Nullwert
+
+`null` repräsentiert einen ausdrücklich vorhandenen Nullwert.
+
+Es handelt sich um einen eigenständigen Wert, der weder mit `undefined` noch mit `void` identisch ist.
+
+Eine Variable darf `null` nur dann als regulären Wert erhalten, wenn `null` Bestandteil ihres deklarierten Typs ist.
+
+Beispiel:
+
+```pulsar
+x <int|null> : null
+y <int> : null -- Typfehler
+```
