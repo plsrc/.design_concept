@@ -95,3 +95,12 @@ x, y <int>
 Pulsar stellt folgende primitive Grundtypen bereit: `bool`, `byte`, `int`, `bigint`, `float`, `decimal`, `char`, `string`, `null`, `void`, `undefined`, `unknown` und `never`.
 
 Die primitiven Typen bilden die Grundlage für zusammengesetzte Typen und weiterführende Sprachkonstrukte.
+
+### 1.6.4.1 Boolescher Typ
+
+`bool` repräsentiert einen Wahrheitswert. Er besitzt genau zwei mögliche Werte:
+
+```pulsar
+true
+false
+```
