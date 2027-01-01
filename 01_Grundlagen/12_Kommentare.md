@@ -74,3 +74,88 @@ Dokumentationsdirektiven beginnen mit `@`, gefolgt von ihrem Namen. Jede Direkti
 Optionale Bestandteile werden in der Syntaxbeschreibung durch eckige Klammern gekennzeichnet. Die eckigen Klammern selbst sind nicht Bestandteil der Schreibweise.
 
 Freie Beschreibungstexte können Leerzeichen enthalten und erstrecken sich grundsätzlich bis zum Ende der jeweiligen Kommentarzeile, sofern eine Direktive nicht ausdrücklich mehrzeiligen Inhalt unterstützt.
+
+### 1.12.3.1 Metadaten und Referenzen
+
+**`@author`**
+
+```pulsar
+-- @author name
+```
+
+Gibt den Autor einer Definition oder eines Dokumentationsbereichs an.
+
+**`@version`**
+
+```pulsar
+-- @version version
+```
+
+Gibt die Version einer Definition oder eines Dokumentationsbereichs an. Unterstützt wird die durch Semver definierte Schreibweise.
+
+**`@since`**
+
+```pulsar
+-- @since version
+```
+
+Gibt an, ab welcher Version eine Definition oder Funktion verfügbar ist. Das Versionsformat entspricht `@version` bzw. der Semver-Schreibweise.
+
+**`@see`**
+
+```pulsar
+-- @see reference
+```
+
+Verweist auf eine andere Definition, Ressource oder Dokumentationsstelle. Die Direktive kann mehrfach innerhalb eines Kommentarblocks verwendet werden.
+
+Referenzen auf Definitionen können direkt über deren Namen angegeben werden. Verschachtelte Member werden über die reguläre Membernotation mit `.` referenziert.
+
+Beispiele:
+
+```pulsar
+-- @see #User
+-- @see #User.name
+-- @see ./core/user
+-- @see ./core/user#User
+-- @see ./core/user#User.name
+-- @see lib.io
+-- @see lib.math#Vector.normalize
+-- @see http#Client.request
+-- @see mypackage#Module.function
+```
+
+Es gelten folgende Konventionen:
+
+- **Lokale Definitionen:** Direkte Namensreferenz, beispielsweise `#User.name`.
+- **Projektdateien:** Relative Pfade, die mit `.` beginnen.
+- **Standardbibliotheken:** Präfix `lib.`.
+- **Installierte Pakete:** Der jeweilige Paketname.
+
+Ein optionaler `#`-Anker bezeichnet eine bestimmte Definition innerhalb des referenzierten Moduls oder einer Quelldatei. Member innerhalb des Referenzziels können anschließend über `.` angegeben werden.
+
+Die Referenzsyntax gilt einheitlich für lokale Definitionen, Projektdateien, Standardbibliotheken und installierte Pakete.
+
+**`@link`**
+
+```pulsar
+-- @link url
+```
+
+Verweist auf eine externe Ressource, beispielsweise eine URL. Die Direktive kann mehrfach verwendet werden.
+
+**`@copyright`**
+
+```pulsar
+-- @copyright information
+```
+
+Gibt Copyright-Informationen an.
+
+**`@license`**
+
+```pulsar
+-- @license license
+```
+
+Gibt die verwendete Lizenz an.
