@@ -292,3 +292,13 @@ Die folgende Tabelle definiert die vollständige Rangfolge. Priorität `20` ist 
 Die Priorität bestimmt die Gruppierung eines Ausdrucks. Sie legt nicht fest, in welcher Reihenfolge dessen Operanden ausgewertet werden.
 
 Für zusammenhängende Vergleichsketten gelten die besonderen Gruppierungsregeln aus [Abschnitt 1.9.6](). Sie haben Vorrang vor einer isolierten Anwendung der Prioritätsstufen auf einzelne Vergleichsoperatoren innerhalb einer solchen Kette.
+
+## 1.9.3 Assoziativität
+
+Die Operatoren verwenden grundsätzlich die klassische Assoziativität. Arithmetische Operatoren gleicher Priorität sowie andere binäre Operatoren werden linksassoziativ gruppiert. Potenzierung und Zuweisungsoperatoren sind rechtsassoziativ.
+
+Präfixoperatoren werden entsprechend ihrer Verschachtelung von rechts nach links gruppiert. Postfixoperatoren werden entsprechend ihrer Verschachtelung von links nach rechts gruppiert.
+
+Die Gruppierung legt nicht die tatsächliche Auswertungsreihenfolge fest. Diese richtet sich nach [Abschnitt 1.9.4]() und den jeweiligen Sonderregeln.
+
+Verkettete Vergleichsoperatoren bilden eine Ausnahme. Sie werden als zusammenhängende Vergleichskette behandelt und nicht entsprechend einer gewöhnlichen binären Assoziativität gruppiert.
