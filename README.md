@@ -4,7 +4,7 @@ Design-Konzept für die Programmiersprache Pulsar.
 
 ## 1. Sprachgrundlagen und Leitziele
 
-- [ ] [1.1 Grundlagen](./01_Grundlagen/01_Grundlagen.md)
+- [x] [1.1 Grundlagen](./01_Grundlagen/01_Grundlagen.md)
 - [ ] [1.2 Namenskonventionen](./01_Grundlagen/02_Namenskonventionen.md)
 - [ ] [1.3 Projekt- und Dateistruktur](./01_Grundlagen/03_Projektstruktur.md)
 - [ ] [1.4 Blockmodell](./01_Grundlagen/04_Blockmodell.md)
