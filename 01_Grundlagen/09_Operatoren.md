@@ -116,7 +116,7 @@ Vergleichsoperatoren prüfen die Beziehung zwischen zwei Werten.
 
 Der Drei-Wege-Vergleich liefert ein Ergebnis, das die Reihenfolge der beiden Operanden zueinander beschreibt: `-1`, wenn der linke Operand kleiner ist, `0`, wenn beide Operanden gleich sind, und `1`, wenn der linke Operand größer ist.
 
-Vergleichsoperatoren können beliebig miteinander verkettet werden. Für solche Vergleichsketten gelten die besonderen Regeln aus [Abschnitt 1.9.6]().
+Vergleichsoperatoren können beliebig miteinander verkettet werden. Für solche Vergleichsketten gelten die besonderen Regeln aus [Abschnitt 1.9.6](#196-vergleichsverkettung-und-einmalige-auswertung).
 
 ### 1.9.1.7 Zugehörigkeits- und Typprüfungsoperatoren
 
@@ -291,7 +291,7 @@ Die folgende Tabelle definiert die vollständige Rangfolge. Priorität `20` ist 
 
 Die Priorität bestimmt die Gruppierung eines Ausdrucks. Sie legt nicht fest, in welcher Reihenfolge dessen Operanden ausgewertet werden.
 
-Für zusammenhängende Vergleichsketten gelten die besonderen Gruppierungsregeln aus [Abschnitt 1.9.6](). Sie haben Vorrang vor einer isolierten Anwendung der Prioritätsstufen auf einzelne Vergleichsoperatoren innerhalb einer solchen Kette.
+Für zusammenhängende Vergleichsketten gelten die besonderen Gruppierungsregeln aus [Abschnitt 1.9.6](#196-vergleichsverkettung-und-einmalige-auswertung). Sie haben Vorrang vor einer isolierten Anwendung der Prioritätsstufen auf einzelne Vergleichsoperatoren innerhalb einer solchen Kette.
 
 ## 1.9.3 Assoziativität
 
@@ -299,7 +299,7 @@ Die Operatoren verwenden grundsätzlich die klassische Assoziativität. Arithmet
 
 Präfixoperatoren werden entsprechend ihrer Verschachtelung von rechts nach links gruppiert. Postfixoperatoren werden entsprechend ihrer Verschachtelung von links nach rechts gruppiert.
 
-Die Gruppierung legt nicht die tatsächliche Auswertungsreihenfolge fest. Diese richtet sich nach [Abschnitt 1.9.4]() und den jeweiligen Sonderregeln.
+Die Gruppierung legt nicht die tatsächliche Auswertungsreihenfolge fest. Diese richtet sich nach [Abschnitt 1.9.4](#194-auswertungsreihenfolge) und den jeweiligen Sonderregeln.
 
 Verkettete Vergleichsoperatoren bilden eine Ausnahme. Sie werden als zusammenhängende Vergleichskette behandelt und nicht entsprechend einer gewöhnlichen binären Assoziativität gruppiert.
 
