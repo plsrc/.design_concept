@@ -197,3 +197,11 @@ import http@3.3.6 as http3
 ```
 
 Ohne unterschiedliche Aliase würden beide Importe denselben lokalen Namen `http` reservieren und dadurch einen Compilerfehler verursachen.
+
+### 6.2.5.2 Namenskollisionen
+
+Jeder Importname muss innerhalb des TL-Scopes eindeutig sein. Doppelte Namen führen unmittelbar zu einem Compilerfehler.
+
+Dabei ist unerheblich, ob der Name automatisch aus dem Importpfad abgeleitet oder ausdrücklich über einen Alias vergeben wurde.
+
+Die allgemeinen Regeln zum Shadowing und zur Namensauflösung bleiben davon unberührt, vgl. [Abschnitt 1.5](../01_Grundlagen/05_Scope.md).
