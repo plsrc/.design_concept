@@ -30,6 +30,12 @@ Eine Definition ohne explizite Typangabe und ohne Initialisierungswert ist unzul
 
 Der Typ einer Variablen wird bei ihrer Definition festgelegt. Eine spätere Zuweisung verändert den deklarierten Typ nicht.
 
+### 1.6.2.1 Grenzen der Typinferenz
+
+Die Möglichkeiten der Typinferenz sind durch die Grenzen der statischen Analyse beschränkt. Insbesondere bei sehr komplexen oder tief verschachtelten Datenstrukturen kann der Compiler möglicherweise keinen hinreichend konkreten Typ ermitteln. Auch zirkuläre Abhängigkeiten und Referenzen können die Typinferenz erschweren oder verhindern.
+
+Kann ein Typ nicht zuverlässig bestimmt werden, darf der Compiler auf `unknown` zurückfallen. Eine solche Typinferenz entbindet nicht von den regulären Typprüfungen. Werte vom Typ `unknown` müssen vor einer Verwendung als konkreter Typ entsprechend eingegrenzt werden.
+
 ## 1.6.3 Initialisierung und Zuweisung
 
 Variablen und Konstanten dürfen zunächst ohne Initialisierungswert definiert werden. In diesem Fall befindet sich die Bindung im Initialisierungszustand `undefined`.
