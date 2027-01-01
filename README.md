@@ -18,3 +18,18 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [x] [1.12 Kommentare](./01_Grundlagen/12_Kommentare.md)
 - [ ] [1.13 Codeformatierung](./01_Grundlagen/13_Codeformatierung.md)
 - [ ] [1.14 Glossar](./01_Grundlagen/14_Glossar.md)
+
+## 2. Datenstrukturen und Datenzugriff
+
+- [ ] [2.1 Indexierung](./02_Datenstrukturen/01_Indexierung.md)
+- [ ] [2.2 Primitive und Literale](./02_Datenstrukturen/02_Primitive.md)
+- [ ] [2.3 Zahlen](./02_Datenstrukturen/03_Zahlen.md)
+- [ ] [2.4 Zeichenketten](./02_Datenstrukturen/04_Zeichenketten.md)
+- [ ] [2.5 Arrays, Maps und Sets](./02_Datenstrukturen/05_Arrays.md)
+- [ ] [2.6 Tupel](./02_Datenstrukturen/06_Tupel.md)
+- [ ] [2.7 Objekte](./02_Datenstrukturen/07_Objekte.md)
+- [ ] [2.8 Tensoren](./02_Datenstrukturen/08_Tensoren.md)
+- [ ] [2.9 Reguläre Ausdrücke](./02_Datenstrukturen/09_Regex.md)
+- [ ] [2.10 Byte-Puffer](./02_Datenstrukturen/10_Puffer.md)
+- [ ] [2.11 Memberzugriff](./02_Datenstrukturen/11_Memberzugriff.md)
+- [ ] [2.12 Dekonstruktion](./02_Datenstrukturen/12_Dekonstruktion.md)
