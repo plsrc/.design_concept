@@ -42,11 +42,11 @@ Die statische Typisierung und Compilezeitprüfung sollen dazu beitragen, Program
 
 ## 1.1.5 Zusammengesetzte Datentypen und Tensoren
 
-Pulsar bietet native Unterstützung für zusammengesetzte Datentypen und Tensoren.
+Pulsar bietet native Unterstützung für zusammengesetzte Datentypen und [Tensoren](../02_Datenstrukturen/07_Tensoren.md).
 
 Tensoren sind ein integraler Bestandteil der Sprache und werden nicht ausschließlich durch externe Bibliotheken oder nachträgliche Erweiterungen bereitgestellt.
 
-Pulsar unterstützt grundsätzlich Operationen zwischen Skalaren und Tensoren in allen Kombinationen:
+Pulsar unterstützt grundsätzlich [Operationen](./09_Operatoren.md) zwischen Skalaren und Tensoren in allen Kombinationen:
 
 - Skalar mit Skalar
 - Skalar mit Tensor
@@ -55,21 +55,21 @@ Pulsar unterstützt grundsätzlich Operationen zwischen Skalaren und Tensoren in
 
 ## 1.1.6 Blockmodell und Scope
 
-Pulsar implementiert ein einheitliches Modell zur Definition und Auswertung von Blöcken, Scopes und zur Namensauflösung.
+Pulsar implementiert ein einheitliches Modell zur Definition und Auswertung von [Blöcken](./04_Blockmodell.md), [Scopes](./05_Scope.md) und zur Namensauflösung.
 
 ## 1.1.7 Quelldateien, Module und Bibliotheken
 
-Jede Quelldatei kann eine eigenständige Bibliothek beziehungsweise ein eigenständiges Modul darstellen.
+Jede Quelldatei kann eine eigenständige Bibliothek beziehungsweise ein [eigenständiges Modul](../06_Umgebung/03_Dateimodule.md) darstellen.
 
-Pulsar verfügt über ein leistungsfähiges, Tree-Shakeable Im- und Exportsystem.
+Pulsar verfügt über ein leistungsfähiges, Tree-Shakeable [Im- und Exportsystem](../06_Umgebung/02_Import_Export.md).
 
 ## 1.1.8 Konfigurationssystem
 
-Pulsar verfügt über ein integriertes Konfigurationssystem. Dieses unterstützt das Zusammenführen mehrerer Konfigurationen sowie die Verarbeitung von CLI-Argumenten.
+Pulsar verfügt über ein integriertes [Konfigurationssystem](../06_Umgebung/05_Konfiguration.md). Dieses unterstützt das Zusammenführen mehrerer Konfigurationen sowie die Verarbeitung von CLI-Argumenten.
 
 ## 1.1.9 Compiler und Implementierungsunabhängigkeit
 
-Die Referenzimplementierung des Pulsar-Compilers wird auf Basis von LLVM entwickelt.
+Die [Referenzimplementierung](../07_Ökosystem/01_Compilerarchitektur.md) des Pulsar-Compilers wird auf Basis von LLVM entwickelt.
 
 Die Sprache selbst ist unabhängig von dieser Implementierung. Weitere Compilerimplementierungen und Übersetzungsziele sind ausdrücklich möglich, sofern sie die festgelegte Sprachspezifikation einhalten.
 
