@@ -59,3 +59,11 @@ Pulsar unterstützt grundsätzlich Operationen zwischen Skalaren und Tensoren in
 ## 1.1.5 Einheitliches Blockmodell
 
 Pulsar implementiert ein einheitliches Modell zur Definition und Auswertung von Blöcken.
+
+## 1.1.5 Compiler und Implementierungsunabhängigkeit
+
+Die Referenzimplementierung des Pulsar-Compilers wird in LLVM entwickelt.
+
+Die Sprache selbst ist unabhängig von dieser Implementierung. Weitere Compilerimplementierungen und Übersetzungsziele sind ausdrücklich möglich, sofern sie die festgelegte Sprachspezifikation einhalten.
+
+Die Sprachdefinition beschreibt somit die verbindliche Semantik und Syntax von Pulsar, nicht die technischen Einzelheiten einer bestimmten Compilerimplementierung.
