@@ -133,3 +133,9 @@ b : +255
 c : -1.5e-3
 d : -0x1.8p+2
 ```
+
+## 1.7.8 Allgemeine Regeln
+
+Die Schreibweise eines Zahlenliterals bestimmt dessen dargestellten Zahlenwert. Sie legt keine zusätzlichen Eigenschaften für dessen Verwendung oder Verarbeitung fest.
+
+Die unterstützten Zahlensysteme und Zahlenschreibweisen sind unabhängig voneinander definiert. Zahlen können somit entsprechend ihrem jeweiligen Anwendungsfall in der geeigneten Darstellung angegeben werden.
