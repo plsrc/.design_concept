@@ -74,7 +74,7 @@ Design-Konzept für die Programmiersprache Pulsar.
 ## 6. Programme und Ausführungsumgebung
 
 - [x] [6.1 Magische Konstanten](./06_Umgebung/01_Magische_Konstanten.md)
-- [ ] [6.2 Import und Export](./06_Umgebung/02_Import_Export.md)
+- [x] [6.2 Import und Export](./06_Umgebung/02_Import_Export.md)
 - [ ] [6.3 Dateimodule und Initialisierung](./06_Umgebung/03_Dateimodule.md)
 - [ ] [6.4 Programmausführung](./06_Umgebung/04_Programmausführung.md)
 - [ ] [6.5 Konfiguration und CLI-Argumente](./06_Umgebung/05_Konfiguration.md)
