@@ -21,3 +21,11 @@ Ein Unicode-Codepoint bezeichnet eine eindeutige Position im Unicode-Zeichenraum
 Für die Verarbeitung einzelner Zeichen unterscheidet Pulsar zwischen Unicode-Codepoints und UTF-8-Bytes. Ein Codepoint kann abhängig von seinem Wert durch ein bis vier UTF-8-Bytes dargestellt werden.
 
 Als gültige Zeichenwerte gelten ausschließlich Unicode Scalar Values. Der Bereich der reservierten Surrogate-Codepoints `U+D800` bis `U+DFFF` ist ausgeschlossen.
+
+## 1.8.3 Zeichentyp `<char>`
+
+Der elementare Datentyp `<char>` repräsentiert genau einen gültigen Unicode Scalar Value.
+
+Ein Wert dieses Typs entspricht somit genau einem Unicode-Codepoint und nicht notwendigerweise einem einzelnen, vom Menschen wahrgenommenen Zeichen.
+
+Graphemcluster, die aus mehreren Codepoints bestehen können, sind kein Bestandteil des elementaren Zeichentyps. Ihre Erkennung und Verarbeitung gehört zur weiterführenden String-Verarbeitung.
