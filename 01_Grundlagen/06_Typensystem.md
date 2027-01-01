@@ -116,3 +116,11 @@ Pulsar stellt fünf primitive numerische Typen bereit:
 - `decimal`: Dezimalgleitkommazahl nach IEEE 754 Decimal64.
 
 Die Wertebereiche, Genauigkeiten und arithmetischen Eigenschaften der numerischen Typen werden in [Abschnitt 2.2](../02_Datenstrukturen/02_Zahlen.md) behandelt.
+
+### 1.6.4.3 Zeichen und Zeichenketten
+
+`char` repräsentiert einen einzelnen Unicode Scalar Value.
+
+`string` repräsentiert eine geordnete Sequenz von Zeichen.
+
+Die Verarbeitung und interne Repräsentation von Zeichen und Zeichenketten werden in [Abschnitt 1.8](./08_Zeichensatz.md) sowie für weiterführende Operationen in [Abschnitt 2.3](../02_Datenstrukturen/03_Zeichenketten.md) definiert.
