@@ -79,3 +79,21 @@ _INTERNAL_CACHE : []
 Variablenbindungen dieser Namensklasse sind unveränderlich. Eine erneute Zuweisung nach der Definition ist nicht zulässig.
 
 Die Unveränderlichkeit betrifft ausschließlich die Variablenbindung selbst. Die darüber gebundenen Werte werden dadurch nicht automatisch unveränderlich. Eigenschaften von Objekten und Elemente von Arrays bleiben grundsätzlich veränderlich.
+
+### 1.2.4.2 Gewöhnliche Namensklasse
+
+Bezeichner, die mindestens einen Kleinbuchstaben enthalten, gehören zur gewöhnlichen Namensklasse.
+
+Variablenbindungen dieser Namensklasse sind veränderlich und können nach ihrer Definition erneut zugewiesen werden.
+
+Beispiele:
+
+```pulsar
+pi : 3.14
+counter : 0
+current_user : null
+
+counter : counter + 1
+```
+
+Die Namensklasse bestimmt somit unmittelbar die Veränderlichkeit der Variablenbindung. Eine zusätzliche Kennzeichnung durch ein eigenes Schlüsselwort ist dafür nicht erforderlich.
