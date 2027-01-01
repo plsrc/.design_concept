@@ -120,3 +120,17 @@ calculate_sum ( a <int>, b <int> ) : a + b
 ```
 
 Bezeichner aus der Konstanten-Namensklasse sind für diese Definitionen nicht zulässig.
+
+## 1.2.6 Führender Unterstrich
+
+Ein führender Unterstrich sollte zur Kennzeichnung interner oder implementationsspezifischer Bezeichner verwendet werden.
+
+Beispiele:
+
+```text
+_internal_value
+_calculate_hash
+_InternalNamespace
+```
+
+Der führende Unterstrich stellt ausschließlich eine Namenskonvention dar. Er begründet keine eigene Sichtbarkeits- oder Zugriffsregel und sollte generell sparsam eingesetzt werden.
