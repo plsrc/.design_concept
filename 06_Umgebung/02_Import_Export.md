@@ -205,3 +205,21 @@ Jeder Importname muss innerhalb des TL-Scopes eindeutig sein. Doppelte Namen fü
 Dabei ist unerheblich, ob der Name automatisch aus dem Importpfad abgeleitet oder ausdrücklich über einen Alias vergeben wurde.
 
 Die allgemeinen Regeln zum Shadowing und zur Namensauflösung bleiben davon unberührt, vgl. [Abschnitt 1.5](../01_Grundlagen/05_Scope.md).
+
+### 6.2.5.3 Globaler Import
+
+Mit `global` können sämtliche exportierten Definitionen eines Moduls unmittelbar in den TL-Scope der importierenden Datei eingebunden werden.
+
+```pulsar
+import global lib.io
+import global http
+import global ../core/Database
+```
+
+Im Gegensatz zu einem gewöhnlichen Modulimport wird dabei nicht der Modulname reserviert. Stattdessen werden alle exportierten Definitionen des importierten Moduls unter ihren jeweiligen Namen im TL-Scope verfügbar gemacht.
+
+Die Schreibweise ist für sämtliche Importquellen zulässig. Sie unterliegt denselben Regeln zur Namensauflösung und zu Namenskollisionen wie gewöhnliche Definitionen und Importe.
+
+Da ein globaler Import zahlreiche Namen im TL-Scope reservieren kann, ist seine Verwendung mit [besonderer Sorgfalt](../01_Grundlagen/13_Codeformatierung.md) abzuwägen. Insbesondere können zusätzliche Exporte eines importierten Moduls bei späteren Änderungen zu Namenskollisionen führen.
+
+Der Compiler kann deshalb einen Hinweis auf mögliche Wartbarkeitsprobleme und die Risiken eines globalen Imports ausgeben. Ein solcher Hinweis verhindert die Kompilierung nicht.
