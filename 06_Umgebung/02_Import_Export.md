@@ -13,3 +13,38 @@ Es gibt keine implizite Sichtbarkeit zwischen unterschiedlichen Dateimodulen. Ei
 Exportierbar sind sämtliche Definitionen, die unmittelbar auf Ebene des Top-Level-Scopes (TL-Scope) einer Datei stehen. Definitionen innerhalb untergeordneter lexikalischer Scopes können nicht unabhängig von ihrer umschließenden Definition exportiert werden.
 
 Für Dateimodule gelten die allgemeinen Regeln zu Scopes und Namensauflösung aus [Abschnitt 1.5](../01_Grundlagen/05_Scope.md).
+
+## 6.2.2 Export
+
+Eine Definition kann auf zwei Arten exportiert werden. Beide Schreibweisen sind gleichwertig und können innerhalb derselben Datei beliebig miteinander kombiniert werden.
+
+Eine Möglichkeit besteht darin, eine bereits definierte Definition über eine separate Exportdeklaration bereitzustellen. Dabei können mehrere Bezeichner innerhalb einer gemeinsamen Liste durch Kommata getrennt angegeben werden:
+
+```pulsar
+x : 42
+calculate_sum ( a <int>, b <int> ) : a + b
+
+export x, calculate_sum
+```
+
+Alternativ kann `export` unmittelbar vor der jeweiligen Definition angegeben werden:
+
+```pulsar
+export x : 42
+export calculate_sum ( a <int>, b <int> ) : a + b
+```
+
+Beide Formen können beliebig kombiniert werden. Auch mehrere voneinander unabhängige Exportlisten innerhalb einer Datei sind zulässig.
+
+Wird derselbe Bezeichner mehrfach exportiert, ist dies zulässig. Der Compiler gibt in diesem Fall lediglich einen Hinweis aus. Ein mehrfacher Export führt weder zu einer zusätzlichen Definition noch zu einer mehrfachen Bereitstellung des betreffenden Namens.
+
+Beispielsweise:
+
+```pulsar
+export x : 42
+export x
+```
+
+Die Angabe eines nicht existierenden Bezeichners innerhalb einer Exportdeklaration ist dagegen ein Compilerfehler.
+
+Eine pauschale Exportdeklaration wie `export *` ist nicht vorgesehen. Jeder Export muss über einen oder mehrere konkrete Bezeichner ausdrücklich angegeben werden.
