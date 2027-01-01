@@ -155,3 +155,16 @@ Der Restoperator `...` kann innerhalb von Array- und Tensormustern am Ende verwe
 Die ersten beiden Elemente werden geprüft. Alle weiteren Elemente werden durch `...` erfasst und bleiben ungeprüft.
 
 Der Restoperator ist optional. Ohne ihn muss die Anzahl der Elemente exakt mit dem angegebenen Muster übereinstimmen.
+
+### 1.11.2.11 Objektmuster
+
+Objektmuster prüfen ausgewählte Eigenschaften eines [Objekts](../02_Datenstrukturen/06_Objekte.md). Die Eigenschaften werden anhand ihrer Namen angegeben und können jeweils mit eigenen Mustern geprüft werden.
+
+```pulsar
+{ name = "Peter", age >= 18 }
+{ active = true, role = "admin" }
+```
+
+Es müssen nur die ausdrücklich angegebenen Eigenschaften vorhanden sein und den jeweiligen Mustern entsprechen. Weitere Eigenschaften des Objekts werden nicht berücksichtigt.
+
+Auch Objektmuster können beliebig verschachtelte Muster enthalten.
