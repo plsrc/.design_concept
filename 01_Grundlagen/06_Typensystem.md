@@ -265,3 +265,34 @@ Typkonvertierungen erfolgen ausschließlich über entsprechende Funktionen der [
 Die Konvertierungsfunktionen erzeugen einen Wert des angeforderten Typs. Der Typ der ursprünglichen Bindung bleibt unverändert. Das Verhalten und die Fehlerbehandlung der einzelnen Konvertierungen werden durch die Standardbibliothek definiert.
 
 vgl. [5.11 Casting](../05_Erweitert/11_Casting.md)
+
+## 1.6.10 Type Assertion
+
+Das Schlüsselwort `assert` ermöglicht die explizite Prüfung und Bestätigung des Typs eines Wertes zur Laufzeit. Bei erfolgreicher Prüfung liefert der Ausdruck den ursprünglichen Wert mit dem angegebenen Typ zurück. Der Typ der ursprünglichen Bindung bleibt unverändert.
+
+Die Syntax lautet:
+
+```pulsar
+value assert <type>
+```
+
+Schlägt die Typprüfung fehl, wird eine [Exception](../04_Kontrollfluss/06_Exceptions.md) ausgelöst. Mit `throw` kann eine eigene Exception angegeben werden. Ohne explizite Angabe wird eine standardisierte Exception ausgelöst.
+
+```pulsar
+x <unknown>
+
+y <int> : x assert <int> throw "Kein Integer"
+```
+
+Eine Type Assertion kann eine explizite Typprüfung mit anschließender Zuweisung ersetzen:
+
+```pulsar
+y <int>
+
+if x is not <int> :
+  throw "Kein Integer"
+else :
+  y : x
+```
+
+Im Gegensatz zur Typenverengung bestätigt eine Type Assertion den Typ des zurückgegebenen Wertes unabhängig vom umgebenden [Kontrollfluss](../04_Kontrollfluss/01_Kontrollfluss.md).
