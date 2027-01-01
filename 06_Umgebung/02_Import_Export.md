@@ -271,3 +271,55 @@ Auch vollständige Modulimporte bleiben zulässig. Sie sollten jedoch möglichst
 Der Compiler kann einen Hinweis ausgeben, wenn beispielsweise aus einem Modul mit 300 exportierten Definitionen lediglich eine Hand voll Definition verwendet wird. Der Hinweis soll zur Verwendung eines gezielteren Elementimports anregen.
 
 Tree Shaking bleibt unabhängig von der gewählten Importform möglich. Auch ein vollständiger Modulimport oder ein globaler Import verhindert die Erkennung und Entfernung nicht benötigter Bestandteile nicht.
+
+## 6.2.7 Typimporte
+
+Eigene [Typdefinitionen](../05_Erweitert/10_Typensystem.md) können ebenso wie andere Definitionen exportiert und importiert werden. Für Typimporte gelten grundsätzlich dieselben Regeln zur Namensauflösung, zu Aliases und zur Sichtbarkeit.
+
+Dies gilt sowohl für Typdefinitionen innerhalb gewöhnlicher Quelldateien mit der Endung `.puls` als auch für reine Typdateien mit der Endung `.pult`.
+
+### 6.2.7.1 Typen innerhalb von Elementimporten
+
+Bei expliziten Elementimporten wird das Schlüsselwort `type` unmittelbar vor dem jeweiligen Typnamen angegeben.
+
+```pulsar
+import http.{fetch, get, type Request, type Response}
+```
+
+Typen und gewöhnliche Definitionen können innerhalb derselben Importliste beliebig miteinander kombiniert werden.
+
+Die getrennte Angabe von Typ- und Runtime-Importen ist jedoch ausdrücklich zulässig und insbesondere bei umfangreichen Importlisten zu bevorzugen.
+
+Beispielsweise:
+
+```pulsar
+import type http.{Request, Response}
+import http.{fetch, get, request}
+```
+
+Beide Schreibweisen sind gleichwertig. Die Trennung dient ausschließlich der besseren Strukturierung und Übersichtlichkeit.
+
+### 6.2.7.2 Reine Typimporte
+
+Wenn ausschließlich Typdefinitionen importiert werden, wird `type` unmittelbar vor der Importquelle angegeben.
+
+```pulsar
+import type http
+import type ./types/core
+```
+
+Diese Schreibweise gilt sowohl für reine Typimporte aus `.puls`-Dateien als auch für den Import von `.pult`-Dateien.
+
+Reine Typimporte stellen ausschließlich Typinformationen für die Compilezeit bereit. Sie lösen keinen Runtimecode aus und verursachen daher keine [Laufzeitseiteneffekte](../05_Erweitert/06_Seiteneffekte.md).
+
+Fehlt bei einem reinen Typimport die erforderliche Kennzeichnung durch `type`, gibt der Compiler eine Warnung aus.
+
+Eine doppelte Typkennzeichnung ist dagegen unzulässig. Wird bereits der gesamte Import als Typimport gekennzeichnet, darf innerhalb der zugehörigen Elementimportliste kein weiteres `type` angegeben werden.
+
+Beispielsweise:
+
+```pulsar
+import type http.{type Request}
+```
+
+Diese Schreibweise führt zu einem Compilerfehler.
