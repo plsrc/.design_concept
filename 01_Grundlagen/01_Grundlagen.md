@@ -25,3 +25,22 @@ Die Entwicklung von Pulsar orientiert sich an folgenden Leitzielen:
 Kompaktheit ist ein ausdrücklich angestrebtes Ziel. Sprachkonstrukte sollen möglichst prägnant und ohne unnötigen syntaktischen Aufwand formuliert werden können. Kompakte Schreibweisen sind zu bevorzugen, sofern sie die Lesbarkeit, Verständlichkeit und Eindeutigkeit nicht beeinträchtigen. Eine größere Ausführlichkeit ist dann sinnvoll, wenn sie einen tatsächlichen Mehrwert für die Verständlichkeit oder Strukturierung des Codes bietet.
 
 Darüber hinaus verfolgt Pulsar das Ziel, wiederkehrenden Boilerplate-Code zu reduzieren, typische Programmierfehler durch geeignete Sprachregeln und Syntax möglichst früh zu vermeiden und die Entwicklung sauberen, strukturierten Codes zu fördern.
+
+## 1.1.3 Allgemeine Spracheigenschaften
+
+Pulsar ist eine allgemeine, kompilierte Multiparadigmensprache mit folgenden Eigenschaften:
+
+- Strenges, statisches Typsystem.
+- Typprüfung und Prüfung weiterer statisch überprüfbarer Eigenschaften zur Compilezeit.
+- Unterstützung imperativer, deklarativer, prozeduraler und funktionaler Programmierkonzepte.
+- Eignung für systemnahe Programmierung.
+- Direkte Kontrolle über Speicher und Ressourcen.
+- Unterstützung echter paralleler Ausführung.
+- Unterstützung nebenläufiger und asynchroner Ausführung.
+- Native Unterstützung zusammengesetzter Datentypen.
+- Native Unterstützung von Tensoren und skalarer sowie tensorbasierter Operationen.
+- Leistungsstarkes, Tree-Shakeable Im- und Export-System.
+- Integriertes Konfigurationssystem mit Unterstützung für das Zusammenführen mehrerer Konfigurationen und die Verarbeitung von CLI-Argumenten.
+- Plattform- und implementierungsunabhängige Sprachdefinition.
+
+Die statische Typisierung und Compilezeitprüfung sollen Fehler möglichst früh erkennbar machen. Die Sprache soll gleichzeitig genügend Kontrolle und Ausdrucksmöglichkeiten bieten, um sowohl anwendungsnahe als auch systemnahe Aufgaben bewältigen zu können.
