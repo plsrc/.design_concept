@@ -80,6 +80,8 @@ Variablenbindungen dieser Namensklasse sind unveränderlich. Eine erneute Zuweis
 
 Die Unveränderlichkeit betrifft ausschließlich die Variablenbindung selbst. Die darüber gebundenen Werte werden dadurch nicht automatisch unveränderlich. Eigenschaften von Objekten und Elemente von Arrays bleiben grundsätzlich veränderlich.
 
+Diese Schreibweise darf ausdrücklich nur in Verbindung mit Konstanten genutzt werden.
+
 ### 1.2.4.2 Gewöhnliche Namensklasse
 
 Bezeichner, die mindestens einen Kleinbuchstaben enthalten, gehören zur gewöhnlichen Namensklasse.
@@ -97,3 +99,24 @@ counter : counter + 1
 ```
 
 Die Namensklasse bestimmt somit unmittelbar die Veränderlichkeit der Variablenbindung. Eine zusätzliche Kennzeichnung durch ein eigenes Schlüsselwort ist dafür nicht erforderlich.
+
+## 1.2.5 Namen nicht-variabler Definitionen
+
+Nicht-variable Definitionen müssen Namen aus der gewöhnlichen Namensklasse verwenden. Ihre Bezeichner müssen daher mindestens einen Kleinbuchstaben enthalten.
+
+Dies betrifft insbesondere:
+
+- Funktionen und Methoden
+- Namensräume
+- Dateimodule
+- Typen
+- Definitionen mit `def`
+
+Beispiele:
+
+```pulsar
+test () : print( 'Hallo Welt' )
+calculate_sum ( a <int>, b <int> ) : a + b
+```
+
+Bezeichner aus der Konstanten-Namensklasse sind für diese Definitionen nicht zulässig.
