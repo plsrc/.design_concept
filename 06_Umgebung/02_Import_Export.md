@@ -56,3 +56,11 @@ Wird eine [Klasse](../03_Funktionen/07_OOP.md) oder ein [Namensraum](../05_Erwei
 Die einzelnen Bestandteile müssen nicht zusätzlich exportiert werden. Sie bleiben über die umschließende Definition erreichbar und werden nicht als eigenständige Namen im exportierenden Dateimodul bereitgestellt.
 
 Es gilt hier insbesondere die Sichtbarkeit der untergeordneten Definitionen, vgl. [](../03_Funktionen/10_Sichtbarkeit.md).
+
+### 6.2.2.2 Veränderlichkeit exportierter Inhalte
+
+Der Export verändert grundsätzlich nicht die Eigenschaften einer Definition. Insbesondere bleiben die Regeln zur Veränderlichkeit und Unveränderlichkeit vollständig erhalten.
+
+Gewöhnliche Variablen bleiben veränderlich. Eigenschaften von Objekten und Elemente von Arrays sowie anderen zusammengesetzten Datentypen bleiben ebenfalls veränderlich, sofern sie nicht ausdrücklich als `readonly` gekennzeichnet sind.
+
+Die übrigen exportierten Definitionen sind grundsätzlich nicht veränderlich.
