@@ -68,7 +68,8 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [5.8 Runtime](./05_Erweitert/08_Runtime.md)
 - [ ] [5.9 `$`-Umgebung](./05_Erweitert/09_$_Umgebung.md)
 - [ ] [5.10 Erweitertes Typensystem](./05_Erweitert/10_Typensystem.md)
-- [ ] [5.11 Compilerinstruktionen](./05_Erweitert/11_Compilerinstruktionen.md)
+- [ ] [5.11 Casting](./05_Erweitert/11_Casting.md)
+- [ ] [5.12 Compilerinstruktionen](./05_Erweitert/12_Compilerinstruktionen.md)
 
 ## 6. Programme und Ausführungsumgebung
 
