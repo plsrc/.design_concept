@@ -16,6 +16,8 @@ Ein Projekt kann mehrere Programmeinstiegspunkte besitzen. Für jedes enthaltene
 
 Für die Veröffentlichung eines Projekts ist ein Manifest erforderlich. Ein Manifest ist jedoch keine Voraussetzung für die Gültigkeit eines Projekts.
 
+vgl. [7.5 Paketverwaltung](../07_Ökosystem/05_Paketverwaltung.md)
+
 ## 1.3.2 Verzeichnisstruktur
 
 Die Verzeichnisstruktur eines Projekts kann entsprechend dessen Anforderungen frei gestaltet werden. Projekte können beliebig viele Verzeichnisse und Unterverzeichnisse enthalten.
@@ -31,7 +33,7 @@ Der führende Punkt begründet keine eigene Sichtbarkeits- oder Zugriffsregel. E
 
 ## 1.3.3 Ordner- und Dateinamen
 
-Für Ordner- und Dateinamen gelten [einheitliche Namensregeln](./02_Namenskonventionen.md), die aufgrund des Import-Systems bewusst eingeschränkt sind.
+Für Ordner- und Dateinamen gelten [einheitliche Namensregeln](./02_Namenskonventionen.md), die aufgrund des [Import-Systems](../06_Umgebung/02_Import_Export.md) bewusst eingeschränkt sind.
 
 Zulässig sind ausschließlich folgende Zeichen:
 
@@ -65,9 +67,9 @@ Die Dateiendung kennzeichnet den jeweiligen Dateityp. Sie ist nicht Bestandteil 
 
 Quelldateien besitzen einen einheitlichen grundsätzlichen Aufbau. Dieser gliedert sich in drei Bereiche:
 
-1. Importe
-2. Präambel-Deklarationen
-3. Top-Level-Scope (TL-Scope)
+1. [Importe](../06_Umgebung/02_Import_Export.md)
+2. [Präambel-Deklarationen](../06_Umgebung/05_Konfiguration.md)
+3. [Top-Level-Scope](./05_Scope.md) (TL-Scope)
 
 Die Präambel umfasst die speziellen Deklarationen `#env`, `#argv` und `#config`.
 
@@ -77,7 +79,7 @@ Importe stehen grundsätzlich vor den Präambel-Deklarationen.
 
 Eine Quelldatei benötigt weder eine besondere Einstiegsmethode noch einen reservierten Funktionsnamen. Insbesondere sind weder eine vorgeschriebene `main()`-Funktion noch ein `__main__`- oder `run`-Konstrukt vorgesehen.
 
-Der Programmeinstieg erfolgt unmittelbar über die dafür vorgesehene Quelldatei und deren TL-Scope.
+Der [Programmeinstieg](../06_Umgebung/04_Programmausführung.md) erfolgt unmittelbar über die dafür vorgesehene Quelldatei und deren TL-Scope.
 
 Beispiel:
 
@@ -95,7 +97,7 @@ namespace application:
 
 ## 1.3.6 Organisation und Verantwortlichkeit
 
-Quelldateien sollten jeweils eine klare Aufgabe beziehungsweise Verantwortlichkeit besitzen und thematisch zusammengehörige Inhalte bündeln.
+[Quelldateien](../06_Umgebung/03_Dateimodule.md) sollten jeweils eine klare Aufgabe beziehungsweise Verantwortlichkeit besitzen und thematisch zusammengehörige Inhalte bündeln.
 
 Sie sollten möglichst nicht als Sammelbecken für unterschiedliche, voneinander unabhängige Funktionalitäten dienen. Bei der Aufteilung und Organisation von Quelldateien sollte das Single-Responsibility-Principle (SRP) als Orientierung berücksichtigt werden.
 
