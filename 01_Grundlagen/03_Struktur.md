@@ -60,3 +60,35 @@ Pulsar unterscheidet drei grundlegende Dateitypen:
 - **Konfigurationsdateien:** `.pulc`
 
 Die Dateiendung kennzeichnet den jeweiligen Dateityp. Sie ist nicht Bestandteil des Modulnamens und wird bei der Angabe eines Importpfads nicht berücksichtigt.
+
+## 1.3.5 Aufbau einer Quelldatei
+
+Quelldateien besitzen einen einheitlichen grundsätzlichen Aufbau. Dieser gliedert sich in drei Bereiche:
+
+1. Importe
+2. Präambel-Deklarationen
+3. Top-Level-Scope (TL-Scope)
+
+Die Präambel umfasst die speziellen Deklarationen `#env`, `#argv` und `#config`.
+
+Der TL-Scope enthält Definitionen und weitere Anweisungen, die unmittelbar auf Dateiebene stehen.
+
+Importe stehen grundsätzlich vor den Präambel-Deklarationen.
+
+Eine Quelldatei benötigt weder eine besondere Einstiegsmethode noch einen reservierten Funktionsnamen. Insbesondere sind weder eine vorgeschriebene `main()`-Funktion noch ein `__main__`- oder `run`-Konstrukt vorgesehen.
+
+Der Programmeinstieg erfolgt unmittelbar über die dafür vorgesehene Quelldatei und deren TL-Scope.
+
+Beispiel:
+
+```pulsar
+import lib.io
+import ./core/user
+
+#env :
+  max_memory : 1024
+  max_time : 120
+
+namespace application:
+  // Definitionen und Anweisungen
+```
