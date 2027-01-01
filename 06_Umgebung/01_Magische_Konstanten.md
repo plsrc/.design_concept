@@ -15,3 +15,35 @@ Die bereitgestellten Werte unterscheiden sich hinsichtlich ihrer Ermittlung:
 - **Statisch:** Der Wert steht bereits zur [Compilezeit](../07_Ökosystem/01_Compilerarchitektur.md) fest.
 - **Kontextabhängig:** Der Wert ergibt sich aus dem jeweiligen Quelltext- oder Ausführungskontext.
 - **Laufzeit:** Der Wert wird aus der tatsächlichen Ausführungsumgebung ermittelt.
+
+## 6.1.2 Übersicht
+
+| Konstante | Datentyp | Bereitstellung | Beschreibung |
+|---|:-:|:-:|---|
+| `__dir__` | `string` | Statisch | Verzeichnis der aktuellen Quelldatei |
+| `__file__` | `string` | Statisch | Pfad der aktuellen Quelldatei |
+| `__line__` | `int` | Kontextabhängig | Aktuelle Quelltextzeile |
+| `__cwd__` | `string` | Laufzeit | Aktuelles Arbeitsverzeichnis |
+| `__exe__` | `string` | Laufzeit | Pfad der ausführbaren Programmdatei |
+| `__ns__` | `string` | Kontextabhängig | Aktueller Namespace |
+| `__class__` | `string\|undefined` | Kontextabhängig | Name der aktuellen Klasse |
+| `__fnc__` | `string\|undefined` | Kontextabhängig | Name der aktuellen Funktion |
+| `__argc__` | `int` | Laufzeit | Anzahl der Kommandozeilenargumente |
+| `__argv__` | `arr<string>` | Laufzeit | Kommandozeilenargumente |
+| `__pid__` | `int` | Laufzeit | Prozess-ID |
+| `__ppid__` | `int` | Laufzeit | Elternprozess-ID |
+| `__task__` | `int\|undefined` | Kontextabhängig | Aktuelle Task-ID |
+| `__tid__` | `int` | Kontextabhängig | Aktuelle Thread-ID |
+| `__vers__` | `string` | Statisch | Pulsar-Version |
+| `__build__` | `obj` | Statisch | Buildinformationen des Programms |
+| `__os__` | `string` | Laufzeit | Betriebssystem |
+| `__arch__` | `string` | Laufzeit | Prozessorarchitektur |
+| `__host__` | `string` | Laufzeit | Hostname des Systems |
+| `__path__` | `arr<string>` | Laufzeit | Suchpfade für ausführbare Programme |
+| `__platform__` | `string` | Laufzeit | Plattformkennung |
+| `__endian__` | `string` | Laufzeit | Byte-Reihenfolge |
+| `__ptrbits__` | `int` | Laufzeit | Pointerbreite in Bit |
+| `__env__` | `obj` | Laufzeit | Deklarierte Runtime-Konfiguration |
+| `__cfg__` | `obj` | Laufzeit | Aufgelöste Konfigurationsinhalte |
+| `__pkg__` | `obj\|undefined` | Statisch | Manifest des aktuellen Pakets |
+| `__meta__` | `obj` | Laufzeit | Projekt-, Paket- und Runtime-Metadaten |
