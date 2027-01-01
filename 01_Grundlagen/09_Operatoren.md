@@ -147,3 +147,18 @@ if y not in 0..10 : ...
 ```
 
 Die genaue Semantik eines Bereichs, insbesondere die Behandlung seiner Grenzen, richtet sich nach der Definition des jeweiligen Bereichstyps.
+
+### 1.9.1.9 Fallback-Operatoren
+
+Beide Operatoren stellen einen alternativen Wert bereit, wenn der linke Operand eine bestimmte Bedingung erfüllt.
+
+| Operator | Beschreibung |
+|:-:|---|
+| `??` | Nullish Coalescing Operator |
+| `\|\|` | Logischer Fallback |
+
+Der Nullish Coalescing Operator `??` verwendet den rechten Operanden, wenn der linke Operand `undefined` oder `void` ist.
+
+Das logische Fallback `||` verwendet den rechten Operanden, wenn der linke Operand falsy ist.
+
+`null` löst bei `??` ausdrücklich keinen Fallback aus. Die [Truthy- und Falsy-Eigenschaften](../03_Funktionen/01_Auswertung.md) richten sich nach den Auswertungsregeln für Ausdrücke.
