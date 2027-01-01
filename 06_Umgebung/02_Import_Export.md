@@ -139,7 +139,7 @@ import http@2.1.0
 import http@3.3.6
 ```
 
-Damit können unterschiedliche Versionen desselben Pakets innerhalb eines Projekts verwendet werden. Die daraus entstehenden Namenskollisionen richten sich nach den allgemeinen Regeln zur Namensauflösung und werden in [Abschnitt 6.2.5]() behandelt.
+Damit können unterschiedliche Versionen desselben Pakets innerhalb eines Projekts verwendet werden. Die daraus entstehenden Namenskollisionen richten sich nach den allgemeinen Regeln zur Namensauflösung und werden in [Abschnitt 6.2.5](#625-namensauflösung) behandelt.
 
 ### 6.2.4.3 Projekteigene Dateien
 
@@ -159,3 +159,21 @@ Die Dateiendung wird bei Importen nicht angegeben. Sie ist nicht Bestandteil des
 Eine automatische Auflösung über eine Datei namens `index.puls` findet nicht statt. Der angegebene Pfad muss eindeutig auf eine vorhandene Quelldatei aufgelöst werden können.
 
 Nicht auflösbare Importe sind grundsätzlich Compilerfehler. Das gilt gleichermaßen für nicht vorhandene Dateien, Standardbibliotheken, nicht installierte Pakete und nicht deklarierte Paketeinstiegspunkte.
+
+## 6.2.5 Namensauflösung
+
+Der lokale Name eines Imports ergibt sich grundsätzlich aus dem letzten Namensbestandteil des Importpfads beziehungsweise Paketnamens.
+
+Dabei wird der letzte Bestandteil nach dem jeweiligen Trennzeichen verwendet:
+
+| Import | Lokaler Name |
+|---|---|
+| `import lib.io` | `io` |
+| `import http` | `http` |
+| `import http.fetch` | `fetch` |
+| `import ./modules/User` | `User` |
+| `import ../utils/formatter` | `formatter` |
+
+Der lokale Name wird unabhängig von der Importquelle nach dieser Regel bestimmt.
+
+Es gelten die Regeln aus den [Abschnitten 1.2](../01_Grundlagen/02_Namenskonventionen.md) und [1.3](../01_Grundlagen/03_Struktur.md).
