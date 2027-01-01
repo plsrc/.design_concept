@@ -177,3 +177,23 @@ Dabei wird der letzte Bestandteil nach dem jeweiligen Trennzeichen verwendet:
 Der lokale Name wird unabhängig von der Importquelle nach dieser Regel bestimmt.
 
 Es gelten die Regeln aus den [Abschnitten 1.2](../01_Grundlagen/02_Namenskonventionen.md) und [1.3](../01_Grundlagen/03_Struktur.md).
+
+### 6.2.5.1 Aliase
+
+Über `as` kann ein eigener lokaler Name angegeben werden. Der Alias ersetzt den automatisch ermittelten Namen vollständig.
+
+```pulsar
+import my_package as p
+import ../core/Database as db
+```
+
+Für Aliase gelten uneingeschränkt die allgemeinen Namensregeln aus [Abschnitt 1.2](../01_Grundlagen/02_Namenskonventionen.md).
+
+Bei versionsabhängigen Paketimporten ist ein Alias insbesondere dann erforderlich, wenn mehrere Versionen desselben Pakets gleichzeitig eingebunden werden:
+
+```pulsar
+import http@2.1.0 as http2
+import http@3.3.6 as http3
+```
+
+Ohne unterschiedliche Aliase würden beide Importe denselben lokalen Namen `http` reservieren und dadurch einen Compilerfehler verursachen.
