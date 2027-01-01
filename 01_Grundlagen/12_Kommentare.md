@@ -360,3 +360,39 @@ oder:
 ```
 
 Kennzeichnet eine veraltete Definition oder Funktion. Eine zusätzliche Beschreibung ist optional.
+
+## 1.12.4 Pfadnotation
+
+Die Direktiven `@arg` und `@ret` unterstützen eine einheitliche Pfadnotation. Damit können nicht nur vollständige Argumente und Rückgabewerte, sondern auch einzelne Bestandteile davon dokumentiert werden.
+
+Ein Pfad kann beliebig viele Property-Zugriffe und Indizes kombinieren.
+
+```pulsar
+-- @arg users <arr<User>> Benutzer
+-- @arg users[] Einzelner Benutzer
+-- @arg users[].name Name eines beliebigen Benutzers
+-- @arg users[0].name Name des ersten Benutzers
+```
+
+Die Pfadnotation orientiert sich an der regulären Zugriffssyntax von Pulsar. Die vollständigen Regeln für Memberzugriffe und Indexierung werden in [Abschnitt 2.9](../02_Datenstrukturen/09_Indexierung_und_Memberzugriff.md) festgelegt.
+
+Jede Kombination aus Pfad und Typ darf innerhalb eines Kommentarblocks nur einmal vorkommen. Unterschiedliche Typvarianten desselben Pfades können hingegen separat dokumentiert werden.
+
+```pulsar
+-- @arg a <int> Ganzzahliger Wert
+-- @arg a <float> Gleitkommazahl
+test ( a <int|float> ) : ...
+```
+
+Alternativ können mehrere Typen gemeinsam angegeben werden:
+
+```pulsar
+-- @arg a <int|float> Zahl
+test ( a <int|float> ) : ...
+```
+
+Eine Dokumentation ohne Typangabe ist ebenfalls zulässig:
+
+```pulsar
+-- @arg a Beschreibung des Arguments
+```
