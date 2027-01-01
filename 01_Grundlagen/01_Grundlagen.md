@@ -7,3 +7,21 @@ Pulsar ist eine allgemeine Programmiersprache mit dem Anspruch, eine vollumfäng
 Pulsar soll ein breites Spektrum an Anwendungsgebieten abdecken. Dazu zählen insbesondere die allgemeine Softwareentwicklung, systemnahe Programmierung sowie mathematische und wissenschaftliche Anwendungen. Physik, numerische Berechnungen und Simulationen bilden dabei wichtige Anwendungsgebiete.
 
 Ein wesentliches Ziel ist es, Ausdrucksstärke und Leistungsfähigkeit mit einer verständlichen, konsistenten und möglichst kompakten Sprache zu verbinden.
+
+## 1.1.2 Leitziele
+
+Die Entwicklung von Pulsar orientiert sich an folgenden Leitzielen:
+
+- **Lesbarkeit:** Code soll schnell und eindeutig verständlich sein.
+- **Wartbarkeit:** Code soll langfristig leicht zu verändern und zu erweitern sein.
+- **Ausdrucksstärke:** Komplexe Sachverhalte sollen sich natürlich und präzise ausdrücken lassen.
+- **Kompaktheit:** Häufige und einfache Konstrukte sollen möglichst wenig Schreibaufwand erfordern.
+- **Vorhersagbarkeit:** Sprachregeln und Ausführungsverhalten sollen konsistent und nachvollziehbar sein.
+- **Eleganz:** Syntax und Semantik sollen harmonisch zusammenpassen.
+- **Einheitlichkeit:** Ähnliche Sachverhalte sollen möglichst einheitlich behandelt werden.
+- **Einfachheit:** Sprachkonzepte sollen möglichst leicht verständlich und miteinander vereinbar sein.
+- **Eigenständigkeit:** Pulsar ist eine eigenständige Programmiersprache mit eigenen Konzepten und Regeln.
+
+Kompaktheit ist ein ausdrücklich angestrebtes Ziel. Sprachkonstrukte sollen möglichst prägnant und ohne unnötigen syntaktischen Aufwand formuliert werden können. Kompakte Schreibweisen sind zu bevorzugen, sofern sie die Lesbarkeit, Verständlichkeit und Eindeutigkeit nicht beeinträchtigen. Eine größere Ausführlichkeit ist dann sinnvoll, wenn sie einen tatsächlichen Mehrwert für die Verständlichkeit oder Strukturierung des Codes bietet.
+
+Darüber hinaus verfolgt Pulsar das Ziel, wiederkehrenden Boilerplate-Code zu reduzieren, typische Programmierfehler durch geeignete Sprachregeln und Syntax möglichst früh zu vermeiden und die Entwicklung sauberen, strukturierten Codes zu fördern.
