@@ -296,3 +296,9 @@ else :
 ```
 
 Im Gegensatz zur Typenverengung bestätigt eine Type Assertion den Typ des zurückgegebenen Wertes unabhängig vom umgebenden [Kontrollfluss](../04_Kontrollfluss/01_Kontrollfluss.md).
+
+## 1.6.11 Komplexe Typen
+
+Neben den primitiven Typen unterstützt Pulsar native komplexe Typen. Sie ermöglichen die Darstellung strukturierter Daten und verschiedener Arten von Sammlungen, ohne dafür auf externe Bibliotheken angewiesen zu sein.
+
+Die folgenden Typen sind Bestandteil der Sprache. Ihre konkreten Eigenschaften, Zugriffsmöglichkeiten und Operationen werden in den jeweils angegebenen Abschnitten beschrieben.
