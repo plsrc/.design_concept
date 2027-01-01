@@ -71,3 +71,15 @@ not in [ 0, 1, 2 ]
 ```
 
 Für die Mitgliedschaftsprüfung gelten die allgemeinen [Regeln der Operatoren `in` und `not in`](./09_Operatoren.md#1917-zugehörigkeits--und-typprüfungsoperatoren).
+
+### 1.11.2.5 Logische Musterverknüpfungen
+
+Mehrere Bedingungen können mithilfe der logischen Operatoren miteinander kombiniert werden.
+
+```pulsar
+> 0 and < 100
+= 0 or = 100
+not in 0..100
+```
+
+Logische Verknüpfungen können beliebig mit anderen Musterarten kombiniert und verschachtelt werden. Insbesondere können strukturelle Muster Bestandteil einer logischen Verknüpfung sein.
