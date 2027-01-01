@@ -20,3 +20,14 @@ Arithmetische Operatoren führen mathematische Berechnungen durch.
 | `/` | Division |
 | `%` | Modulo beziehungsweise Rest einer Division |
 | `**` | Potenzierung |
+
+### 1.9.1.2 Unäres Plus und Minus
+
+Das unäre Plus und Minus sind eigenständige Präfixoperatoren.
+
+| Operator | Beschreibung |
+|:-:|---|
+| `+a` | Übernimmt den Wert des Operanden mit positivem Vorzeichen |
+| `-a` | Kehrt das Vorzeichen des Operanden um |
+
+Vorzeichen sind keine Bestandteile numerischer Literale, sondern werden durch die entsprechenden unären Operatoren gebildet.
