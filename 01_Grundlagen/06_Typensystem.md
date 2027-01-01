@@ -216,3 +216,13 @@ Die Schreibweise ist eine Kurzform für einen entsprechenden Union-Typ.
 Das Fragezeichen muss sich auf mindestens einen konkreten Typ beziehen. Eine alleinstehende Angabe `<?>` ist unzulässig.
 
 Die optionale Erweiterung betrifft ausschließlich die Menge der zulässigen Werte. Sie verändert nicht den Initialisierungszustand einer Variablen.
+
+## 1.6.7 Kontextabhängiger Typ
+
+Das Schlüsselwort `this` bezeichnet innerhalb einer Typangabe den konkreten Typ der aktuellen Instanz. Es ermöglicht Typangaben, die sich auf den tatsächlichen Instanztyp beziehen, ohne diesen explizit benennen zu müssen.
+
+Dies ist insbesondere bei Vererbung relevant, da `this` den konkreten Typ der Instanz bezeichnet und nicht zwangsläufig den Typ, in dem das betreffende Konstrukt definiert wurde.
+
+`this` ist ausschließlich innerhalb eines gültigen Instanzkontexts verfügbar. Außerhalb dieses Kontexts ist die Verwendung unzulässig.
+
+vgl. [3.7 Objektorientierte Programmierung](../03_Funktionen/07_OOP.md)
