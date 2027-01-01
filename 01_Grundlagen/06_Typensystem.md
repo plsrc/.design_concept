@@ -169,3 +169,17 @@ Es ist der oberste Typ des Typsystems und kann Werte beliebiger anderer Typen au
 Ein Wert vom Typ `unknown` darf nicht unmittelbar wie ein Wert eines konkreten Typs verwendet oder diesem zugewiesen werden. Vor einer solchen Verwendung muss sein tatsächlicher Typ durch Type Narrowing eingegrenzt werden.
 
 [Type Narrowing]() ist Bestandteil der nativen Sprachsemantik.
+
+### 1.6.4.8 Typ ohne gültige Werte
+
+`never` repräsentiert einen Typ ohne gültige Werte.
+
+Ein Ausdruck vom Typ `never` liefert niemals einen regulären Wert und kann deshalb jeden erwarteten Typ erfüllen.
+
+Funktionen mit dem Rückgabetyp `never` kehren niemals regulär zum Aufrufer zurück.
+
+Beispiel:
+
+```pulsar
+error ( message <string> ) <never> : throw message
+```
