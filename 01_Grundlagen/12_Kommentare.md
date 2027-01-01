@@ -66,3 +66,11 @@ Zeilenumbrüche innerhalb einer Direktivenfortsetzung werden bei der Verarbeitun
 ```
 
 Die Fortsetzung gehört weiterhin zur ursprünglichen Direktive. Eine neue Direktive beginnt erst mit einer eigenständigen, nicht eingerückten Kommentarzeile.
+
+## 1.12.3 Dokumentationsdirektiven
+
+Dokumentationsdirektiven beginnen mit `@`, gefolgt von ihrem Namen. Jede Direktive besitzt eine eigene Argumentstruktur. Die Reihenfolge ihrer Bestandteile ist festgelegt.
+
+Optionale Bestandteile werden in der Syntaxbeschreibung durch eckige Klammern gekennzeichnet. Die eckigen Klammern selbst sind nicht Bestandteil der Schreibweise.
+
+Freie Beschreibungstexte können Leerzeichen enthalten und erstrecken sich grundsätzlich bis zum Ende der jeweiligen Kommentarzeile, sofern eine Direktive nicht ausdrücklich mehrzeiligen Inhalt unterstützt.
