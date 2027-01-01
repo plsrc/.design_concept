@@ -374,7 +374,7 @@ Ein Pfad kann beliebig viele Property-Zugriffe und Indizes kombinieren.
 -- @arg users[0].name Name des ersten Benutzers
 ```
 
-Die Pfadnotation orientiert sich an der regulären Zugriffssyntax von Pulsar. Die vollständigen Regeln für Memberzugriffe und Indexierung werden in [Abschnitt 2.9](../02_Datenstrukturen/09_Indexierung_und_Memberzugriff.md) festgelegt.
+Die Pfadnotation orientiert sich an der regulären Zugriffssyntax von Pulsar. Die vollständigen Regeln für Memberzugriffe und Indexierung werden in [Abschnitt 2.10](../02_Datenstrukturen/10_Indexierung.md) festgelegt.
 
 Jede Kombination aus Pfad und Typ darf innerhalb eines Kommentarblocks nur einmal vorkommen. Unterschiedliche Typvarianten desselben Pfades können hingegen separat dokumentiert werden.
 
