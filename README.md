@@ -54,3 +54,16 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [4.4 Musterabgleich](./04_Kontrollfluss/04_Musterabgleich.md)
 - [ ] [4.5 Iteratoren und Generatoren](./04_Kontrollfluss/05_Iteratoren.md)
 - [ ] [4.6 Fehler und Exceptions](./04_Kontrollfluss/06_Exceptions.md)
+
+## 5. Erweiterte Sprach- und Laufzeitkonzepte
+
+- [ ] [5.1 Namensräume](./05_Erweitert/01_Namensräume.md)
+- [ ] [5.2 Pointer und Referenzen](./05_Erweitert/02_Pointer.md)
+- [ ] [5.3 Speichermodelle und Lebensdauer](./05_Erweitert/03_Speichermodelle.md)
+- [ ] [5.4 Speicherverwaltung und Garbage Collection](./05_Erweitert/04_Speicherverwaltung.md)
+- [ ] [5.5 Nebenläufigkeit und Parallelität](./05_Erweitert/05_Nebenläufigkeit.md)
+- [ ] [5.6 Seiteneffekte](./05_Erweitert/06_Seiteneffekte.md)
+- [ ] [5.7 Race Conditions](./05_Erweitert/07_Race_Conditions.md)
+- [ ] [5.8 Runtime](./05_Erweitert/08_Runtime.md)
+- [ ] [5.9 `$`-Umgebung](./05_Erweitert/09_$_Umgebung.md)
+- [ ] [5.10 Erweitertes Typensystem](./05_Erweitert/10_Typensystem.md)
