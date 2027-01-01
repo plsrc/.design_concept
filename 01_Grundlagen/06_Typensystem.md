@@ -307,9 +307,9 @@ Die folgenden Typen sind Bestandteil der Sprache. Ihre konkreten Eigenschaften, 
 
 Pulsar unterstützt sprachinterne Typen für geordnete Sammlungen:
 
-- `arr<T>` – geordnete Sammlung von Elementen eines einheitlichen Typs, vgl. [2.4 Arrays, Maps und Sets](../02_Datenstrukturen/04_Arrays.md)
+- `arr<T>` – geordnete Sammlung von Elementen eines einheitlichen Typs, vgl. [2.4 Arrays, Maps und Sets](../02_Datenstrukturen/04_Arrays.md).
 - `tuple<T1, T2, ...>` – geordnete, strukturell definierte Sammlung, deren Elemente unterschiedliche Typen besitzen können, vgl. [2.5 Tupel und Paare](../02_Datenstrukturen/05_Tupel.md).
-- `pair<A, B>` – spezieller Tupeltyp mit genau zwei Elementen
+- `pair<A, B>` – spezieller Tupeltyp mit genau zwei Elementen.
 
 ### 1.6.11.2 Assoziative und eindeutige Sammlungen
 
@@ -321,3 +321,13 @@ Für assoziative und eindeutige Sammlungen sieht Pulsar folgende Typen vor, die 
 ### 1.6.11.3 Objekttypen
 
 `obj<{...}>` ist ein strukturierter Typ mit benannten Eigenschaften und jeweils festgelegten Typen. Details in [Abschnitt 2.6](../02_Datenstrukturen/06_Objekte.md).
+
+### 1.6.11.4 Tensoren
+
+Tensoren werden in Pulsar nativ unterstützt, ihre Typen werden in [Abschnitt 2.7](../02_Datenstrukturen/07_Tensoren.md) erläutert:
+
+- `tensor<T>` – mehrdimensionale numerische Datenstruktur mit Elementen eines festgelegten Typs.
+- `vector<T>` – eindimensionale Ausprägung eines Tensors.
+- `matrix<T>` – zweidimensionale Ausprägung eines Tensors.
+
+`vector<T>` und `matrix<T>` sind spezialisierte Formen von `tensor<T>` und keine unabhängigen Typfamilien.
