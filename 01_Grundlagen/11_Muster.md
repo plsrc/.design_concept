@@ -30,3 +30,15 @@ true
 ```
 
 Für den Vergleich gelten die allgemeinen Regeln der Gleichheitsprüfung.
+
+### 1.11.2.2 Bereichsmuster
+
+Bereichsmuster prüfen, ob der geprüfte Wert innerhalb eines festgelegten Wertebereichs liegt. Dafür wird der Bereichsoperator `..` verwendet.
+
+```pulsar
+0..9
+10..99
+100..999
+```
+
+Die Grenzen eines Bereichs werden entsprechend der allgemeinen [Semantik des Bereichsoperators](./09_Operatoren.md) behandelt.
