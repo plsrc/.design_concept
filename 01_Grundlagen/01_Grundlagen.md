@@ -22,7 +22,7 @@ Die Entwicklung von Pulsar orientiert sich an folgenden Leitzielen:
 - **Einfachheit:** Sprachkonzepte sollen möglichst leicht verständlich und miteinander vereinbar sein.
 - **Eigenständigkeit:** Pulsar ist eine eigenständige Programmiersprache mit eigenen Konzepten und Regeln.
 
-Kompaktheit ist ein ausdrücklich angestrebtes Ziel. Sprachkonstrukte sollen möglichst prägnant und ohne unnötigen syntaktischen Aufwand formuliert werden können. Kompakte Schreibweisen sind zu bevorzugen, sofern sie die Lesbarkeit, Verständlichkeit und Eindeutigkeit nicht beeinträchtigen. Eine größere Ausführlichkeit ist dann sinnvoll, wenn sie einen tatsächlichen Mehrwert für die Verständlichkeit oder Strukturierung des Codes bietet.
+Kompaktheit ist ein ausdrücklich angestrebtes Ziel. Sprachkonstrukte sollen möglichst prägnant und ohne unnötigen syntaktischen Aufwand formuliert werden können. Kompakte Schreibweisen sind zu bevorzugen, sofern sie die Lesbarkeit, Verständlichkeit und Eindeutigkeit nicht beeinträchtigen. Eine größere Ausführlichkeit ist dann sinnvoll, wenn sie einen tatsächlichen Mehrwert für die Verständlichkeit oder Strukturierung des Codes bietet, siehe [Codeformatierung](./13_Codeformatierung.md).
 
 Darüber hinaus soll Pulsar wiederkehrenden Boilerplate-Code reduzieren, typische Programmierfehler durch geeignete Sprachregeln und Syntax möglichst früh vermeiden und die Entwicklung sauberen, strukturierten Codes fördern.
 
@@ -30,13 +30,13 @@ Darüber hinaus soll Pulsar wiederkehrenden Boilerplate-Code reduzieren, typisch
 
 Pulsar ist eine allgemeine, kompilierte Multiparadigmensprache. Sie unterstützt imperative, deklarative, prozedurale und funktionale Programmierkonzepte und soll sowohl für die allgemeine Anwendungsentwicklung als auch für systemnahe Aufgaben geeignet sein.
 
-Die Sprache bietet direkte Kontrolle über Speicher und Ressourcen. Gleichzeitig unterstützt sie echte parallele Ausführung sowie nebenläufige und asynchrone Ausführung.
+Die Sprache bietet direkte Kontrolle über [Speicher und Ressourcen](../05_Erweitert/04_Speicherverwaltung.md). Gleichzeitig unterstützt sie echte [parallele Ausführung sowie nebenläufige und asynchrone Ausführung](../05_Erweitert/05_Nebenläufigkeit.md).
 
-Die Sprachdefinition ist plattform- und implementierungsunabhängig. Ihre Eigenschaften und Regeln gelten unabhängig von einer konkreten Compilerimplementierung oder einem bestimmten Übersetzungsziel.
+Die Sprachdefinition ist plattform- und implementierungsunabhängig. Ihre Eigenschaften und Regeln gelten unabhängig von einer konkreten [Compilerimplementierung](../07_Ökosystem/01_Compilerarchitektur.md) oder einem bestimmten Übersetzungsziel.
 
 ## 1.1.4 Typsystem und Compilezeitprüfung
 
-Pulsar verfügt über ein strenges, statisches Typsystem. Typprüfungen und weitere statisch überprüfbare Eigenschaften werden bereits zur Compilezeit geprüft.
+Pulsar verfügt über ein [strenges, statisches Typsystem](./06_Typensystem.md). Typprüfungen und weitere statisch überprüfbare Eigenschaften werden bereits zur Compilezeit geprüft.
 
 Die statische Typisierung und Compilezeitprüfung sollen dazu beitragen, Programmierfehler möglichst früh erkennbar zu machen.
 
