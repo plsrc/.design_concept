@@ -25,7 +25,7 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [2.2 Zahlen](./02_Datenstrukturen/02_Zahlen.md)
 - [ ] [2.3 Zeichenketten](./02_Datenstrukturen/03_Zeichenketten.md)
 - [ ] [2.4 Arrays, Maps und Sets](./02_Datenstrukturen/04_Arrays.md)
-- [ ] [2.5 Tupel](./02_Datenstrukturen/05_Tupel.md)
+- [ ] [2.5 Tupel und Paare](./02_Datenstrukturen/05_Tupel.md)
 - [ ] [2.6 Objekte](./02_Datenstrukturen/06_Objekte.md)
 - [ ] [2.7 Tensoren](./02_Datenstrukturen/07_Tensoren.md)
 - [ ] [2.8 Reguläre Ausdrücke](./02_Datenstrukturen/08_Regex.md)
