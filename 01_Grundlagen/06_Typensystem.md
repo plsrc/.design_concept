@@ -339,3 +339,9 @@ Pulsar stellt neben den allgemeinen primitiven und komplexen Typen weitere nativ
 - `regex` – Typ zur Darstellung und Verarbeitung regulärer Ausdrücke, vgl. [2.8 Reguläre Ausdrücke](../02_Datenstrukturen/08_Regex.md).
 - `process` – Typ zur Repräsentation und Verwaltung von Prozessen. Er bildet insbesondere die Grundlage für das Starten und Verwalten von Subprozessen und unterstützt damit die Parallelitätskonzepte der Sprache. Details im Zusammenhang mit [Nebenläufigkeit](../05_Erweitert/05_Nebenläufigkeit.md) und [Runtime](../05_Erweitert/08_Runtime.md).
 - `buf` – Typ zur Darstellung und Verarbeitung von Byte-Puffern, vgl. [2.9 Byte-Puffer](../02_Datenstrukturen/09_Puffer.md).
+
+### 1.6.12.1 Aufrufbare Werte
+
+`callable` bezeichnet Werte, die aufgerufen werden können. Der Typ ermöglicht es, aufrufbare Werte unabhängig von ihrer konkreten Implementierung zu beschreiben und beispielsweise als Parameter an andere Funktionen zu übergeben.
+
+Ein Wert vom Typ `callable` kann mit der Aufrufsyntax verwendet werden. Die konkreten Aufrufregeln sowie die Definition und Übergabe von Funktionen werden in [Abschnitt 3.3](../03_Funktionen/03_Funktionen.md) behandelt.
