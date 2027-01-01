@@ -258,3 +258,37 @@ Die Bedingung entscheidet, ob die Operation mit dem bisherigen Wert ausgeführt 
 Das Zuweisungsziel wird nur einmal ausgewertet. Der bisherige Wert wird für die Bedingungsprüfung und gegebenenfalls für die anschließende Operation verwendet. Der rechte Operand wird nur im tatsächlich ausgeführten Zweig ausgewertet.
 
 Jeder Operator, dessen Schreibweise mit `:` oder `::` endet, leitet genau einen Block ein. Die allgemeine Blocksemantik richtet sich nach [Abschnitt 1.4](./04_Blöcke_und_Zeilen.md).
+
+## 1.9.2 Priorität der Operatoren
+
+Die Operatoren besitzen eine festgelegte Priorität. Operatoren mit höherer Priorität werden stärker an ihre Operanden gebunden als Operatoren mit niedrigerer Priorität.
+
+Die folgende Tabelle definiert die vollständige Rangfolge. Priorität `20` ist die höchste, Priorität `0` die niedrigste.
+
+| Priorität | Operatoren | Kategorie |
+|---:|---|---|
+| 20 | `a++`, `a--` | Postfix-Inkrement und -Dekrement |
+| 19 | `**` | Potenzierung |
+| 18 | `+a`, `-a` | Unäres Plus und Minus |
+| 17 | `++a`, `--a`, `~a` | Präfix-Inkrement, -Dekrement und bitweise Negation |
+| 16 | `*`, `/`, `%` | Multiplikation, Division und Modulo |
+| 15 | `+`, `-` | Addition und Subtraktion |
+| 14 | `<<`, `>>` | Bitweise Verschiebung |
+| 13 | `..` | Bereichsbildung |
+| 12 | `<`, `<=`, `>`, `>=`, `in`, `not in`, `is`, `is not`, `<=>` | Relationale und typbezogene Vergleiche |
+| 11 | `=`, `!=`, `===`, `!==` | Gleichheitsvergleiche |
+| 10 | `&` | Bitweises AND |
+| 9 | `^` | Bitweises XOR |
+| 8 | `\|` | Bitweises OR |
+| 7 | `!`, `not` | Logische Negation |
+| 6 | `and`, `nand` | Logisches AND |
+| 5 | `xor`, `xnor` | Logisches XOR und XNOR |
+| 4 | `or`, `nor` | Logisches OR |
+| 3 | `??` | Nullish Fallback |
+| 2 | `\|\|` | Logischer Fallback |
+| 1 | `condition ? value_if_true : value_if_false` | Ternärer Operator |
+| 0 | `:`, `?:`, `!:`, `+:`, `-:`, `*:`, `/:`, `%:`, `**:`, `&:`, `\|:`, `^:`, `<<:`, `>>:`, `+::`, `-::`, `*::`, `/::`, `%::`, `**::`, `&::`, `\|::`, `^::`, `<<::`, `>>::` | Zuweisungen |
+
+Die Priorität bestimmt die Gruppierung eines Ausdrucks. Sie legt nicht fest, in welcher Reihenfolge dessen Operanden ausgewertet werden.
+
+Für zusammenhängende Vergleichsketten gelten die besonderen Gruppierungsregeln aus [Abschnitt 1.9.6](). Sie haben Vorrang vor einer isolierten Anwendung der Prioritätsstufen auf einzelne Vergleichsoperatoren innerhalb einer solchen Kette.
