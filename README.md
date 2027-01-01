@@ -12,7 +12,7 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [1.6 Typensystem](./01_Grundlagen/06_Typensystem.md)
 - [x] [1.7 Zahlensysteme](./01_Grundlagen/07_Zahlensysteme.md)
 - [x] [1.8 Zeichensatz](./01_Grundlagen/08_Zeichensatz.md)
-- [ ] [1.9 Operatoren](./01_Grundlagen/09_Operatoren.md)
+- [x] [1.9 Operatoren](./01_Grundlagen/09_Operatoren.md)
 - [ ] [1.10 Ausdrücke und Anweisungen](./01_Grundlagen/10_Ausdrücke.md)
 - [ ] [1.11 Muster](./01_Grundlagen/11_Muster.md)
 - [x] [1.12 Kommentare](./01_Grundlagen/12_Kommentare.md)
