@@ -162,3 +162,15 @@ Der Nullish Coalescing Operator `??` verwendet den rechten Operanden, wenn der l
 Das logische Fallback `||` verwendet den rechten Operanden, wenn der linke Operand falsy ist.
 
 `null` löst bei `??` ausdrücklich keinen Fallback aus. Die [Truthy- und Falsy-Eigenschaften](../03_Funktionen/01_Auswertung.md) richten sich nach den Auswertungsregeln für Ausdrücke.
+
+### 1.9.1.10 Ternärer Operator
+
+Der ternäre Operator wählt abhängig vom Ergebnis einer Bedingung zwischen zwei alternativen Werten.
+
+```text
+condition ? value_if_true : value_if_false
+```
+
+Zunächst wird die Bedingung ausgewertet. Anschließend wird ausschließlich der entsprechende Zweig ausgewertet.
+
+Die beiden Zweige bilden jeweils einen eigenen Block und Scope. Details dazu stehen in [Abschnitt 4.3](../04_Kontrollfluss/03_Bedingungen.md).
