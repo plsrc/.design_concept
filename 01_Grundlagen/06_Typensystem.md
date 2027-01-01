@@ -351,3 +351,11 @@ Ein Wert vom Typ `callable` kann mit der Aufrufsyntax verwendet werden. Die konk
 `result<T, E>` repräsentiert das Ergebnis einer Operation, die entweder erfolgreich abgeschlossen wird oder einen Fehler hervorbringt. `T` bezeichnet den Typ des Erfolgswertes, `E` den Typ des Fehlerwertes.
 
 Der Typ ermöglicht es, Erfolg und Fehler als reguläre, statisch typisierte Ergebnisse darzustellen und explizit weiterzuverarbeiten, ohne dafür ausschließlich auf Exceptions angewiesen zu sein. Die konkrete Verwendung und das Zusammenspiel mit der Fehlerbehandlung werden in [Abschnitt 4.6](../04_Kontrollfluss/06_Exceptions.md) behandelt.
+
+### 1.6.12.3 Iteration
+
+`iter<T>` bezeichnet den sprachintegrierten Typ für Iteratoren, die Werte des Typs `T` bereitstellen, während `generator<T>` den Typ für Generatoren bezeichnet, die solche Werte erzeugen. Die Details beider Typen werden in [Abschnitt 4.5](../04_Kontrollfluss/05_Iteratoren.md) behandelt.
+
+### 1.6.12.4 Asynchrone Aufgaben
+
+`task<T>` bezeichnet den sprachintegrierten Typ zur Repräsentation einer asynchronen Aufgabe, deren Ergebnis den Typ `T` besitzt, vgl. [5.5 Nebenläufigkeit und Parallelität](../05_Erweitert/05_Nebenläufigkeit.md).
