@@ -48,3 +48,11 @@ export x
 Die Angabe eines nicht existierenden Bezeichners innerhalb einer Exportdeklaration ist dagegen ein Compilerfehler.
 
 Eine pauschale Exportdeklaration wie `export *` ist nicht vorgesehen. Jeder Export muss über einen oder mehrere konkrete Bezeichner ausdrücklich angegeben werden.
+
+### 6.2.2.1 Bestandteile von Klassen und Namensräumen
+
+Wird eine [Klasse](../03_Funktionen/07_OOP.md) oder ein [Namensraum](../05_Erweitert/01_Namensräume.md) exportiert, sind sämtliche zugehörigen Bestandteile automatisch Bestandteil des Exports unter dem Namen der jeweiligen Definition beziehungsweise des Namespace.
+
+Die einzelnen Bestandteile müssen nicht zusätzlich exportiert werden. Sie bleiben über die umschließende Definition erreichbar und werden nicht als eigenständige Namen im exportierenden Dateimodul bereitgestellt.
+
+Es gilt hier insbesondere die Sichtbarkeit der untergeordneten Definitionen, vgl. [](../03_Funktionen/10_Sichtbarkeit.md).
