@@ -168,3 +168,15 @@ Objektmuster prüfen ausgewählte Eigenschaften eines [Objekts](../02_Datenstruk
 Es müssen nur die ausdrücklich angegebenen Eigenschaften vorhanden sein und den jeweiligen Mustern entsprechen. Weitere Eigenschaften des Objekts werden nicht berücksichtigt.
 
 Auch Objektmuster können beliebig verschachtelte Muster enthalten.
+
+## 1.11.3 Verschachtelung und Kombination
+
+Die verschiedenen Musterarten können miteinander kombiniert und beliebig verschachtelt werden.
+
+```pulsar
+( is <int>, [ > 0, ... ] )
+{ active = true, score = > 0 }
+[ 5, > 0 ] and is <arr<int>>
+```
+
+Für logische Verknüpfungen gelten die allgemeinen Operatoren und deren festgelegte Prioritäten aus [Abschnitt 1.9](./09_Operatoren.md). Strukturelle Muster behalten innerhalb ihrer jeweiligen Datenstruktur ihre eigene Bedeutung.
