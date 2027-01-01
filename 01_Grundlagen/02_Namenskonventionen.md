@@ -134,3 +134,38 @@ _InternalNamespace
 ```
 
 Der führende Unterstrich stellt ausschließlich eine Namenskonvention dar. Er begründet keine eigene Sichtbarkeits- oder Zugriffsregel und sollte generell sparsam eingesetzt werden.
+
+## 1.2.7 Schreibkonventionen
+
+Für die Benennung unterschiedlicher Arten von Bezeichnern werden folgende Schreibweisen empfohlen:
+
+**Snake Case**
+
+Namensräume, Variablen und Funktionen sollten in Snake Case geschrieben werden. Einzelne Wörter werden dabei durch Unterstriche getrennt.
+
+Beispiele:
+
+```text
+eine_variable
+current_user
+berechne_summe
+load_configuration
+```
+
+Camel Case sollte für diese Bezeichner vermieden werden.
+
+**Pascal Case**
+
+Typen und `def`-Definitionen sollten in Pascal Case geschrieben werden. Dabei beginnt jedes Wort mit einem Großbuchstaben.
+
+Dies gilt sowohl für reine Typdefinitionen mit `type` als auch für Definitionen mit `def`.
+
+Beispiele:
+
+```text
+EinTyp
+UserAccount
+DatabaseConnection
+```
+
+Ein führender Unterstrich kann auch bei diesen Bezeichnern verwendet werden, um einen internen Namen zu kennzeichnen.
