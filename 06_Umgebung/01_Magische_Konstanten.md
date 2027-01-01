@@ -4,7 +4,7 @@
 
 Magische Konstanten sind vordefinierte, unmittelbar verfügbare Werte, die Informationen über den aktuellen Quelltext, den [Ausführungskontext](../05_Erweitert/08_Runtime.md), das Programm und dessen Umgebung bereitstellen.
 
-Sie müssen weder importiert noch explizit deklariert werden. Der Zugriff erfolgt direkt über ihren jeweiligen Namen. Die Konstanten stehen nach den Präambeldefinitionen in sämtlichen [Namenskontexten](../01_Grundlagen/05_Scope.md) zur Verfügung. Ihre Verfügbarkeit ist unabhängig davon, ob der Zugriff auf [Modulebene](../06_Umgebung/03_Dateimodule.md), innerhalb eines [Namespace](../05_Erweitert/01_Namensräume.md) oder innerhalb einer [Klasse](../03_Funktionen/07_OOP.md) erfolgt.
+Sie müssen weder importiert noch explizit deklariert werden. Der Zugriff erfolgt direkt über ihren jeweiligen Namen. Die Konstanten stehen nach den Präambeldefinitionen in sämtlichen [Namenskontexten](../01_Grundlagen/05_Scope.md) zur Verfügung. Ihre Verfügbarkeit ist unabhängig davon, ob der Zugriff auf [Modulebene](./03_Dateimodule.md), innerhalb eines [Namespace](../05_Erweitert/01_Namensräume.md) oder innerhalb einer [Klasse](../03_Funktionen/07_OOP.md) erfolgt.
 
 Alle magischen Konstanten sind unveränderlich. Bei zusammengesetzten Werten gilt dies rekursiv für sämtliche enthaltenen Elemente und Eigenschaften. Ein Objekt kann somit weder verändert noch durch das Hinzufügen, Entfernen oder Ersetzen einzelner Eigenschaften modifiziert werden. Entsprechendes gilt für Arrays und andere zusammengesetzte Datentypen.
 
@@ -58,7 +58,7 @@ Die Informationen beziehen sich auf den ursprünglichen Quelltext und nicht auf 
 
 ## 6.1.4 Ausführungs- und Namenskontext
 
-`__cwd__` liefert das aktuelle Arbeitsverzeichnis des laufenden Prozesses. Der Wert entspricht dem tatsächlichen Prozessarbeitsverzeichnis und berücksichtigt Änderungen während der [Programmausführung](../06_Umgebung/04_Programmausführung.md).
+`__cwd__` liefert das aktuelle Arbeitsverzeichnis des laufenden Prozesses. Der Wert entspricht dem tatsächlichen Prozessarbeitsverzeichnis und berücksichtigt Änderungen während der [Programmausführung](./04_Programmausführung.md).
 
 `__exe__` bezeichnet den Pfad der aktuell ausgeführten Programmdatei. Im Gegensatz zu `__file__` bezieht sich diese Konstante nicht auf eine Quelldatei, sondern auf das ausgeführte Programm.
 
@@ -69,3 +69,15 @@ Die Informationen beziehen sich auf den ursprünglichen Quelltext und nicht auf 
 `__fnc__` liefert den lokalen Namen der aktuell ausgeführten [Funktion](../03_Funktionen/03_Funktionen.md). Der Name wird nicht mit dem Namespace oder anderen Namensbestandteilen qualifiziert.
 
 Vollständig qualifizierte Namen können bei Bedarf aus dem jeweiligen Namespace und dem lokalen Namen zusammengesetzt werden.
+
+## 6.1.5 Programm- und Prozessinformationen
+
+`__argc__` und `__argv__` stellen die beim Programmstart übergebenen [Kommandozeilenargumente](./05_Konfiguration.md) bereit. `__argc__` enthält deren Anzahl einschließlich des Programmeintrags. `__argv__` enthält die Argumente als unveränderliches Array von Strings. Der erste Eintrag `__argv__[0]` bezeichnet den Programmnamen beziehungsweise den übergebenen Programmpfad.
+
+Die Verarbeitung und Auflösung von Kommandozeilenargumenten sowie deren Zusammenspiel mit der Präambeldeklaration `#argv` werden in [Abschnitt 6.5](./05_Konfiguration.md) beschrieben.
+
+`__pid__` bezeichnet die Prozess-ID des aktuellen Programms. `__ppid__` bezeichnet die Prozess-ID des zugehörigen Elternprozesses.
+
+`__task__` und `__tid__` beziehen sich auf den aktuellen Ausführungskontext. `__task__` liefert die Identität der aktuellen Runtime-Task, während `__tid__` die Identität des aktuellen Threads bezeichnet.
+
+Tasks und Threads besitzen voneinander unabhängige Identitäten. Eine Task kann auf unterschiedlichen Threads ausgeführt werden, ohne dadurch ihre Task-Identität zu ändern. Umgekehrt können mehrere Tasks nacheinander oder nebenläufig auf demselben Thread ausgeführt werden, siehe [Abschnitt 5.5](../05_Erweitert/05_Nebenläufigkeit.md).
