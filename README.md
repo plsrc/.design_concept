@@ -34,6 +34,18 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [2.11 Indexierung und Memberzugriff](./02_Datenstrukturen/11_Indexierung.md)
 - [ ] [2.12 Dekonstruktion](./02_Datenstrukturen/12_Dekonstruktion.md)
 
+## 3. Funktionen und Auswertung
+
+- [ ] [3.1 Auswertung von Ausdrücken](./03_Funktionen/01_Auswertung.md)
+- [ ] [3.2 Variablen und Konstanten](./03_Funktionen/02_Variablen.md)
+- [ ] [3.3 Benannte und anonyme Funktionen](./03_Funktionen/03_Funktionen.md)
+- [ ] [3.4 Argumente und Rückgabewerte](./03_Funktionen/04_Argumente.md)
+- [ ] [3.5 Closures und Captures](./03_Funktionen/05_Closures.md)
+- [ ] [3.6 Generics und Constraints](./03_Funktionen/06_Generics.md)
+- [ ] [3.7 `def` und Instanzen](./03_Funktionen/07_Def.md)
+- [ ] [3.8 Lazy Evaluation](./03_Funktionen/08_Lazy.md)
+- [ ] [3.9 Funktionsverkettung](./03_Funktionen/09_Funktionsverkettung.md)
+
 ## 4. Kontrollfluss und Fehlerbehandlung
 
 - [ ] [4.1 Kontrollfluss](./04_Kontrollfluss/01_Kontrollfluss.md)
