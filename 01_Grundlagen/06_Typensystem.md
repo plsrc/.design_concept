@@ -139,3 +139,23 @@ Beispiel:
 x <int|null> : null
 y <int> : null -- Typfehler
 ```
+
+### 1.6.4.5 Void-Typ
+
+`void` repräsentiert einen eigenständigen Wert, der insbesondere als Ergebnis eines Blocks auftreten kann, der keinen regulären Rückgabewert liefert.
+
+Ein Block kann `void` als Ergebnis besitzen, wenn seine Auswertung nach den Regeln aus [Abschnitt 1.4](./04_Blockmodell.md) keinen regulären Rückgabewert ergibt. Das gilt gleichermaßen für gewöhnliche Blöcke und Funktionsblöcke.
+
+`void` ist von `undefined` verschieden. Beide Werte sind jedoch im Sinne der nicht-strikten Gleichheitsprüfung gleichwertig. Eine strikte Gleichheitsprüfung unterscheidet sie.
+
+`void` kann als Ergebnis einer Blockauswertung auftreten und entsprechend weiterverwendet werden. Seine Behandlung als Wert und Typ richtet sich nach den allgemeinen Regeln des Typsystems.
+
+### 1.6.4.6 Undefined-Typ
+
+`undefined` repräsentiert einen undefinierten Wert.
+
+Der Typ `undefined` kann ausdrücklich angegeben und als Bestandteil eines anderen Typs verwendet werden.
+
+Unabhängig davon kennzeichnet `undefined` den anfänglichen Initialisierungszustand einer Variablen, solange noch kein Initialisierungswert zugewiesen wurde. Dieser Zustand ist vom deklarierten Typ der Variablen unabhängig.
+
+Eine noch nicht initialisierte Variable darf nicht wie eine regulär initialisierte Variable verwendet werden. Der Compiler muss eine Verwendung verhindern, wenn der nicht initialisierte Zustand zur Compilezeit feststeht.
