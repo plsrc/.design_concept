@@ -97,3 +97,23 @@ entspricht:
 ```pulsar
 not ( a or b )
 ```
+
+### 1.9.1.6 Vergleichsoperatoren
+
+Vergleichsoperatoren prüfen die Beziehung zwischen zwei Werten.
+
+| Operator | Beschreibung |
+|:-:|---|
+| `<` | kleiner als |
+| `<=` | kleiner oder gleich |
+| `>` | größer als |
+| `>=` | größer oder gleich |
+| `=` | einfache Gleichheit |
+| `!=` | einfache Ungleichheit |
+| `===` | strikte Gleichheit |
+| `!==` | strikte Ungleichheit |
+| `<=>` | Drei-Wege-Vergleich (Spaceship-Operator) |
+
+Der Drei-Wege-Vergleich liefert ein Ergebnis, das die Reihenfolge der beiden Operanden zueinander beschreibt: `-1`, wenn der linke Operand kleiner ist, `0`, wenn beide Operanden gleich sind, und `1`, wenn der linke Operand größer ist.
+
+Vergleichsoperatoren können beliebig miteinander verkettet werden. Für solche Vergleichsketten gelten die besonderen Regeln aus [Abschnitt 1.9.6]().
