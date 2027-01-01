@@ -55,3 +55,17 @@ Die Konstanten `__dir__` und `__file__` beziehen sich auf die Quelldatei, in der
 `__line__` bezeichnet die aktuelle Zeile innerhalb der Quelldatei. Der Wert ist abhängig von der jeweiligen Quelltextposition.
 
 Die Informationen beziehen sich auf den ursprünglichen Quelltext und nicht auf die Positionen innerhalb eines erzeugten Kompilats. Die konkrete Bereitstellung dieser Informationen im Kompilat bleibt der Implementierung überlassen.
+
+## 6.1.4 Ausführungs- und Namenskontext
+
+`__cwd__` liefert das aktuelle Arbeitsverzeichnis des laufenden Prozesses. Der Wert entspricht dem tatsächlichen Prozessarbeitsverzeichnis und berücksichtigt Änderungen während der [Programmausführung](../06_Umgebung/04_Programmausführung.md).
+
+`__exe__` bezeichnet den Pfad der aktuell ausgeführten Programmdatei. Im Gegensatz zu `__file__` bezieht sich diese Konstante nicht auf eine Quelldatei, sondern auf das ausgeführte Programm.
+
+`__ns__` liefert den Namen des aktuell geltenden [Namespace](../05_Erweitert/01_Namensräume.md). Verschachtelte Namespaces werden als vollständiger Namespace-Pfad angegeben. Auf der Modulebene (TL-Scope) lautet der Wert `global`.
+
+`__class__` liefert den lokalen Namen der umschließenden [Klasse](../03_Funktionen/07_OOP.md). Innerhalb von Methoden einer solchen Definition bleibt der Wert auf die umschließende Definition bezogen.
+
+`__fnc__` liefert den lokalen Namen der aktuell ausgeführten [Funktion](../03_Funktionen/03_Funktionen.md). Der Name wird nicht mit dem Namespace oder anderen Namensbestandteilen qualifiziert.
+
+Vollständig qualifizierte Namen können bei Bedarf aus dem jeweiligen Namespace und dem lokalen Namen zusammengesetzt werden.
