@@ -34,3 +34,25 @@ tesT
 TEst
 TEST
 ```
+
+## 1.2.3 Reservierte Schlüsselwörter
+
+Schlüsselwörter sind reservierte Namen und dürfen nicht als gewöhnliche Bezeichner verwendet werden.
+
+Ihre Reservierung gilt unabhängig von der Groß- und Kleinschreibung. Beispielsweise sind `if`, `If` und `IF` gleichermaßen reserviert.
+
+Folgende Schlüsselwörter sind reserviert:
+
+```text
+and, as, asserts, async, await, break, case, catch,
+const, continue, def, default, defer, delete, do, each,
+elif, else, exit, export, extends, fail, fall, false,
+finally, for, global, if, implements, import, in, is,
+kill, lazy, match, nand, namespace, new, nor, not,
+null, of, or, pause, private, protected, pure, readonly,
+resume, return, self, spawn, strict, super, switch,
+task, this, throw, true, try, type, undefined, use,
+void, while, xor, xnor, yield
+```
+
+Die Liste der reservierten Schlüsselwörter kann im Zuge der Sprachentwicklung ergänzt oder angepasst werden.
