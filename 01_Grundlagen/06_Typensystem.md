@@ -345,3 +345,9 @@ Pulsar stellt neben den allgemeinen primitiven und komplexen Typen weitere nativ
 `callable` bezeichnet Werte, die aufgerufen werden können. Der Typ ermöglicht es, aufrufbare Werte unabhängig von ihrer konkreten Implementierung zu beschreiben und beispielsweise als Parameter an andere Funktionen zu übergeben.
 
 Ein Wert vom Typ `callable` kann mit der Aufrufsyntax verwendet werden. Die konkreten Aufrufregeln sowie die Definition und Übergabe von Funktionen werden in [Abschnitt 3.3](../03_Funktionen/03_Funktionen.md) behandelt.
+
+### 1.6.12.2 Ergebniswerte
+
+`result<T, E>` repräsentiert das Ergebnis einer Operation, die entweder erfolgreich abgeschlossen wird oder einen Fehler hervorbringt. `T` bezeichnet den Typ des Erfolgswertes, `E` den Typ des Fehlerwertes.
+
+Der Typ ermöglicht es, Erfolg und Fehler als reguläre, statisch typisierte Ergebnisse darzustellen und explizit weiterzuverarbeiten, ohne dafür ausschließlich auf Exceptions angewiesen zu sein. Die konkrete Verwendung und das Zusammenspiel mit der Fehlerbehandlung werden in [Abschnitt 4.6](../04_Kontrollfluss/06_Exceptions.md) behandelt.
