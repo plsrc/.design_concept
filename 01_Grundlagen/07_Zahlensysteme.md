@@ -47,3 +47,24 @@ Oktale Zahlen werden durch das Präfix `0o` eingeleitet. Als Ziffern sind aussch
 a : 0o377
 b : 0o755
 ```
+
+## 1.7.3 Zahlengruppierung
+
+Zur besseren Lesbarkeit dürfen innerhalb von Zahlenliteralen Unterstriche als Trennzeichen verwendet werden. Sie haben keinen Einfluss auf den Zahlenwert.
+
+Unterstriche dürfen ausschließlich zwischen zwei gültigen Ziffern stehen. Sie dürfen insbesondere nicht am Anfang oder Ende eines Zahlenliterals, unmittelbar hinter einem Zahlensystempräfix oder unmittelbar vor beziehungsweise nach einem Dezimalpunkt oder Exponentenkennzeichen stehen.
+
+Diese Regel gilt einheitlich für alle unterstützten Zahlensysteme und Zahlenschreibweisen.
+
+```pulsar
+a : 1_000_000
+b : 0b1111_1111
+c : 0xff_ff
+d : 0o755_644
+e : 1_234.567_890
+f : 1.234_567e+10
+g : 0xDEAD_BEEF
+h : 0x1.8p+1_0
+```
+
+Die Gruppierung ist optional und dient ausschließlich der Lesbarkeit. Position und Anzahl der Unterstriche haben keinen Einfluss auf den dargestellten Zahlenwert.
