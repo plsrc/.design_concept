@@ -353,3 +353,33 @@ vgl. [4.2 Bedingungen](../04_Kontrollfluss/02_Bedingungen.md)
 Verkettete Vergleiche werden von links nach rechts ausgewertet. Sobald ein Teilvergleich `false` ergibt, wird die weitere Auswertung abgebrochen.
 
 Zwischenoperanden werden dabei nur einmal ausgewertet.
+
+## 1.9.6 Vergleichsverkettung und einmalige Auswertung
+
+Vergleichsoperatoren können beliebig miteinander verkettet werden. Eine zusammenhängende Vergleichskette wird als eine logische Einheit ausgewertet.
+
+```pulsar
+5 <= a < 10
+```
+
+Eine solche Vergleichskette entspricht logisch:
+
+```pulsar
+5 <= a and a < 10
+```
+
+Der Zwischenoperand `a` wird dabei nur einmal ausgewertet.
+
+Auch unterschiedliche Vergleichsoperatoren können innerhalb derselben Kette kombiniert werden:
+
+```pulsar
+a < b <= c != d
+```
+
+Die Vergleichsoperatoren einer zusammenhängenden Kette werden unabhängig von ihren jeweiligen Prioritätsstufen in der geschriebenen Reihenfolge miteinander verknüpft. Die Prioritätsunterschiede zwischen relationalen und Gleichheitsoperatoren führen innerhalb einer solchen Kette nicht zu einer Aufteilung in getrennte Ausdrücke.
+
+Die Auswertung erfolgt von links nach rechts. Jeder Operand wird höchstens einmal ausgewertet. Sobald ein Teilvergleich `false` ergibt, wird die restliche Kette nicht weiter ausgewertet.
+
+Allgemein gilt für die Operatorauswertung, dass Operanden nicht unbeabsichtigt mehrfach ausgewertet werden dürfen. Insbesondere bei zusammengesetzten und bedingten Zuweisungen muss sichergestellt sein, dass ein Operand mit möglichen Seiteneffekten nicht durch die Operatorimplementierung mehrfach ausgewertet wird.
+
+Weitere Muster und die Möglichkeit zur Verknüpfung unterschiedlicher Operatoren zum Musterabgleich oder der Gleichheitsprüfung finden sich im Abschnitt [1.11 Muster](./11_Muster.md).
