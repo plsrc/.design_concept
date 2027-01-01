@@ -277,3 +277,19 @@ Die Typangabe ist optional. Mehrere Einträge sind zulässig, beispielsweise fü
 -- @throws <TypeError> Der übergebene Wert hat einen ungültigen Typ.
 -- @throws Bei ungültigem Zustand der Verbindung.
 ```
+
+### 1.12.3.6 Beispiele
+
+**`@example`**
+
+```pulsar
+-- @example
+-- add ( 2, 3 )
+-- >> 5
+```
+
+Kennzeichnet ein Beispiel. Der Inhalt beginnt zwingend in der nächsten Kommentarzeile. Text direkt hinter `@example` ist unzulässig.
+
+Der Inhalt erstreckt sich bis zur nächsten Direktive oder bis zum Ende des Kommentarblocks.
+
+Mehrere Beispiele innerhalb eines Kommentarblocks sind zulässig.
