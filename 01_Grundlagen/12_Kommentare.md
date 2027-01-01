@@ -396,3 +396,18 @@ Eine Dokumentation ohne Typangabe ist ebenfalls zulässig:
 ```pulsar
 -- @arg a Beschreibung des Arguments
 ```
+
+## 1.12.5 Mehrfachverwendung und optionale Angaben
+
+Die Direktiven unterscheiden sich hinsichtlich ihrer Wiederholbarkeit.
+
+Mehrfach verwendbar sind insbesondere `@see`, `@link`, `@throws`, `@example`, `@todo`, `@note` und `@warn` sowie:
+
+- `@arg` und `@ret` für unterschiedliche Argumente, Pfade oder Typvarianten
+- `@generic` für unterschiedliche generische Parameter
+
+`@arg` und `@ret` dürfen unterschiedliche Bestandteile desselben Arguments beziehungsweise Rückgabewerts dokumentieren. Auch mehrere Typvarianten desselben Pfades sind möglich, sofern jede Pfad-Typ-Kombination eindeutig bleibt.
+
+Metadaten wie `@author`, `@version`, `@since`, `@copyright` und `@license` sind grundsätzlich einmal pro Kommentarblock vorgesehen. `@deprecated` ist ebenfalls einmal pro Definition vorgesehen.
+
+Die Dokumentation muss nicht bzw. nicht vollständig sein. Es ist beispielsweise zulässig, nur ein einzelnes Argument, eine bestimmte Property oder einen Teil des Rückgabewerts zu beschreiben. Fehlende Dokumentation ist kein Fehler.
