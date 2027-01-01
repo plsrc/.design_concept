@@ -67,3 +67,17 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [5.8 Runtime](./05_Erweitert/08_Runtime.md)
 - [ ] [5.9 `$`-Umgebung](./05_Erweitert/09_$_Umgebung.md)
 - [ ] [5.10 Erweitertes Typensystem](./05_Erweitert/10_Typensystem.md)
+
+## 6. Programme und Ausführungsumgebung
+
+- [ ] [6.1 Magische Konstanten](./06_Umgebung/01_Magische_Konstanten.md)
+- [ ] [6.2 Import und Export](./06_Umgebung/02_Import_Export.md)
+- [ ] [6.3 Dateimodule und Initialisierung](./06_Umgebung/03_Dateimodule.md)
+- [ ] [6.4 Programmausführung](./06_Umgebung/04_Programmausführung.md)
+- [ ] [6.5 Konfiguration und CLI-Argumente](./06_Umgebung/05_Konfiguration.md)
+
+## 7. Compiler, Build und Ökosystem
+
+- [ ] [7.1 Compilerarchitektur](./07_Ökosystem/01_Compilerarchitektur.md)
+- [ ] [7.2 Standardbibliotheken](./07_Ökosystem/02_Standardbibliotheken.md)
+- [ ] [7.3 Paketverwaltung](./07_Ökosystem/03_Paketverwaltung.md)
