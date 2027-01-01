@@ -8,7 +8,7 @@ Alle Quelldateien müssen grundsätzlich als UTF-8 ohne Byte Order Mark (BOM) vo
 
 Ein vorhandenes UTF-8-BOM am Anfang einer Quelldatei wird vom Compiler entfernt. In diesem Fall gibt der Compiler eine Warnung aus. Die Verwendung von BOMs wird grundsätzlich nicht empfohlen.
 
-Die konkrete interne Speicherrepräsentation von Strings ist implementierungsabhängig. Das beobachtbare Verhalten muss jedoch den festgelegten UTF-8- und Unicode-Regeln entsprechen.
+Die konkrete interne Speicherrepräsentation von [Strings](../02_Datenstrukturen/03_Zeichenketten.md) ist implementierungsabhängig. Das beobachtbare Verhalten muss jedoch den festgelegten UTF-8- und Unicode-Regeln entsprechen.
 
 Andere Zeichenkodierungen werden nicht implizit verarbeitet oder konvertiert. Ihre Verarbeitung und Konvertierung erfolgt ausdrücklich über dafür vorgesehene Funktionen der Standardbibliothek.
 
@@ -51,7 +51,7 @@ Pulsar führt keine automatische Unicode-Normalisierung durch.
 
 Die ursprüngliche Codepointfolge eines Strings bleibt unverändert erhalten. Auch dann, wenn unterschiedliche Codepointfolgen bei der Darstellung identisch oder nahezu identisch erscheinen.
 
-Die verschiedenen Unicode-Normalisierungsformen NFC, NFD, NFKC und NFKD können ausdrücklich über Funktionen der Standardbibliothek angewendet werden.
+Die verschiedenen Unicode-Normalisierungsformen NFC, NFD, NFKC und NFKD können ausdrücklich über Funktionen der [Standardbibliothek](../07_Ökosystem/03_Standardbibliotheken.md) angewendet werden.
 
 ## 1.8.6 Ungültige Zeichen- und Bytefolgen
 

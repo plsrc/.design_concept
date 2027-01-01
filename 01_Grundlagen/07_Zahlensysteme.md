@@ -2,7 +2,7 @@
 
 ## 1.7.1 Allgemeines
 
-Pulsar unterstützt mehrere Zahlensysteme und Zahlenschreibweisen, damit Zahlen sowohl in gewöhnlichem Anwendungscode als auch in technischen, mathematischen und hardwarenahen Kontexten kompakt und eindeutig dargestellt werden können.
+Pulsar unterstützt mehrere Zahlensysteme und Zahlenschreibweisen, damit [Zahlen](../02_Datenstrukturen/02_Zahlen.md) sowohl in gewöhnlichem Anwendungscode als auch in technischen, mathematischen und hardwarenahen Kontexten kompakt und eindeutig dargestellt werden können.
 
 Für ganzzahlige Zahlenliterale werden das Dezimal-, Hexadezimal-, Binär- und Oktalsystem unterstützt. Fließkommazahlen können dezimal oder hexadezimal dargestellt werden.
 
@@ -123,7 +123,7 @@ Für hexadezimale Fließkommaliterale ist ein Exponent mit `p` erforderlich. Dad
 
 ## 1.7.7 Vorzeichen
 
-Ein vorangestelltes positives oder negatives Vorzeichen ist nicht Bestandteil des Zahlenliterals selbst, sondern wird als entsprechender unärer Operator verarbeitet.
+Ein vorangestelltes positives oder negatives Vorzeichen ist nicht Bestandteil des Zahlenliterals selbst, sondern wird als entsprechender [unärer Operator](./09_Operatoren.md) verarbeitet.
 
 Vorzeichen können sowohl bei ganzzahligen als auch bei Fließkommaliteralen verwendet werden.
 
