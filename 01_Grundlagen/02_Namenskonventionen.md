@@ -56,3 +56,26 @@ void, while, xor, xnor, yield
 ```
 
 Die Liste der reservierten Schlüsselwörter kann im Zuge der Sprachentwicklung ergänzt oder angepasst werden.
+
+## 1.2.4 Namensklassen
+
+Pulsar unterscheidet anhand der Schreibweise zwischen zwei Namensklassen für Variablenbindungen. Die Zuordnung zu einer Namensklasse bestimmt, ob eine Variablenbindung nach ihrer Definition erneut zugewiesen werden kann.
+
+### 1.2.4.1 Konstanten-Namensklasse
+
+Bezeichner, die ausschließlich aus Großbuchstaben, Ziffern und Unterstrichen bestehen, gehören zur Konstanten-Namensklasse. Sie dürfen keinen Kleinbuchstaben enthalten.
+
+Diese Regel gilt auch für Bezeichner mit einem führenden Unterstrich.
+
+Beispiele:
+
+```pulsar
+PI : 3.141592653589793
+MAX_RETRIES : 5
+DEFAULT_TIMEOUT : 30
+_INTERNAL_CACHE : []
+```
+
+Variablenbindungen dieser Namensklasse sind unveränderlich. Eine erneute Zuweisung nach der Definition ist nicht zulässig.
+
+Die Unveränderlichkeit betrifft ausschließlich die Variablenbindung selbst. Die darüber gebundenen Werte werden dadurch nicht automatisch unveränderlich. Eigenschaften von Objekten und Elemente von Arrays bleiben grundsätzlich veränderlich.
