@@ -47,3 +47,11 @@ Die bereitgestellten Werte unterscheiden sich hinsichtlich ihrer Ermittlung:
 | `__cfg__` | `obj` | Laufzeit | Aufgelöste Konfigurationsinhalte |
 | `__pkg__` | `obj\|undefined` | Statisch | Manifest des aktuellen Pakets |
 | `__meta__` | `obj` | Laufzeit | Projekt-, Paket- und Runtime-Metadaten |
+
+## 6.1.3 Quelldatei und Quelltext
+
+Die Konstanten `__dir__` und `__file__` beziehen sich auf die Quelldatei, in der sich die jeweilige Zugriffsstelle befindet. `__dir__` liefert deren Verzeichnis, `__file__` den vollständigen Pfad.
+
+`__line__` bezeichnet die aktuelle Zeile innerhalb der Quelldatei. Der Wert ist abhängig von der jeweiligen Quelltextposition.
+
+Die Informationen beziehen sich auf den ursprünglichen Quelltext und nicht auf die Positionen innerhalb eines erzeugten Kompilats. Die konkrete Bereitstellung dieser Informationen im Kompilat bleibt der Implementierung überlassen.
