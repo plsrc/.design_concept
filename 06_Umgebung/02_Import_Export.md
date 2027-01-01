@@ -102,3 +102,60 @@ Der Importname `io` wird im TL-Scope reserviert. Die einzelnen Definitionen des 
 Ein Modul muss mindestens eine exportierte Definition bereitstellen, um über `import` importiert werden zu können. Der Import eines Moduls ohne Exporte ist ein Compilerfehler.
 
 Die Ausführung eines Moduls unabhängig von der Übernahme seiner Exporte sowie die damit verbundenen Seiteneffekte und die Modulinitialisierung werden in [Abschnitt 6.3](./03_Dateimodule.md) behandelt.
+
+## 6.2.4 Importquellen
+
+Pulsar unterscheidet grundsätzlich drei Importquellen. Die Schreibweise bestimmt eindeutig, aus welcher Quelle ein Import aufgelöst wird.
+
+### 6.2.4.1 Standardbibliotheken
+
+[Standardbibliotheken](../07_Ökosystem/03_Standardbibliotheken.md) werden über den reservierten Namensraum `lib` angesprochen.
+
+```pulsar
+import lib.io
+import lib.math
+```
+
+Standardbibliotheken sind Bestandteil der Pulsar-Umgebung und müssen nicht separat installiert werden.
+
+### 6.2.4.2 Installierte Pakete
+
+Installierte [Pakete](../07_Ökosystem/05_Paketverwaltung.md) werden über ihren jeweiligen Paketnamen importiert. Einzelne Einstiegspunkte eines Pakets können über einen qualifizierten Namen angesprochen werden.
+
+```pulsar
+import http
+import my_package
+
+import http.fetch
+import http.query
+```
+
+Die verfügbaren Einstiegspunkte eines Pakets müssen ausdrücklich im jeweiligen [Paketmanifest](../07_Ökosystem/05_Paketverwaltung.md) definiert sein. Ein Import kann ausschließlich auf dort deklarierte Einstiegspunkte zugreifen.
+
+Pakete können mit einer konkreten Version importiert werden. Die Versionsangabe erfolgt über `@` und eine vollständige Versionsnummer im Semver-Format `X.Y.Z`.
+
+```pulsar
+import http@2.1.0
+import http@3.3.6
+```
+
+Damit können unterschiedliche Versionen desselben Pakets innerhalb eines Projekts verwendet werden. Die daraus entstehenden Namenskollisionen richten sich nach den allgemeinen Regeln zur Namensauflösung und werden in [Abschnitt 6.2.5]() behandelt.
+
+### 6.2.4.3 Projekteigene Dateien
+
+[Dateien](./03_Dateimodule.md) innerhalb des eigenen Projekts werden ausschließlich über relative Pfade importiert.
+
+Ein relativer Importpfad muss immer mit `.` oder `..` beginnen. Dadurch ist eine Verwechslung mit Standardbibliotheken oder installierten Paketen ausgeschlossen.
+
+```pulsar
+import ../core/Database
+import ../core/User
+import ../utils/formatter
+import ./calculations
+```
+
+Die Dateiendung wird bei Importen nicht angegeben. Sie ist nicht Bestandteil des Modulnamens.
+
+Eine automatische Auflösung über eine Datei namens `index.puls` findet nicht statt. Der angegebene Pfad muss eindeutig auf eine vorhandene Quelldatei aufgelöst werden können.
+
+Nicht auflösbare Importe sind grundsätzlich Compilerfehler. Das gilt gleichermaßen für nicht vorhandene Dateien, Standardbibliotheken, nicht installierte Pakete und nicht deklarierte Paketeinstiegspunkte.
