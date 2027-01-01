@@ -117,11 +117,11 @@ Tupelmuster prüfen die Struktur und die einzelnen Positionen eines Tupels. Die 
 ( is <int>, is <string> )
 ```
 
-Tupelmuster können beliebig verschachtelt werden. Die einzelnen Positionen können wiederum einfache, logische oder strukturelle Muster enthalten. Vgl. [Abschnitt 2.5](../02_Datenstrukturen/05_Tupel.md) zur Syntax und Verwendung von Tupeln.
+Tupelmuster können beliebig verschachtelt werden. Vgl. [Abschnitt 2.5](../02_Datenstrukturen/05_Tupel.md) zur Syntax und Verwendung von Tupeln.
 
 ### 1.11.2.9 Array- und Tensormuster
 
-Array- und Tensormuster prüfen die einzelnen Positionen einer geordneten Datenstruktur. Die Elemente werden durch Kommata getrennt und können jeweils eigene Muster enthalten.
+Array- und Tensormuster prüfen die Struktur und die einzelnen Positionen einer geordneten Datenstruktur. Die Elemente können jeweils eigene Muster enthalten.
 
 ```pulsar
 []
@@ -130,33 +130,11 @@ Array- und Tensormuster prüfen die einzelnen Positionen einer geordneten Datens
 [ 1, > 0 ]
 ```
 
-Ohne einen Restoperator `...` muss die Anzahl der Elemente exakt mit der angegebenen Struktur übereinstimmen.
-
-Ausgelassene Positionen werden übersprungen und nicht geprüft. Die Position des jeweiligen Elements bleibt dabei erhalten.
-
-```pulsar
-[ 5, , > 0 ]
-```
-
-Das erste Element muss den Wert `5` besitzen. Das zweite Element wird nicht geprüft. Das dritte Element muss größer als `0` sein.
-
-Die Positionsangaben können auch innerhalb verschachtelter Strukturen verwendet werden. Die Syntax gilt gleichermaßen für Tensoren.
+Die Syntax gilt gleichermaßen für Arrays und Tensoren.
 
 Details zu Arrays in [Abschnitt 2.4](../02_Datenstrukturen/04_Arrays.md) und Tensoren in [Abschnitt 2.7](../02_Datenstrukturen/07_Tensoren.md).
 
-### 1.11.2.10 Restoperator
-
-Der Restoperator `...` kann innerhalb von Array- und Tensormustern am Ende verwendet werden. Er erfasst die verbleibenden Elemente, ohne diese auf weitere Bedingungen zu prüfen.
-
-```pulsar
-[ 5, > 0, ... ]
-```
-
-Die ersten beiden Elemente werden geprüft. Alle weiteren Elemente werden durch `...` erfasst und bleiben ungeprüft.
-
-Der Restoperator ist optional. Ohne ihn muss die Anzahl der Elemente exakt mit dem angegebenen Muster übereinstimmen.
-
-### 1.11.2.11 Objektmuster
+### 1.11.2.10 Objektmuster
 
 Objektmuster prüfen ausgewählte Eigenschaften eines [Objekts](../02_Datenstrukturen/06_Objekte.md). Die Eigenschaften werden anhand ihrer Namen angegeben und können jeweils mit eigenen Mustern geprüft werden.
 
@@ -169,7 +147,37 @@ Es müssen nur die ausdrücklich angegebenen Eigenschaften vorhanden sein und de
 
 Auch Objektmuster können beliebig verschachtelte Muster enthalten.
 
-## 1.11.3 Verschachtelung und Kombination
+## 1.11.3 Auslassungen und Restoperator
+
+Bei Tupel-, Array- und Tensormustern können einzelne Positionen ausgelassen oder verbleibende Elemente mit dem Restoperator erfasst werden.
+
+### 1.11.3.1 Ausgelassene Positionen
+
+Eine ausgelassene Position wird durch zwei aufeinanderfolgende Kommata `, ,` gekennzeichnet. Das entsprechende Element wird übersprungen und nicht geprüft. Seine Position innerhalb der Datenstruktur bleibt dabei erhalten.
+
+```pulsar
+( 5, , > 0 )
+[ 5, , > 0 ]
+```
+
+Das erste Element muss den Wert `5` besitzen. Das zweite Element wird nicht geprüft. Das dritte Element muss größer als `0` sein.
+
+Ausgelassene Positionen können auch innerhalb verschachtelter Strukturen verwendet werden. Die Syntax gilt gleichermaßen für Tupel, Arrays und Tensoren.
+
+### 1.11.3.2 Restoperator
+
+Der Restoperator `...` kann innerhalb von Tupel-, Array- und Tensormustern am Ende verwendet werden. Er erfasst die verbleibenden Elemente, ohne diese auf weitere Bedingungen zu prüfen.
+
+```pulsar
+( 5, > 0, ... )
+[ 5, > 0, ... ]
+```
+
+Die ersten beiden Elemente werden geprüft. Alle weiteren Elemente werden durch `...` erfasst und bleiben ungeprüft.
+
+Der Restoperator ist optional. Ohne ihn muss die Anzahl der Elemente exakt mit der angegebenen Musterstruktur übereinstimmen.
+
+## 1.11.4 Verschachtelung und Kombination
 
 Die verschiedenen Musterarten können miteinander kombiniert und beliebig verschachtelt werden.
 
