@@ -45,6 +45,7 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [3.7 Objektorientierte Programmierung](./03_Funktionen/07_OOP.md)
 - [ ] [3.8 Lazy Evaluation](./03_Funktionen/08_Lazy.md)
 - [ ] [3.9 Funktionsverkettung](./03_Funktionen/09_Funktionsverkettung.md)
+- [ ] [3.10 Sichtbarkeit und Zugriffsschutz](./03_Funktionen/10_Sichtbarkeit.md)
 
 ## 4. Kontrollfluss und Fehlerbehandlung
 
