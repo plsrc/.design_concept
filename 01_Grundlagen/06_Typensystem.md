@@ -104,3 +104,15 @@ Die primitiven Typen bilden die Grundlage für zusammengesetzte Typen und weiter
 true
 false
 ```
+
+### 1.6.4.2 Numerische Typen
+
+Pulsar stellt fünf primitive numerische Typen bereit:
+
+- `byte`: Vorzeichenlose Ganzzahl mit 8 Bit.
+- `int`: Vorzeichenbehaftete Ganzzahl mit 64 Bit.
+- `bigint`: Vorzeichenbehaftete Ganzzahl mit beliebiger Genauigkeit.
+- `float`: Gleitkommazahl nach IEEE 754 Binary64.
+- `decimal`: Dezimalgleitkommazahl nach IEEE 754 Decimal64.
+
+Die Wertebereiche, Genauigkeiten und arithmetischen Eigenschaften der numerischen Typen werden in [Abschnitt 2.2](../02_Datenstrukturen/02_Zahlen.md) behandelt.
