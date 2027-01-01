@@ -259,3 +259,21 @@ createUser ( ... ) <User> : ...
 ```
 
 Verschachtelte Properties und Indizes sind ebenfalls möglich.
+
+### 1.12.3.5 Fehler
+
+**`@throws`**
+
+```pulsar
+-- @throws [<type>] [description]
+```
+
+Dokumentiert mögliche Fehler beziehungsweise Ausnahmen einer Definition.
+
+Die Typangabe ist optional. Mehrere Einträge sind zulässig, beispielsweise für unterschiedliche Fehlertypen oder Fehlerursachen.
+
+```pulsar
+-- @throws <RangeError> Der Wert liegt außerhalb des gültigen Bereichs.
+-- @throws <TypeError> Der übergebene Wert hat einen ungültigen Typ.
+-- @throws Bei ungültigem Zustand der Verbindung.
+```
