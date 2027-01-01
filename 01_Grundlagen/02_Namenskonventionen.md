@@ -16,3 +16,21 @@ Ein einzelner Unterstrich am Anfang ist zulässig. Mehrere unmittelbar aufeinand
 Unicode-Zeichen und sonstige Sonderzeichen sind in gewöhnlichen Bezeichnern nicht zulässig.
 
 Für Bezeichner ist keine maximale Länge festgelegt.
+
+## 1.2.2 Groß- und Kleinschreibung
+
+Pulsar unterscheidet bei Bezeichnern zwischen Groß- und Kleinschreibung (case-sensitive).
+
+Bezeichner, die sich ausschließlich durch ihre Groß- und Kleinschreibung unterscheiden, gelten als unterschiedliche Namen.
+
+Beispielsweise sind folgende Bezeichner voneinander verschieden:
+
+```text
+test
+Test
+tEst
+teSt
+tesT
+TEst
+TEST
+```
