@@ -55,3 +55,7 @@ Pulsar unterstützt grundsätzlich Operationen zwischen Skalaren und Tensoren in
 - Skalar mit Tensor
 - Tensor mit Skalar
 - Tensor mit Tensor
+
+## 1.1.5 Einheitliches Blockmodell
+
+Pulsar implementiert ein einheitliches Modell zur Definition und Auswertung von Blöcken.
