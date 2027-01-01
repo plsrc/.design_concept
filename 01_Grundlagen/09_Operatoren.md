@@ -44,3 +44,16 @@ Die Operatoren verändern den Wert ihres Operanden um eins.
 | Prä-Dekrement | `--a` | Verringert den Wert von `a` um eins und liefert den neuen Wert von `a`. |
 
 Präfix- und Postfixvarianten folgen der klassischen Semantik.
+
+### 1.9.1.4 Bitweise Operatoren
+
+Bitweise Operatoren arbeiten auf der binären Darstellung ihrer Operanden.
+
+| Operator | Beschreibung |
+|:-:|---|
+| `&` | Bitweises AND |
+| `\|` | Bitweises OR |
+| `^` | Bitweises XOR |
+| `~` | Bitweise Negation |
+| `<<` | Linksverschiebung |
+| `>>` | Rechtsverschiebung |
