@@ -460,3 +460,13 @@ Operationen mit einer speziellen mathematischen Bedeutung werden nicht durch ein
 Stattdessen stehen dafür eigene Funktionen oder Memberfunktionen zur Verfügung.
 
 Die konkrete Datenstruktur, Dimensionskompatibilität und speziellen mathematischen Operationen werden in [Abschnitt 2.7](../02_Datenstrukturen/07_Tensoren.md) behandelt.
+
+## 1.9.9 Typspezifische Operatorsemantik
+
+Die konkrete Wirkung eines Operators kann vom Typ seiner Operanden abhängen.
+
+Die hier definierten Operatoren und allgemeinen Auswertungsregeln gelten unabhängig von einer konkreten Typimplementierung. Typabhängige Besonderheiten, zulässige Operandenkombinationen und gegebenenfalls erforderliche [Typumwandlungen](../05_Erweitert/11_Casting.md) werden in den jeweiligen Abschnitten des [Typensystems](./06_Typensystem.md) und der betreffenden Datenstrukturen festgelegt.
+
+Insbesondere die Semantik einfacher und strikter Gleichheit sowie die Abgrenzung von Wertvergleichen und Typprüfungen richtet sich nach den Regeln des Typensystems.
+
+Spezielle mathematische Operationen werden nicht durch eine abweichende Bedeutung regulärer Operatoren eingeführt.
