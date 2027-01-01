@@ -106,11 +106,13 @@ Nicht-variable Definitionen müssen Namen aus der gewöhnlichen Namensklasse ver
 
 Dies betrifft insbesondere:
 
-- Funktionen und Methoden
+- Funktionen
+- Methoden
 - Namensräume
 - Dateimodule
 - Typen
-- Definitionen mit `def`
+- Klassen
+- Enums
 
 Beispiele:
 
@@ -156,9 +158,7 @@ Camel Case sollte für diese Bezeichner vermieden werden.
 
 **Pascal Case**
 
-Typen und `def`-Definitionen sollten in Pascal Case geschrieben werden. Dabei beginnt jedes Wort mit einem Großbuchstaben.
-
-Dies gilt sowohl für reine Typdefinitionen mit `type` als auch für Definitionen mit `def`.
+Typen, Klassen und Enums sollten in Pascal Case geschrieben werden. Dabei beginnt jedes Wort mit einem Großbuchstaben.
 
 Beispiele:
 
@@ -166,6 +166,7 @@ Beispiele:
 EinTyp
 UserAccount
 DatabaseConnection
+Gender
 ```
 
 Ein führender Unterstrich kann auch bei diesen Bezeichnern verwendet werden, um einen internen Namen zu kennzeichnen.
@@ -190,6 +191,6 @@ vorzuziehen.
 
 In geeigneten Kontexten sind kurze Bezeichner wie `i`, `j`, `k` oder `x` längeren Namen vorzuziehen. Dies gilt beispielsweise für Schleifenvariablen oder interne Zähler.
 
-Bezeichner sollten nach Möglichkeit in englischer Sprache gewählt werden. Dies gilt gleichermaßen für [Datei- und Verzeichnisnamen](./03_Projektstruktur.md) sowie für Variablen, Funktionen, Namensräume, Typen, `def`-Definitionen und Konstanten.
+Bezeichner sollten nach Möglichkeit in englischer Sprache gewählt werden. Dies gilt gleichermaßen für [Datei- und Verzeichnisnamen](./03_Projektstruktur.md) sowie für Variablen, Funktionen, Namensräume, Typen, Klassen, Enums und Konstanten.
 
 Insbesondere bei veröffentlichtem Code sollte eine einheitliche englische Benennung angestrebt werden, um die internationale Verständlichkeit und Zugänglichkeit zu verbessern.
