@@ -62,3 +62,15 @@ Beliebige Bytefolgen können unabhängig davon verarbeitet werden. Die Umwandlun
 Enthält eine Bytefolge ungültige UTF-8-Sequenzen, schlägt die reguläre Konvertierung fehl. Eine automatische Ersetzung ungültiger Sequenzen durch das Unicode-Ersatzzeichen `U+FFFD` findet nicht statt.
 
 Eine alternative Konvertierung mit Ersetzungsstrategie kann ausdrücklich über Funktionen der Standardbibliothek erfolgen.
+
+## 1.8.7 Weiterführende Zeichen- und String-Verarbeitung
+
+Weiterführende Funktionen zur Verarbeitung von Text und Unicode werden durch die Standardbibliothek bereitgestellt.
+
+Dazu zählen insbesondere:
+
+- Zugriff auf die UTF-8-Bytefolge und deren Länge.
+- Graphemsegmentierung und Verarbeitung von Graphemclustern.
+- Unicode-Normalisierung.
+- Verarbeitung und Konvertierung anderer Zeichenkodierungen.
+- Konvertierung ungültiger UTF-8-Daten mit alternativen Fehler- und Ersetzungsstrategien.
