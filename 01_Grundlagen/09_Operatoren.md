@@ -130,3 +130,20 @@ Vergleichsoperatoren können beliebig miteinander verkettet werden. Für solche 
 `not in` und `is not` sind festgelegte zusammengesetzte Schreibweisen. Die Reihenfolge ihrer Bestandteile ist verbindlich.
 
 Die Typprüfungen mit `is` und `is not` unterstützen die Eingrenzung möglicher Typen innerhalb entsprechender Kontexte, siehe [Type Narrowing](./06_Typensystem.md).
+
+### 1.9.1.8 Bereichsoperator
+
+Der Bereichsoperator bildet einen Wertebereich zwischen zwei Grenzen.
+
+```pulsar
+4..8
+```
+
+Bereiche können beispielsweise zusammen mit `in` und `not in` verwendet werden:
+
+```pulsar
+if x in 4..8 : ...
+if y not in 0..10 : ...
+```
+
+Die genaue Semantik eines Bereichs, insbesondere die Behandlung seiner Grenzen, richtet sich nach der Definition des jeweiligen Bereichstyps.
