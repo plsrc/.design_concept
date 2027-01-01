@@ -60,3 +60,24 @@ z : undefined    -- Gültige Zuweisung
 ```
 
 Der deklarierte Typ bleibt während der gesamten Lebensdauer einer Variablen unverändert.
+
+### 1.6.3.1 Konstanten ohne Initialisierungswert
+
+Auch Konstanten dürfen ohne Initialisierungswert definiert werden. Da Konstanten nach ihrer Definition nicht mehr zugewiesen werden können, bleibt eine solche Konstante dauerhaft `undefined`.
+
+Folgende Definitionen sind gültig:
+
+```pulsar
+_EINE_KONSTANTE : undefined
+UNDEF <undefined>
+```
+
+Die erste Konstante wird ausdrücklich mit dem Wert `undefined` initialisiert. Bei der zweiten wird der Typ `undefined` explizit angegeben; ein Initialisierungswert ist nicht erforderlich.
+
+Bei folgender Definition muss der Compiler mindestens eine Warnung ausgeben:
+
+```pulsar
+PI <int>
+```
+
+Die Konstante besitzt den deklarierten Typ `int`, erhält jedoch keinen Initialisierungswert. Da eine nachträgliche Initialisierung nicht möglich ist, kann sie dauerhaft keinen gültigen `int`-Wert enthalten. Dies gilt für alle Typen abgesehen von `undefined`.
