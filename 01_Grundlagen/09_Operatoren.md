@@ -117,3 +117,16 @@ Vergleichsoperatoren prüfen die Beziehung zwischen zwei Werten.
 Der Drei-Wege-Vergleich liefert ein Ergebnis, das die Reihenfolge der beiden Operanden zueinander beschreibt: `-1`, wenn der linke Operand kleiner ist, `0`, wenn beide Operanden gleich sind, und `1`, wenn der linke Operand größer ist.
 
 Vergleichsoperatoren können beliebig miteinander verkettet werden. Für solche Vergleichsketten gelten die besonderen Regeln aus [Abschnitt 1.9.6]().
+
+### 1.9.1.7 Zugehörigkeits- und Typprüfungsoperatoren
+
+| Operator | Beschreibung |
+|:-:|---|
+| `in` | Prüft, ob ein Wert in einer Sammlung oder einem Bereich enthalten ist. |
+| `not in` | Prüft, ob ein Wert nicht enthalten ist. |
+| `is` | Prüft, ob ein Wert einem bestimmten Typ entspricht. |
+| `is not` | Prüft, ob ein Wert nicht einem bestimmten Typ entspricht. |
+
+`not in` und `is not` sind festgelegte zusammengesetzte Schreibweisen. Die Reihenfolge ihrer Bestandteile ist verbindlich.
+
+Die Typprüfungen mit `is` und `is not` unterstützen die Eingrenzung möglicher Typen innerhalb entsprechender Kontexte, siehe [Type Narrowing](./06_Typensystem.md).
