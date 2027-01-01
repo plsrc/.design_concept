@@ -382,3 +382,15 @@ value : @p
 Dabei bezeichnet `@a` die Adresse von `a`, während `@p` den über `p` referenzierten Wert auswertet.
 
 Pointertypen ermöglichen den expliziten Zugriff auf Speicheradressen und bilden eine Grundlage für systemnahe Programmierung. Ihre genaue Semantik, Verwendung und Einbindung in das [Speichermodell](../05_Erweitert/04_Speicherverwaltung.md) werden in [Abschnitt 5.2](../05_Erweitert/02_Pointer.md) behandelt.
+
+## 1.6.14 Generics und eigene Typen
+
+Pulsar unterstützt generische Typen. Diese ermöglichen Typdefinitionen, die über Typparameter an unterschiedliche konkrete Typen angepasst werden können. Dadurch lassen sich wiederverwendbare Datenstrukturen und Abstraktionen mit statischer Typprüfung realisieren.
+
+Auch die nativen komplexen Typen können generische Parameter verwenden, beispielsweise `arr<T>`, `map<K, V>` und `tensor<T>`.
+
+Die Definition generischer Typen, Typparameter und Constraints wird in [Abschnitt 3.6](../03_Funktionen/06_Generics.md) behandelt.
+
+Darüber hinaus unterstützt Pulsar die Definition eigener Typen und die programmatische Beschreibung ihrer Eigenschaften und Beziehungen zu anderen Typen. Dazu gehören insbesondere die Konzepte `extends` und `implements`, mit denen Typbeziehungen und die Erfüllung definierter Schnittstellen beziehungsweise Anforderungen beschrieben werden können.
+
+Die vollständige Semantik der Definition und Erweiterung eigener Typen sowie der zugehörigen Metaprogrammierung wird in [Abschnitt 5.10](../05_Erweitert/10_Typensystem.md) behandelt.
