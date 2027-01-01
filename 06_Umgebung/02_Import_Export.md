@@ -80,3 +80,25 @@ export print
 ```
 
 Die ursprüngliche Definition wird dabei nicht erneut definiert. Der Export stellt lediglich die bereits importierte Definition unter dem lokalen Namen erneut zur Verfügung.
+
+## 6.2.3 Import
+
+Importdeklarationen binden Definitionen anderer Dateimodule in den [Namenskontext](../01_Grundlagen/05_Scope.md) der importierenden Datei ein.
+
+Ein Import reserviert grundsätzlich genau einen Namen im TL-Scope der importierenden Datei. Die einzelnen exportierten Definitionen eines Moduls werden nicht automatisch als eigenständige Namen in diesem TL-Scope reserviert.
+
+Ein vollständiger Modulimport stellt das importierte Modul unter einem gemeinsamen Namen bereit. Auf dessen exportierte Definitionen kann anschließend über diesen Namen und die entsprechenden qualifizierten Namenspfade zugegriffen werden.
+
+Beispielsweise:
+
+```pulsar
+import lib.io
+
+io.print( 'Hallo Welt' )
+```
+
+Der Importname `io` wird im TL-Scope reserviert. Die einzelnen Definitionen des Moduls werden nicht zusätzlich als eigenständige Namen eingebunden.
+
+Ein Modul muss mindestens eine exportierte Definition bereitstellen, um über `import` importiert werden zu können. Der Import eines Moduls ohne Exporte ist ein Compilerfehler.
+
+Die Ausführung eines Moduls unabhängig von der Übernahme seiner Exporte sowie die damit verbundenen Seiteneffekte und die Modulinitialisierung werden in [Abschnitt 6.3](./03_Dateimodule.md) behandelt.
