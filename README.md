@@ -39,6 +39,6 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [4.1 Kontrollfluss](./04_Kontrollfluss/01_Kontrollfluss.md)
 - [ ] [4.2 Bedingungen](./04_Kontrollfluss/02_Bedingungen.md)
 - [ ] [4.3 Schleifen](./04_Kontrollfluss/03_Schleifen.md)
-- [ ] [4.4 Mehrfachverzweigung](./04_Kontrollfluss/04_Mehrfachverzweigung.md)
+- [ ] [4.4 Musterabgleich](./04_Kontrollfluss/04_Musterabgleich.md)
 - [ ] [4.5 Iteratoren und Generatoren](./04_Kontrollfluss/05_Iteratoren.md)
 - [ ] [4.6 Fehler und Exceptions](./04_Kontrollfluss/06_Exceptions.md)
