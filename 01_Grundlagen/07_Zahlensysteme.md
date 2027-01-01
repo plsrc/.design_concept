@@ -68,3 +68,21 @@ h : 0x1.8p+1_0
 ```
 
 Die Gruppierung ist optional und dient ausschließlich der Lesbarkeit. Position und Anzahl der Unterstriche haben keinen Einfluss auf den dargestellten Zahlenwert.
+
+## 1.7.4 Dezimale Fließkommazahlen
+
+Dezimale Fließkommazahlen werden durch einen Dezimalpunkt dargestellt.
+
+```pulsar
+a : 2.5
+b : 0.1
+c : -3.14159
+```
+
+Der Dezimalpunkt muss dabei nicht zwingend auf beiden Seiten von Ziffern umgeben sein. Sowohl eine Schreibweise ohne vorangestellte Ziffern als auch eine Schreibweise ohne nachfolgende Ziffern ist zulässig.
+
+```pulsar
+a : .5
+b : 1.
+c : -.25
+```
