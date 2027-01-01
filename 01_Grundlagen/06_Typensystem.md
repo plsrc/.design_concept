@@ -310,3 +310,10 @@ Pulsar unterstützt sprachinterne Typen für geordnete Sammlungen:
 - `arr<T>` – geordnete Sammlung von Elementen eines einheitlichen Typs, vgl. [2.4 Arrays, Maps und Sets](../02_Datenstrukturen/04_Arrays.md)
 - `tuple<T1, T2, ...>` – geordnete, strukturell definierte Sammlung, deren Elemente unterschiedliche Typen besitzen können, vgl. [2.5 Tupel und Paare](../02_Datenstrukturen/05_Tupel.md).
 - `pair<A, B>` – spezieller Tupeltyp mit genau zwei Elementen
+
+### 1.6.11.2 Assoziative und eindeutige Sammlungen
+
+Für assoziative und eindeutige Sammlungen sieht Pulsar folgende Typen vor, die in [Abschnitt 2.4](../02_Datenstrukturen/04_Arrays.md) weiterführend erläutert werden:
+
+- `map<K, V>` – Sammlung von Schlüssel-Wert-Paaren mit festgelegten Schlüssel- und Werttypen.
+- `set<T>` – Sammlung eindeutiger Werte eines einheitlichen Typs.
