@@ -401,3 +401,62 @@ Zuweisungsoperatoren verändern den Zustand ihres Ziels. Die bedingten Zuweisung
 Das Ziel einer Zuweisung wird nur einmal ausgewertet. Auch die Auswertung weiterer Operanden richtet sich nach den jeweiligen Regeln zur bedingten und kurzschließenden Auswertung.
 
 vgl. [3.1 Auswertung von Ausdrücken](../03_Funktionen/01_Auswertung.md) und [5.6 Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md)
+
+## 1.9.8 Operationen zwischen Skalaren und Tensoren
+
+Pulsar unterstützt grundsätzlich Operationen zwischen Skalaren und [Tensoren](../02_Datenstrukturen/07_Tensoren.md) in allen Kombinationen:
+
+- Skalar mit Skalar
+- Skalar mit Tensor
+- Tensor mit Skalar
+- Tensor mit Tensor
+
+Vektoren, Matrizen und höherdimensionale Tensoren basieren auf einer gemeinsamen grundlegenden Datenstruktur. Die Anzahl der Dimensionen ist nicht auf zwei beschränkt.
+
+### 1.9.8.1 Elementweise Operatoranwendung
+
+Reguläre Operatoren werden bei Tensoren grundsätzlich elementweise angewendet.
+
+Das gilt sowohl für die Kombination eines Tensors mit einem Skalar als auch für die Kombination zweier kompatibler Tensoren.
+
+Beispiele:
+
+```pulsar
+a : [ 1, 2, 3, 4 ]
+
+a + 5
+-- [ 6, 7, 8, 9 ]
+
+a * 2
+-- [ 2, 4, 6, 8 ]
+
+a > 2
+-- [ false, false, true, true ]
+
+a and true
+-- [ true, true, true, true ]
+```
+
+Auch geeignete Zuweisungsoperatoren und die übrigen regulären Operatoren folgen diesem Prinzip.
+
+Bei Operationen zwischen zwei Tensoren müssen deren Dimensionen miteinander kompatibel sein. Andernfalls entsteht ein Fehler.
+
+Typprüfungen mit `is` und `is not` werden nicht elementweise ausgeführt.
+
+### 1.9.8.2 Logische Tensoroperationen
+
+Logische Operatoren werden bei Tensoren elementweise angewendet. Die Kurzschlussauswertung skalarer logischer Operatoren wird dabei nicht auf einzelne Elemente eines Tensors übertragen.
+
+Beide Operanden einer logischen Tensoroperation werden als vollständige Werte ausgewertet. Anschließend wird der Operator auf die jeweils korrespondierenden Elemente angewendet.
+
+Dies gilt auch dann, wenn einzelne Elemente des linken Operanden bereits ein Ergebnis bestimmen würden, bei dem eine skalare Kurzschlussauswertung den rechten Operanden überspringen könnte.
+
+Ein rechter Operand mit möglichen Seiteneffekten wird daher bei einer logischen Tensoroperation entsprechend den allgemeinen Auswertungsregeln vollständig ausgewertet und nicht abhängig von einzelnen Elementen des linken Tensors übersprungen.
+
+### 1.9.8.3 Besondere mathematische Operationen
+
+Operationen mit einer speziellen mathematischen Bedeutung werden nicht durch eine abweichende Interpretation regulärer Operatoren umgesetzt.
+
+Stattdessen stehen dafür eigene Funktionen oder Memberfunktionen zur Verfügung.
+
+Die konkrete Datenstruktur, Dimensionskompatibilität und speziellen mathematischen Operationen werden in [Abschnitt 2.7](../02_Datenstrukturen/07_Tensoren.md) behandelt.
