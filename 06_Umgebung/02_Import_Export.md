@@ -323,3 +323,13 @@ import type http.{type Request}
 ```
 
 Diese Schreibweise führt zu einem Compilerfehler.
+
+## 6.2.8 Zirkuläre Importe
+
+Zirkuläre Importe sind grundsätzlich nur dann zulässig, wenn sämtliche beteiligten Importe reine Typimporte sind.
+
+Reine Typimporte können sich gegenseitig referenzieren, da sie ausschließlich der Compilezeit dienen und keinen Runtimecode ausführen.
+
+Sobald ein Import Seiteneffektpotential besitzt, sind zirkuläre Abhängigkeiten unzulässig. Dies betrifft insbesondere gewöhnliche Modulimporte und Importe, die eine [Modulinitialisierung](./03_Dateimodule.md) zur Laufzeit erforderlich machen.
+
+Ein erkannter zirkulärer Import mit Seiteneffektpotential ist ein Compilerfehler.
