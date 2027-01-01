@@ -6,7 +6,7 @@ Design-Konzept für die Programmiersprache Pulsar.
 
 - [x] [1.1 Grundlagen](./01_Grundlagen/01_Grundlagen.md)
 - [x] [1.2 Namenskonventionen](./01_Grundlagen/02_Namenskonventionen.md)
-- [ ] [1.3 Projekt- und Dateistruktur](./01_Grundlagen/03_Projektstruktur.md)
+- [x] [1.3 Projekt- und Dateistruktur](./01_Grundlagen/03_Struktur.md)
 - [ ] [1.4 Blockmodell](./01_Grundlagen/04_Blockmodell.md)
 - [ ] [1.5 Scope und Namensauflösung](./01_Grundlagen/05_Scope.md)
 - [ ] [1.6 Typensystem](./01_Grundlagen/06_Typensystem.md)
