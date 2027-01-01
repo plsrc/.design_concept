@@ -293,3 +293,70 @@ Kennzeichnet ein Beispiel. Der Inhalt beginnt zwingend in der nächsten Kommenta
 Der Inhalt erstreckt sich bis zur nächsten Direktive oder bis zum Ende des Kommentarblocks.
 
 Mehrere Beispiele innerhalb eines Kommentarblocks sind zulässig.
+
+### 1.12.3.7 Hinweise und zusätzliche Informationen
+
+Die folgenden Direktiven unterstützen sowohl eine Beschreibung direkt hinter dem Direktivnamen als auch einen mehrzeiligen Beschreibungstext.
+
+**`@todo`**
+
+```pulsar
+-- @todo description
+```
+
+oder:
+
+```pulsar
+-- @todo
+-- Noch ausstehende Implementierung
+-- Weitere notwendige Änderungen
+```
+
+Kennzeichnet noch ausstehende Arbeiten.
+
+**`@note`**
+
+```pulsar
+-- @note description
+```
+
+oder:
+
+```pulsar
+-- @note
+-- Zusätzlicher Hinweis
+-- Weitere Erläuterungen
+```
+
+Kennzeichnet ergänzende Informationen.
+
+**`@warn`**
+
+```pulsar
+-- @warn description
+```
+
+oder:
+
+```pulsar
+-- @warn
+-- Besondere Vorsicht bei dieser Verwendung
+```
+
+Kennzeichnet Warnungen und potenzielle Probleme.
+
+**`@deprecated`**
+
+```pulsar
+-- @deprecated [description]
+```
+
+oder:
+
+```pulsar
+-- @deprecated
+-- Diese Funktion ist veraltet.
+-- Stattdessen sollte die neue Implementierung verwendet werden.
+```
+
+Kennzeichnet eine veraltete Definition oder Funktion. Eine zusätzliche Beschreibung ist optional.
