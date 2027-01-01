@@ -44,3 +44,14 @@ Pulsar ist eine allgemeine, kompilierte Multiparadigmensprache mit folgenden Eig
 - Plattform- und implementierungsunabhängige Sprachdefinition.
 
 Die statische Typisierung und Compilezeitprüfung sollen Fehler möglichst früh erkennbar machen. Die Sprache soll gleichzeitig genügend Kontrolle und Ausdrucksmöglichkeiten bieten, um sowohl anwendungsnahe als auch systemnahe Aufgaben bewältigen zu können.
+
+## 1.1.4 Native Tensorunterstützung
+
+Tensoren sind ein integraler Bestandteil der Sprache und werden nicht ausschließlich durch externe Bibliotheken oder nachträgliche Erweiterungen bereitgestellt.
+
+Pulsar unterstützt grundsätzlich Operationen zwischen Skalaren und Tensoren in allen Kombinationen:
+
+- Skalar mit Skalar
+- Skalar mit Tensor
+- Tensor mit Skalar
+- Tensor mit Tensor
