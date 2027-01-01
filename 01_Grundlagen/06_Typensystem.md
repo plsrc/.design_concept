@@ -89,3 +89,9 @@ Mehrere Variablen können innerhalb einer gemeinsamen Deklaration definiert werd
 ```pulsar
 x, y <int>
 ```
+
+## 1.6.4 Primitive Typen
+
+Pulsar stellt folgende primitive Grundtypen bereit: `bool`, `byte`, `int`, `bigint`, `float`, `decimal`, `char`, `string`, `null`, `void`, `undefined`, `unknown` und `never`.
+
+Die primitiven Typen bilden die Grundlage für zusammengesetzte Typen und weiterführende Sprachkonstrukte.
