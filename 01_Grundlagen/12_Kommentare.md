@@ -23,7 +23,7 @@ Ein weiterer Kommentarbeginn innerhalb derselben Zeile hat keine zusätzliche Be
 
 Ein Kommentarblock besteht aus einer oder mehreren unmittelbar aufeinanderfolgenden Kommentarzeilen. Eine vollständig leere Zeile beendet den bisherigen Kommentarblock. Ein neuer Kommentarblock beginnt anschließend unabhängig davon.
 
-Leerzeilen zwischen einem Kommentarblock und einer nachfolgenden Definition unterbrechen die Zuordnung nicht.
+Leerzeilen zwischen einem Kommentarblock und einer nachfolgenden Definition unterbrechen die Zuordnung nicht. Die Beendigung eines Kommentarblocks und seine Zuordnung zu einer nachfolgenden Definition sind voneinander unabhängig.
 
 ```pulsar
 -- Addiert zwei Integer
@@ -34,7 +34,7 @@ Leerzeilen zwischen einem Kommentarblock und einer nachfolgenden Definition unte
 add ( a <int>, b <int> ) : a + b
 ```
 
-Ein Kommentarblock wird einer nachfolgenden Definition auf derselben Einrückungsebene zugeordnet. Dabei wird ausschließlich der unmittelbar vorausgehende Kommentarblock berücksichtigt. Ist keine entsprechende Definition vorhanden, handelt es sich um einen gewöhnlichen, eigenständigen Kommentar.
+Ein Kommentarblock wird einer nachfolgenden Definition auf derselben Einrückungsebene zugeordnet. Dabei wird ausschließlich der nächstgelegene vorausgehende Kommentarblock berücksichtigt, sofern zwischen diesem und der Definition lediglich Leerzeilen liegen. Ein dazwischenliegender Quellcode oder ein weiterer Kommentarblock unterbricht die Zuordnung. Ist keine entsprechende Definition vorhanden, handelt es sich um einen gewöhnlichen, eigenständigen Kommentar.
 
 ```pulsar
 -- Hilfsmethoden
@@ -54,9 +54,9 @@ Die allgemeinen Einrückungsregeln der Sprache gelten auch für Kommentare. Komm
 
 Einzeilige Dokumentationsdirektiven können durch eingerückte Folgezeilen fortgesetzt werden. Die Fortsetzung endet mit der nächsten nicht eingerückten Kommentarzeile oder dem Ende des Kommentarblocks.
 
-Die Einrückungstiefe der Fortsetzungszeilen ist nicht festgelegt. Unterschiedliche Einrückungstiefen sind zulässig. Eine inkonsistente Einrückung kann jedoch einen Compiler-Hinweis auslösen.
+Die Einrückung einer Fortsetzungszeile wird nach dem Kommentarzeichen `--` berücksichtigt. Die Einrückungstiefe ist nicht festgelegt. Unterschiedliche Einrückungstiefen sind zulässig. Eine inkonsistente Einrückung kann jedoch einen Linter- oder Compiler-Hinweis auslösen.
 
-Zeilenumbrüche innerhalb einer Direktivenfortsetzung werden bei der Verarbeitung des Beschreibungstextes als Leerzeichen behandelt.
+Die zur Einrückung verwendeten Leerzeichen werden bei der Verarbeitung entfernt. Zeilenumbrüche innerhalb einer Direktivenfortsetzung werden bei der Verarbeitung des Beschreibungstextes als einzelne Leerzeichen behandelt.
 
 ```pulsar
 -- @arg a <int> Zahl a
@@ -67,13 +67,15 @@ Zeilenumbrüche innerhalb einer Direktivenfortsetzung werden bei der Verarbeitun
 
 Die Fortsetzung gehört weiterhin zur ursprünglichen Direktive. Eine neue Direktive beginnt erst mit einer eigenständigen, nicht eingerückten Kommentarzeile.
 
+Für Direktiven, die ausdrücklich einen mehrzeiligen Inhalt unterstützen, gelten die jeweils dafür festgelegten Regeln. Der allgemeine Fortsetzungsmechanismus für einzeilige Direktiven ersetzt diese Regeln nicht.
+
 ## 1.12.3 Dokumentationsdirektiven
 
 Dokumentationsdirektiven beginnen mit `@`, gefolgt von ihrem Namen. Jede Direktive besitzt eine eigene Argumentstruktur. Die Reihenfolge ihrer Bestandteile ist festgelegt.
 
 Optionale Bestandteile werden in der Syntaxbeschreibung durch eckige Klammern gekennzeichnet. Die eckigen Klammern selbst sind nicht Bestandteil der Schreibweise.
 
-Freie Beschreibungstexte können Leerzeichen enthalten und erstrecken sich grundsätzlich bis zum Ende der jeweiligen Kommentarzeile, sofern eine Direktive nicht ausdrücklich mehrzeiligen Inhalt unterstützt.
+Freie Beschreibungstexte können Leerzeichen enthalten und erstrecken sich grundsätzlich bis zum Ende der jeweiligen Kommentarzeile, sofern eine Direktive nicht ausdrücklich mehrzeiligen Inhalt unterstützt. Bei einzeiligen Direktiven können eingerückte Folgezeilen gemäß Abschnitt 1.12.2.1 an den Beschreibungstext angehängt werden.
 
 ### 1.12.3.1 Metadaten und Referenzen
 
@@ -101,6 +103,8 @@ Gibt die Version einer Definition oder eines Dokumentationsbereichs an. Unterst�
 
 Gibt an, ab welcher Version eine Definition oder Funktion verfügbar ist. Das Versionsformat entspricht `@version` bzw. der Semver-Schreibweise.
 
+Ein Dokumentationsbereich ist ein eigenständiger Kommentarblock, der keiner nachfolgenden Definition zugeordnet wird. Metadaten können sich somit entweder auf eine konkrete Definition oder auf einen solchen Dokumentationsbereich beziehen.
+
 **`@see`**
 
 ```pulsar
@@ -127,8 +131,8 @@ Beispiele:
 
 Es gelten folgende Konventionen:
 
-- **Lokale Definitionen:** Direkte Namensreferenz, beispielsweise `#User.name`.
-- **Projektdateien:** Relative Pfade, die mit `.` beginnen.
+- **Lokale Definitionen:** Direkte Namensreferenz mit vorangestelltem `#`, beispielsweise `#User.name`. Die Referenz bezieht sich auf eine Definition innerhalb derselben Quelldatei.
+- **Projektdateien:** Relative Pfade, die mit `.` beginnen. Die Pfade werden relativ zur Quelldatei aufgelöst, in der die Direktive steht.
 - **Standardbibliotheken:** Präfix `lib.`.
 - **Installierte Pakete:** Der jeweilige Paketname.
 
@@ -184,7 +188,7 @@ Beispiel:
 add <T extends int|float> ( a <T>, b <T> ) <T> : a + b
 ```
 
-Die Typangabe kann gegenüber der tatsächlichen Constraint-Deklaration vereinfacht sein. Die dokumentierten Typen müssen jedoch mit den tatsächlichen Einschränkungen übereinstimmen. Eine entsprechende Konsistenzprüfung kann beispielsweise durch einen Linter erfolgen.
+Die Typangabe darf gegenüber der tatsächlichen Constraint-Deklaration verkürzt wiedergegeben werden. Sie darf die tatsächlichen Einschränkungen jedoch weder erweitern noch ihnen widersprechen. Die dokumentierten Typen müssen mit den tatsächlichen Einschränkungen übereinstimmen. Eine entsprechende Konsistenzprüfung kann beispielsweise durch einen Linter erfolgen.
 
 Die Direktive kann für unterschiedliche generische Parameter jeweils einmal verwendet werden.
 
@@ -268,9 +272,9 @@ Verschachtelte Properties und Indizes sind ebenfalls möglich.
 -- @throws [<type>] [description]
 ```
 
-Dokumentiert mögliche Fehler beziehungsweise Ausnahmen einer Definition.
+Dokumentiert Fehler und Ausnahmen, die bei der Ausführung einer Definition auftreten können.
 
-Die Typangabe ist optional. Mehrere Einträge sind zulässig, beispielsweise für unterschiedliche Fehlertypen oder Fehlerursachen.
+Die Typangabe ist optional. Mehrere Einträge sind zulässig, beispielsweise für unterschiedliche Fehlertypen oder Fehlerursachen. Die konkreten Fehlerarten und ihre Behandlung richten sich nach den Regeln zur Fehlerbehandlung in Abschnitt 4.6.
 
 ```pulsar
 -- @throws <RangeError> Der Wert liegt außerhalb des gültigen Bereichs.
