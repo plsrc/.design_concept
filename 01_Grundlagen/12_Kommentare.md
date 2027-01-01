@@ -6,9 +6,9 @@ Kommentare dienen der Dokumentation, Erläuterung und Ergänzung des Quellcodes.
 
 Kommentare können sowohl freien Text als auch strukturierte Dokumentationsdirektiven enthalten. Die Direktiven ermöglichen eine maschinelle Auswertung, beispielsweise durch IDEs, Dokumentationsgeneratoren oder andere Entwicklungswerkzeuge.
 
-Kommentare sind grundsätzlich nicht Bestandteil der Programmausführung und beeinflussen weder den Programmablauf noch die Auswertungsreihenfolge.
+Kommentare sind grundsätzlich nicht Bestandteil der [Programmausführung](../06_Umgebung/04_Programmausführung.md) und beeinflussen weder den Programmablauf noch die [Auswertungsreihenfolge](../03_Funktionen/01_Auswertung.md).
 
-Dokumentationsdirektiven dienen der Ergänzung und Erläuterung des Quellcodes. Informationen, die bereits aus einer Definition hervorgehen, müssen nicht redundant dokumentiert werden. Optionale Angaben, insbesondere Typinformationen, dürfen dennoch ausdrücklich angegeben werden.
+Dokumentationsdirektiven dienen der Ergänzung und Erläuterung des Quellcodes. Informationen, die bereits aus einer Definition hervorgehen, müssen nicht redundant dokumentiert werden. Optionale Angaben, insbesondere [Typinformationen](./06_Typensystem.md), dürfen dennoch ausdrücklich angegeben werden.
 
 ## 1.12.2 Kommentarsyntax
 
@@ -75,7 +75,7 @@ Dokumentationsdirektiven beginnen mit `@`, gefolgt von ihrem Namen. Jede Direkti
 
 Optionale Bestandteile werden in der Syntaxbeschreibung durch eckige Klammern gekennzeichnet. Die eckigen Klammern selbst sind nicht Bestandteil der Schreibweise.
 
-Freie Beschreibungstexte können Leerzeichen enthalten und erstrecken sich grundsätzlich bis zum Ende der jeweiligen Kommentarzeile, sofern eine Direktive nicht ausdrücklich mehrzeiligen Inhalt unterstützt. Bei einzeiligen Direktiven können eingerückte Folgezeilen gemäß Abschnitt 1.12.2.1 an den Beschreibungstext angehängt werden.
+Freie Beschreibungstexte können Leerzeichen enthalten und erstrecken sich grundsätzlich bis zum Ende der jeweiligen Kommentarzeile, sofern eine Direktive nicht ausdrücklich mehrzeiligen Inhalt unterstützt. Bei einzeiligen Direktiven können eingerückte Folgezeilen gemäß [Abschnitt 1.12.2.1](#11221-fortsetzung-von-direktiven) an den Beschreibungstext angehängt werden.
 
 ### 1.12.3.1 Metadaten und Referenzen
 
@@ -120,13 +120,13 @@ Beispiele:
 ```pulsar
 -- @see #User
 -- @see #User.name
--- @see ./core/user
--- @see ./core/user#User
--- @see ./core/user#User.name
 -- @see lib.io
 -- @see lib.math#Vector.normalize
 -- @see http#Client.request
 -- @see mypackage#Module.function
+-- @see ./core/user
+-- @see ./core/user#User
+-- @see ./core/user#User.name
 ```
 
 Es gelten folgende Konventionen:
@@ -138,7 +138,7 @@ Es gelten folgende Konventionen:
 
 Ein optionaler `#`-Anker bezeichnet eine bestimmte Definition innerhalb des referenzierten Moduls oder einer Quelldatei. Member innerhalb des Referenzziels können anschließend über `.` angegeben werden.
 
-Die Referenzsyntax gilt einheitlich für lokale Definitionen, Projektdateien, Standardbibliotheken und installierte Pakete.
+Die Referenzsyntax gilt einheitlich für lokale Definitionen, [Projektdateien](./03_Struktur.md), [Standardbibliotheken](../07_Ökosystem/03_Standardbibliotheken.md) und [installierte Pakete](../07_Ökosystem/05_Paketverwaltung.md).
 
 **`@link`**
 
@@ -188,7 +188,7 @@ Beispiel:
 add <T extends int|float> ( a <T>, b <T> ) <T> : a + b
 ```
 
-Die Typangabe darf gegenüber der tatsächlichen Constraint-Deklaration verkürzt wiedergegeben werden. Sie darf die tatsächlichen Einschränkungen jedoch weder erweitern noch ihnen widersprechen. Die dokumentierten Typen müssen mit den tatsächlichen Einschränkungen übereinstimmen. Eine entsprechende Konsistenzprüfung kann beispielsweise durch einen Linter erfolgen.
+Die Typangabe darf gegenüber der tatsächlichen [Constraint-Deklaration](../03_Funktionen/06_Generics.md) verkürzt wiedergegeben werden. Sie darf die tatsächlichen Einschränkungen jedoch weder erweitern noch ihnen widersprechen. Die dokumentierten Typen müssen mit den tatsächlichen Einschränkungen übereinstimmen. Eine entsprechende Konsistenzprüfung kann beispielsweise durch einen Linter erfolgen.
 
 Die Direktive kann für unterschiedliche generische Parameter jeweils einmal verwendet werden.
 
@@ -200,7 +200,7 @@ Die Direktive kann für unterschiedliche generische Parameter jeweils einmal ver
 -- @arg name [<type>] [default] [description]
 ```
 
-Dokumentiert ein Funktionsargument oder einen Bestandteil eines Arguments.
+Dokumentiert ein [Funktionsargument](../03_Funktionen/04_Argumente.md) oder einen Bestandteil eines Arguments.
 
 Die Bestandteile sind:
 
@@ -274,7 +274,7 @@ Verschachtelte Properties und Indizes sind ebenfalls möglich.
 
 Dokumentiert Fehler und Ausnahmen, die bei der Ausführung einer Definition auftreten können.
 
-Die Typangabe ist optional. Mehrere Einträge sind zulässig, beispielsweise für unterschiedliche Fehlertypen oder Fehlerursachen. Die konkreten Fehlerarten und ihre Behandlung richten sich nach den Regeln zur Fehlerbehandlung in Abschnitt 4.6.
+Die Typangabe ist optional. Mehrere Einträge sind zulässig, beispielsweise für unterschiedliche Fehlertypen oder Fehlerursachen. Die konkreten Fehlerarten und ihre Behandlung richten sich nach den Regeln zur Fehlerbehandlung in [Abschnitt 4.6](../04_Kontrollfluss/06_Exceptions.md).
 
 ```pulsar
 -- @throws <RangeError> Der Wert liegt außerhalb des gültigen Bereichs.
