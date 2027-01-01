@@ -11,3 +11,13 @@ Ein vorhandenes UTF-8-BOM am Anfang einer Quelldatei wird vom Compiler entfernt.
 Die konkrete interne Speicherrepräsentation von Strings ist implementierungsabhängig. Das beobachtbare Verhalten muss jedoch den festgelegten UTF-8- und Unicode-Regeln entsprechen.
 
 Andere Zeichenkodierungen werden nicht implizit verarbeitet oder konvertiert. Ihre Verarbeitung und Konvertierung erfolgt ausdrücklich über dafür vorgesehene Funktionen der Standardbibliothek.
+
+## 1.8.2 Unicode und Codepoints
+
+Pulsar verwendet Unicode zur Repräsentation von Textzeichen.
+
+Ein Unicode-Codepoint bezeichnet eine eindeutige Position im Unicode-Zeichenraum. Codepoints werden üblicherweise in der Schreibweise `U+XXXX` angegeben.
+
+Für die Verarbeitung einzelner Zeichen unterscheidet Pulsar zwischen Unicode-Codepoints und UTF-8-Bytes. Ein Codepoint kann abhängig von seinem Wert durch ein bis vier UTF-8-Bytes dargestellt werden.
+
+Als gültige Zeichenwerte gelten ausschließlich Unicode Scalar Values. Der Bereich der reservierten Surrogate-Codepoints `U+D800` bis `U+DFFF` ist ausgeschlossen.
