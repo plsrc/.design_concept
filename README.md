@@ -30,5 +30,15 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [2.7 Tensoren](./02_Datenstrukturen/07_Tensoren.md)
 - [ ] [2.8 Reguläre Ausdrücke](./02_Datenstrukturen/08_Regex.md)
 - [ ] [2.9 Byte-Puffer](./02_Datenstrukturen/09_Puffer.md)
-- [ ] [2.10 Indexierung und Memberzugriff](./02_Datenstrukturen/10_Indexierung.md)
-- [ ] [2.11 Dekonstruktion](./02_Datenstrukturen/11_Dekonstruktion.md)
+- [ ] [2.10 Enums](./02_Datenstrukturen/10_Enums.md)
+- [ ] [2.11 Indexierung und Memberzugriff](./02_Datenstrukturen/11_Indexierung.md)
+- [ ] [2.12 Dekonstruktion](./02_Datenstrukturen/12_Dekonstruktion.md)
+
+## 4. Kontrollfluss und Fehlerbehandlung
+
+- [ ] [4.1 Kontrollfluss](./04_Kontrollfluss/01_Kontrollfluss.md)
+- [ ] [4.2 Bedingungen](./04_Kontrollfluss/02_Bedingungen.md)
+- [ ] [4.3 Schleifen](./04_Kontrollfluss/03_Schleifen.md)
+- [ ] [4.4 Mehrfachverzweigung](./04_Kontrollfluss/04_Mehrfachverzweigung.md)
+- [ ] [4.5 Iteratoren und Generatoren](./04_Kontrollfluss/05_Iteratoren.md)
+- [ ] [4.6 Fehler und Exceptions](./04_Kontrollfluss/06_Exceptions.md)
