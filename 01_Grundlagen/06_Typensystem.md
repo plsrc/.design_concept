@@ -359,3 +359,26 @@ Der Typ ermöglicht es, Erfolg und Fehler als reguläre, statisch typisierte Erg
 ### 1.6.12.4 Asynchrone Aufgaben
 
 `task<T>` bezeichnet den sprachintegrierten Typ zur Repräsentation einer asynchronen Aufgabe, deren Ergebnis den Typ `T` besitzt, vgl. [5.5 Nebenläufigkeit und Parallelität](../05_Erweitert/05_Nebenläufigkeit.md).
+
+## 1.6.13 Pointertypen
+
+Pulsar unterstützt Pointer als eigenständige Typen. Ein Pointer referenziert einen Speicherbereich beziehungsweise einen Wert eines bestimmten Typs.
+
+Die Typnotation verwendet das Präfix `@` vor dem referenzierten Typ:
+
+```pulsar
+ptr1 <@int>
+ptr2 <@Something>
+```
+
+Die Adressoperator- und Dereferenzierungsnotation verwendet ebenfalls `@`:
+
+```pulsar
+a : 42
+p <@int> : @a
+value : @p
+```
+
+Dabei bezeichnet `@a` die Adresse von `a`, während `@p` den über `p` referenzierten Wert auswertet.
+
+Pointertypen ermöglichen den expliziten Zugriff auf Speicheradressen und bilden eine Grundlage für systemnahe Programmierung. Ihre genaue Semantik, Verwendung und Einbindung in das [Speichermodell](../05_Erweitert/04_Speicherverwaltung.md) werden in [Abschnitt 5.2](../05_Erweitert/02_Pointer.md) behandelt.
