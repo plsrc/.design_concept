@@ -168,7 +168,7 @@ Es ist der oberste Typ des Typsystems und kann Werte beliebiger anderer Typen au
 
 Ein Wert vom Typ `unknown` darf nicht unmittelbar wie ein Wert eines konkreten Typs verwendet oder diesem zugewiesen werden. Vor einer solchen Verwendung muss sein tatsächlicher Typ durch Type Narrowing eingegrenzt werden.
 
-[Type Narrowing]() ist Bestandteil der nativen Sprachsemantik.
+[Type Narrowing](#168-type-narrowing) ist Bestandteil der nativen Sprachsemantik.
 
 ### 1.6.4.8 Typ ohne gültige Werte
 
@@ -200,7 +200,7 @@ x : 3.14
 
 Der deklarierte Typ bleibt auch bei einer Zuweisung unverändert. Eine Zuweisung eines Wertes aus einem anderen Bestandteil der Union ändert lediglich den enthaltenen Wert.
 
-Die Verwendung eines Union-Wertes richtet sich nach den Operationen, die für seinen jeweils möglichen Typ zulässig sind. Ist eine Operation nicht für alle möglichen Typen gültig, muss der tatsächliche Typ zunächst durch [Type Narrowing]() eingegrenzt werden.
+Die Verwendung eines Union-Wertes richtet sich nach den Operationen, die für seinen jeweils möglichen Typ zulässig sind. Ist eine Operation nicht für alle möglichen Typen gültig, muss der tatsächliche Typ zunächst durch [Type Narrowing](#168-type-narrowing) eingegrenzt werden.
 
 ## 1.6.6 Optionale Typen
 
@@ -257,3 +257,11 @@ if x is not <int> :
 Ergibt eine Typenverengung keinen möglichen Typ, entspricht das Ergebnis `never`.
 
 Type Narrowing kann unter anderem innerhalb von `if/else`, `switch` und `match` genutzt werden.
+
+## 1.6.9 Type Casting
+
+Typkonvertierungen erfolgen ausschließlich über entsprechende Funktionen der [Standardbibliothek](../07_Ökosystem/03_Standardbibliotheken.md). Eine eigene Casting-Syntax ist nicht vorgesehen.
+
+Die Konvertierungsfunktionen erzeugen einen Wert des angeforderten Typs. Der Typ der ursprünglichen Bindung bleibt unverändert. Das Verhalten und die Fehlerbehandlung der einzelnen Konvertierungen werden durch die Standardbibliothek definiert.
+
+vgl. [5.11 Casting](../05_Erweitert/11_Casting.md)
