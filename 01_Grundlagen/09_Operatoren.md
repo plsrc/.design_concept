@@ -57,3 +57,43 @@ Bitweise Operatoren arbeiten auf der binären Darstellung ihrer Operanden.
 | `~` | Bitweise Negation |
 | `<<` | Linksverschiebung |
 | `>>` | Rechtsverschiebung |
+
+### 1.9.1.5 Logische Operatoren
+
+Logische Operatoren verknüpfen oder negieren Wahrheitswerte.
+
+| Operator | Beschreibung |
+|:-:|---|
+| `not`, `!` | Logische Negation |
+| `and` | Logisches AND |
+| `or` | Logisches OR |
+| `nand` | Negiertes AND |
+| `nor` | Negiertes OR |
+| `xor` | Exklusives OR |
+| `xnor` | Negiertes exklusives OR |
+
+`!` ist eine alternative, kompaktere Schreibweise für `not`. Beide Schreibweisen sind semantisch gleichwertig und ausschließlich als Präfixoperatoren zulässig.
+
+`nand` und `nor` sind eigenständige binäre Operatoren. Ihre semantischen Äquivalenzen lauten:
+
+```pulsar
+a nand b
+```
+
+entspricht:
+
+```pulsar
+not ( a and b )
+```
+
+Entsprechend:
+
+```pulsar
+a nor b
+```
+
+entspricht:
+
+```pulsar
+not ( a or b )
+```
