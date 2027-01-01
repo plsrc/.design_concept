@@ -10,7 +10,7 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [1.4 Blockmodell](./01_Grundlagen/04_Blockmodell.md)
 - [ ] [1.5 Scope und Namensauflösung](./01_Grundlagen/05_Scope.md)
 - [ ] [1.6 Typensystem](./01_Grundlagen/06_Typensystem.md)
-- [ ] [1.7 Zahlensysteme](./01_Grundlagen/07_Zahlensysteme.md)
+- [x] [1.7 Zahlensysteme](./01_Grundlagen/07_Zahlensysteme.md)
 - [ ] [1.8 Zeichensatz](./01_Grundlagen/08_Zeichensatz.md)
 - [ ] [1.9 Operatoren](./01_Grundlagen/09_Operatoren.md)
 - [ ] [1.10 Ausdrücke und Anweisungen](./01_Grundlagen/10_Ausdrücke.md)
