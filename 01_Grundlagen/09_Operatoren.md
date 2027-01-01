@@ -313,4 +313,43 @@ Die durch Priorität und Klammerung festgelegte Gruppierung bleibt davon unberü
 
 Operatoren mit bedingter oder kurzschließender Auswertung folgen den dafür festgelegten Sonderregeln.
 
-vgl. [Auswertung von Ausdrücken](../03_Funktionen/01_Auswertung.md)
+vgl. [3.1 Auswertung von Ausdrücken](../03_Funktionen/01_Auswertung.md)
+
+## 1.9.5 Kurzschluss- und bedingte Auswertung
+
+Einige Operatoren werten ihre Operanden nicht grundsätzlich vollständig aus. Die Auswertung weiterer Operanden hängt vom Ergebnis bereits ausgewerteter Operanden ab.
+
+### 1.9.5.1 Logische Operatoren
+
+Die Operatoren `and`, `or`, `nand` und `nor` verwenden bei skalaren Operanden Kurzschlussauswertung.
+
+| Operator | Kurzschlussbedingung |
+|:-:|---|
+| `and` | Ist der linke Operand `false`, wird der rechte Operand nicht ausgewertet. |
+| `or` | Ist der linke Operand `true`, wird der rechte Operand nicht ausgewertet. |
+| `nand` | Ist der linke Operand `false`, wird der rechte Operand nicht ausgewertet. |
+| `nor` | Ist der linke Operand `true`, wird der rechte Operand nicht ausgewertet. |
+
+Bei `xor` und `xnor` werden grundsätzlich beide Operanden ausgewertet, da beide Werte für die Bestimmung des Ergebnisses erforderlich sind.
+
+Die bitweisen Operatoren werten ebenfalls beide Operanden aus.
+
+Bei Tensoroperationen gelten die besonderen Regeln aus [Abschnitt 1.9.8](). Die Kurzschlussauswertung erfolgt dort nicht elementweise.
+
+### 1.9.5.2 Fallback-Operatoren
+
+Der rechte Operand des Nullish Coalescing `??` wird nur ausgewertet, wenn der linke Operand `undefined` oder `void` ist.
+
+Der rechte Operand des logischen Fallbacks `||` wird nur ausgewertet, wenn der linke Operand falsy ist.
+
+### 1.9.5.3 Ternärer Operator
+
+Beim ternären Operator wird zunächst die Bedingung ausgewertet. Anschließend wird ausschließlich der ausgewählte Zweig ausgewertet. Der jeweils andere Zweig bleibt unausgewertet.
+
+vgl. [4.2 Bedingungen](../04_Kontrollfluss/02_Bedingungen.md)
+
+### 1.9.5.4 Vergleichsverkettung
+
+Verkettete Vergleiche werden von links nach rechts ausgewertet. Sobald ein Teilvergleich `false` ergibt, wird die weitere Auswertung abgebrochen.
+
+Zwischenoperanden werden dabei nur einmal ausgewertet.
