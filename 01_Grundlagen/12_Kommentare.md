@@ -159,3 +159,31 @@ Gibt Copyright-Informationen an.
 ```
 
 Gibt die verwendete Lizenz an.
+
+### 1.12.3.2 Generische Definitionen
+
+**`@generic`**
+
+```pulsar
+-- @generic name [<type>] [description]
+```
+
+Dokumentiert einen generischen Parameter einer Definition.
+
+Die Bestandteile sind:
+
+- `name`: Name des generischen Parameters.
+- `<type>`: optionale Typangabe beziehungsweise Einschränkung.
+- `description`: optionale Beschreibung.
+
+Beispiel:
+
+```pulsar
+-- Eine Funktion zur Addition von Integern und Floats
+-- @generic T <int|float> Typ der Argumente und der Rückgabe
+add <T extends int|float> ( a <T>, b <T> ) <T> : a + b
+```
+
+Die Typangabe kann gegenüber der tatsächlichen Constraint-Deklaration vereinfacht sein. Die dokumentierten Typen müssen jedoch mit den tatsächlichen Einschränkungen übereinstimmen. Eine entsprechende Konsistenzprüfung kann beispielsweise durch einen Linter erfolgen.
+
+Die Direktive kann für unterschiedliche generische Parameter jeweils einmal verwendet werden.
