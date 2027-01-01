@@ -174,3 +174,87 @@ condition ? value_if_true : value_if_false
 Zunächst wird die Bedingung ausgewertet. Anschließend wird ausschließlich der entsprechende Zweig ausgewertet.
 
 Die beiden Zweige bilden jeweils einen eigenen Block und Scope. Details dazu stehen in [Abschnitt 4.3](../04_Kontrollfluss/03_Bedingungen.md).
+
+### 1.9.1.11 Zuweisungsoperatoren
+
+Zuweisungsoperatoren weisen einem Ziel einen Wert zu oder verändern dessen bisherigen Wert.
+
+#### 1.9.1.11.1 Einfache Zuweisung
+
+Die einfache Zuweisung weist dem linken Operanden das Ergebnis des rechten Blocks zu.
+
+```pulsar
+x : 42
+```
+
+Der Doppelpunkt leitet dabei einen Block ein. Die allgemeine Blocksemantik ist in [Abschnitt 1.4](./04_Blöcke_und_Zeilen.md) definiert.
+
+#### 1.9.1.11.2 Zusammengesetzte Zuweisungen
+
+```text
++:  -:  *:  /:  %:  **:
+&:  |:  ^:  <<:  >>:
+```
+
+Zusammengesetzte Zuweisungen verbinden eine Operation mit der anschließenden Zuweisung ihres Ergebnisses.
+
+Beispielsweise entspricht:
+
+```pulsar
+x +: 5
+```
+
+semantisch:
+
+```pulsar
+x : x + 5
+```
+
+Die Schreibweisen stehen jeweils für die entsprechende arithmetische oder bitweise Operation mit anschließender Zuweisung.
+
+Das Zuweisungsziel wird dabei nur einmal ausgewertet. Dies gilt auch dann, wenn der Ausdruck des Ziels [Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md) besitzt.
+
+#### 1.9.1.11.3 Bedingte Zuweisungen
+
+```text
+?:  !:
+```
+
+Bedingte Zuweisungen führen eine Zuweisung abhängig von einer Bedingung aus:
+
+- `?:` – weist nur dann einen Wert zu, wenn der bisherige Wert der linken Seite `undefined` oder `void` ist.
+- `!:` – weist nur dann einen Wert zu, wenn der rechte Operand definiert ist.
+
+Bei `!:` gelten `undefined` und `void` als nicht definiert. `null` ist davon ausdrücklich ausgenommen.
+
+#### 1.9.1.11.4 Bedingte zusammengesetzte Zuweisungen
+
+```text
++::  -::  *::  /::  %::  **::
+&::  |::  ^::  <<::  >>::
+```
+
+Bedingte zusammengesetzte Zuweisungen verbinden die bedingte Zuweisung mit einer arithmetischen oder bitweisen Operation.
+
+Sie sind Kurzschreibweisen für eine bedingte Zuweisung mit anschließender Operation.
+
+Beispielsweise:
+
+```pulsar
+x +:: a
+```
+
+entspricht semantisch:
+
+```pulsar
+if x :
+  x +: a
+else :
+  x : a
+```
+
+Die Bedingung entscheidet, ob die Operation mit dem bisherigen Wert ausgeführt oder der rechte Operand direkt zugewiesen wird.
+
+Das Zuweisungsziel wird nur einmal ausgewertet. Der bisherige Wert wird für die Bedingungsprüfung und gegebenenfalls für die anschließende Operation verwendet. Der rechte Operand wird nur im tatsächlich ausgeführten Zweig ausgewertet.
+
+Jeder Operator, dessen Schreibweise mit `:` oder `::` endet, leitet genau einen Block ein. Die allgemeine Blocksemantik richtet sich nach [Abschnitt 1.4](./04_Blöcke_und_Zeilen.md).
