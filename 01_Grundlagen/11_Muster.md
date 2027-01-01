@@ -118,3 +118,28 @@ Tupelmuster prüfen die Struktur und die einzelnen Positionen eines Tupels. Die 
 ```
 
 Tupelmuster können beliebig verschachtelt werden. Die einzelnen Positionen können wiederum einfache, logische oder strukturelle Muster enthalten. Vgl. [Abschnitt 2.5](../02_Datenstrukturen/05_Tupel.md) zur Syntax und Verwendung von Tupeln.
+
+### 1.11.2.9 Array- und Tensormuster
+
+Array- und Tensormuster prüfen die einzelnen Positionen einer geordneten Datenstruktur. Die Elemente werden durch Kommata getrennt und können jeweils eigene Muster enthalten.
+
+```pulsar
+[]
+[ 1 ]
+[ 1, 2 ]
+[ 1, > 0 ]
+```
+
+Ohne einen Restoperator `...` muss die Anzahl der Elemente exakt mit der angegebenen Struktur übereinstimmen.
+
+Ausgelassene Positionen werden übersprungen und nicht geprüft. Die Position des jeweiligen Elements bleibt dabei erhalten.
+
+```pulsar
+[ 5, , > 0 ]
+```
+
+Das erste Element muss den Wert `5` besitzen. Das zweite Element wird nicht geprüft. Das dritte Element muss größer als `0` sein.
+
+Die Positionsangaben können auch innerhalb verschachtelter Strukturen verwendet werden. Die Syntax gilt gleichermaßen für Tensoren.
+
+Details zu Arrays in [Abschnitt 2.4](../02_Datenstrukturen/04_Arrays.md) und Tensoren in [Abschnitt 2.7](../02_Datenstrukturen/07_Tensoren.md).
