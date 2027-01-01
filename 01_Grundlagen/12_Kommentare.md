@@ -49,3 +49,20 @@ mul ( a <int>, b <int> ) : a * b
 Der Kommentar `Hilfsmethoden` ist eigenständig. Die beiden folgenden Kommentarblöcke dokumentieren jeweils die nachfolgende Funktion.
 
 Die allgemeinen Einrückungsregeln der Sprache gelten auch für Kommentare. Kommentarzeilen können keine Blockebenen eröffnen oder beenden.
+
+### 1.12.2.1 Fortsetzung von Direktiven
+
+Einzeilige Dokumentationsdirektiven können durch eingerückte Folgezeilen fortgesetzt werden. Die Fortsetzung endet mit der nächsten nicht eingerückten Kommentarzeile oder dem Ende des Kommentarblocks.
+
+Die Einrückungstiefe der Fortsetzungszeilen ist nicht festgelegt. Unterschiedliche Einrückungstiefen sind zulässig. Eine inkonsistente Einrückung kann jedoch einen Compiler-Hinweis auslösen.
+
+Zeilenumbrüche innerhalb einer Direktivenfortsetzung werden bei der Verarbeitung des Beschreibungstextes als Leerzeichen behandelt.
+
+```pulsar
+-- @arg a <int> Zahl a
+-- @arg opts? <Options> Dies ist eine sehr lange
+--   Beschreibung für dieses Argument
+-- @ret <int> Das Ergebnis
+```
+
+Die Fortsetzung gehört weiterhin zur ursprünglichen Direktive. Eine neue Direktive beginnt erst mit einer eigenständigen, nicht eingerückten Kommentarzeile.
