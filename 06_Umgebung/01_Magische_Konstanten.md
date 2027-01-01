@@ -89,3 +89,15 @@ Tasks und Threads besitzen voneinander unabhängige Identitäten. Eine Task kann
 `__build__` liefert ein unveränderliches Objekt mit Informationen über den Build des aktuell ausgeführten Programms. Die enthaltenen Eigenschaften beschreiben den Build dieses Programms und nicht den Build der verwendeten Pulsar-Implementierung.
 
 Die konkrete Struktur und die verfügbaren Eigenschaften des Objekts werden in [Abschnitt 7.2](../07_Ökosystem/02_Build.md) definiert.
+
+## 6.1.7 System- und Plattforminformationen
+
+`__os__` bezeichnet das Betriebssystem, auf dem das Programm ausgeführt wird. `__arch__` liefert die Prozessorarchitektur und `__host__` den Hostnamen des Systems.
+
+`__path__` enthält die Suchverzeichnisse für ausführbare Programme. Der Wert wird als unveränderliches Array von Strings bereitgestellt und orientiert sich an der entsprechenden `PATH`-Konfiguration des Betriebssystems.
+
+`__platform__` liefert eine standardisierte Plattformkennung, die Betriebssystem und Prozessorarchitektur kombiniert. Eine mögliche Schreibweise ist beispielsweise `linux-x86_64`.
+
+`__endian__` bezeichnet die Byte-Reihenfolge des Systems. Die möglichen Werte sind `little` und `big`.
+
+`__ptrbits__` gibt die Breite eines gewöhnlichen Datenpointers der verwendeten ABI in Bit an. Der Wert beschreibt die Pointerbreite des tatsächlich ausgeführten Programms und nicht lediglich die theoretische Adressbreite des Prozessors.
