@@ -3,3 +3,13 @@
 Import und Export ermöglichen die explizite Bereitstellung und Verwendung von Definitionen über Dateigrenzen hinweg. Jede Quelldatei kann sowohl importieren als auch exportieren. Eine Unterscheidung zwischen Import- und Exportdateien besteht nicht.
 
 Sämtliche Importe und Exporte müssen ausdrücklich angegeben werden. Es gibt weder automatische Importe noch automatische Exporte. Die Verknüpfung von [Dateimodulen](./03_Dateimodule.md) erfolgt ausschließlich über die hier beschriebenen Deklarationen.
+
+## 6.2.1 Grundlagen
+
+Jede Datei kann Definitionen exportieren und Definitionen aus anderen Dateien, [Paketen](../07_Ökosystem/05_Paketverwaltung.md) oder [Standardbibliotheken](../07_Ökosystem/03_Standardbibliotheken.md) importieren. Beide Möglichkeiten sind unabhängig voneinander und können innerhalb derselben Datei beliebig kombiniert werden.
+
+Es gibt keine implizite Sichtbarkeit zwischen unterschiedlichen Dateimodulen. Eine Definition steht anderen Dateien ausschließlich dann zur Verfügung, wenn sie ausdrücklich exportiert wurde. Umgekehrt wird eine exportierte Definition erst durch einen entsprechenden Import im aufrufenden Dateimodul verfügbar.
+
+Exportierbar sind sämtliche Definitionen, die unmittelbar auf Ebene des Top-Level-Scopes (TL-Scope) einer Datei stehen. Definitionen innerhalb untergeordneter lexikalischer Scopes können nicht unabhängig von ihrer umschließenden Definition exportiert werden.
+
+Für Dateimodule gelten die allgemeinen Regeln zu Scopes und Namensauflösung aus [Abschnitt 1.5](../01_Grundlagen/05_Scope.md).
