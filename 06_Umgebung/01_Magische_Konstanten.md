@@ -81,3 +81,11 @@ Die Verarbeitung und Auflösung von Kommandozeilenargumenten sowie deren Zusamme
 `__task__` und `__tid__` beziehen sich auf den aktuellen Ausführungskontext. `__task__` liefert die Identität der aktuellen Runtime-Task, während `__tid__` die Identität des aktuellen Threads bezeichnet.
 
 Tasks und Threads besitzen voneinander unabhängige Identitäten. Eine Task kann auf unterschiedlichen Threads ausgeführt werden, ohne dadurch ihre Task-Identität zu ändern. Umgekehrt können mehrere Tasks nacheinander oder nebenläufig auf demselben Thread ausgeführt werden, siehe [Abschnitt 5.5](../05_Erweitert/05_Nebenläufigkeit.md).
+
+## 6.1.6 Versions- und Buildinformationen
+
+`__vers__` stellt die verwendete Pulsar-Version als String bereit.
+
+`__build__` liefert ein unveränderliches Objekt mit Informationen über den Build des aktuell ausgeführten Programms. Die enthaltenen Eigenschaften beschreiben den Build dieses Programms und nicht den Build der verwendeten Pulsar-Implementierung.
+
+Die konkrete Struktur und die verfügbaren Eigenschaften des Objekts werden in [Abschnitt 7.2](../07_Ökosystem/02_Build.md) definiert.
