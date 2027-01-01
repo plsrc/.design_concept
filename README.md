@@ -15,6 +15,6 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [ ] [1.9 Operatoren](./01_Grundlagen/09_Operatoren.md)
 - [ ] [1.10 Ausdrücke und Anweisungen](./01_Grundlagen/10_Ausdrücke.md)
 - [ ] [1.11 Muster](./01_Grundlagen/11_Muster.md)
-- [ ] [1.12 Kommentare](./01_Grundlagen/12_Kommentare.md)
+- [x] [1.12 Kommentare](./01_Grundlagen/12_Kommentare.md)
 - [ ] [1.13 Codeformatierung](./01_Grundlagen/13_Codeformatierung.md)
 - [ ] [1.14 Glossar](./01_Grundlagen/14_Glossar.md)
