@@ -102,3 +102,21 @@ e : 1E+6
 ```
 
 Die Exponentialschreibweise ist uneingeschränkt zulässig und eignet sich insbesondere zur Darstellung sehr großer oder sehr kleiner Zahlen.
+
+## 1.7.6 Hexadezimale Fließkommazahlen
+
+Hexadezimale Fließkommazahlen verwenden eine hexadezimale Mantisse und einen binären Exponenten, der durch `p` eingeleitet wird.
+
+Der Exponent kann ein optionales positives oder negatives Vorzeichen enthalten. Die Mantisse kann einen Dezimalpunkt enthalten.
+
+```pulsar
+a : 0x1.8p+2
+b : 0x1p4
+c : 0x1.fp-3
+```
+
+Das erste Beispiel entspricht dem Dezimalwert `6.0`. Die hexadezimale Mantisse `1.8` entspricht dem Wert `1.5`. Multipliziert mit der Zweierpotenz `2^2` ergibt sich `6.0`.
+
+Der Exponent beschreibt stets eine Potenz zur Basis 2 und ermöglicht dadurch eine eindeutige Darstellung des Zahlenwerts.
+
+Für hexadezimale Fließkommaliterale ist ein Exponent mit `p` erforderlich. Dadurch lassen sie sich eindeutig von ganzzahligen hexadezimalen Literalen unterscheiden.
