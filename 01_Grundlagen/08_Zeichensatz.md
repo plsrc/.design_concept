@@ -52,3 +52,13 @@ Pulsar führt keine automatische Unicode-Normalisierung durch.
 Die ursprüngliche Codepointfolge eines Strings bleibt unverändert erhalten. Auch dann, wenn unterschiedliche Codepointfolgen bei der Darstellung identisch oder nahezu identisch erscheinen.
 
 Die verschiedenen Unicode-Normalisierungsformen NFC, NFD, NFKC und NFKD können ausdrücklich über Funktionen der Standardbibliothek angewendet werden.
+
+## 1.8.6 Ungültige Zeichen- und Bytefolgen
+
+Werte vom Typ `<char>` dürfen ausschließlich gültige Unicode Scalar Values enthalten. Strings müssen ausschließlich gültige UTF-8-Daten enthalten.
+
+Beliebige Bytefolgen können unabhängig davon verarbeitet werden. Die Umwandlung einer Bytefolge in einen String setzt jedoch eine gültige UTF-8-Kodierung voraus.
+
+Enthält eine Bytefolge ungültige UTF-8-Sequenzen, schlägt die reguläre Konvertierung fehl. Eine automatische Ersetzung ungültiger Sequenzen durch das Unicode-Ersatzzeichen `U+FFFD` findet nicht statt.
+
+Eine alternative Konvertierung mit Ersetzungsstrategie kann ausdrücklich über Funktionen der Standardbibliothek erfolgen.
