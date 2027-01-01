@@ -28,3 +28,25 @@ Beispiele:
 - `.cache/` für zwischengespeicherte Kompilate und andere temporäre Build-Artefakte.
 
 Der führende Punkt begründet keine eigene Sichtbarkeits- oder Zugriffsregel. Entwickler können solche Verzeichnisse selbst anlegen und verwenden. Durch Pulsar oder zugehörige Werkzeuge verwaltete Verzeichnisse sollten jedoch möglichst nicht manuell verändert werden.
+
+## 1.3.3 Ordner- und Dateinamen
+
+Für Ordner- und Dateinamen gelten [einheitliche Namensregeln](./02_Namenskonventionen.md), die aufgrund des Import-Systems bewusst eingeschränkt sind.
+
+Zulässig sind ausschließlich folgende Zeichen:
+
+- Kleinbuchstaben `a-z`
+- Großbuchstaben `A-Z`
+- Unterstrich `_`
+
+Zusätzlich gelten folgende Einschränkungen:
+
+- Jeder Name muss mindestens einen Kleinbuchstaben enthalten.
+- Ein führender Unterstrich ist zulässig, weitere unmittelbar aufeinanderfolgende führende Unterstriche sind nicht erlaubt.
+- Weitere Unterstriche sind innerhalb des Namens zulässig.
+- Ziffern und sonstige Sonderzeichen sind unzulässig.
+- Namen, die ausschließlich aus Großbuchstaben und Unterstrichen bestehen, sind unzulässig.
+
+Kleinschreibung wird grundsätzlich bevorzugt, insbesondere bei Verzeichnisnamen.
+
+Die Schreibweise eines Dateinamens bleibt bei der Ableitung des Modulnamens erhalten. Beispielsweise ergibt `User.puls` den Modulnamen `User` und nicht `user`.
