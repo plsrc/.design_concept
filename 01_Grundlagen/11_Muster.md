@@ -41,4 +41,16 @@ Bereichsmuster prüfen, ob der geprüfte Wert innerhalb eines festgelegten Werte
 100..999
 ```
 
-Die Grenzen eines Bereichs werden entsprechend der allgemeinen [Semantik des Bereichsoperators](./09_Operatoren.md) behandelt.
+Die Grenzen eines Bereichs werden entsprechend der allgemeinen [Semantik des Bereichsoperators](./09_Operatoren.md#1918-bereichsoperator) behandelt.
+
+### 1.11.2.3 Vergleichsmuster
+
+Vergleichsmuster ermöglichen die Prüfung anhand relationaler Vergleichsoperatoren.
+
+```pulsar
+< 0
+= 0
+> 0
+```
+
+Es gelten die allgemeinen [Regeln für Vergleichsoperatoren](./09_Operatoren.md#1916-vergleichsoperatoren). Auch verkettete Vergleiche sind zulässig.
