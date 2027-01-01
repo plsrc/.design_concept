@@ -92,3 +92,15 @@ import ./core/user
 namespace application:
   // Definitionen und Anweisungen
 ```
+
+## 1.3.6 Organisation und Verantwortlichkeit
+
+Quelldateien sollten jeweils eine klare Aufgabe beziehungsweise Verantwortlichkeit besitzen und thematisch zusammengehörige Inhalte bündeln.
+
+Sie sollten möglichst nicht als Sammelbecken für unterschiedliche, voneinander unabhängige Funktionalitäten dienen. Bei der Aufteilung und Organisation von Quelldateien sollte das Single-Responsibility-Principle (SRP) als Orientierung berücksichtigt werden.
+
+Besonders umfangreiche Dateien sollten nach Möglichkeit in kleinere, sinnvoll abgegrenzte Dateien aufgeteilt werden. Dabei ist eine klare und nachvollziehbare Projektstruktur einer künstlichen Aufteilung vorzuziehen.
+
+Umgekehrt sollten kleine Dateien nicht unnötig weiter untergliedert werden, wenn dadurch lediglich kleinteilige oder zusammenhangslose Mikrodateien entstehen.
+
+Bibliotheken können bewusst mehrere thematisch zusammengehörige Funktionalitäten bündeln und sind von dieser Empfehlung nicht grundsätzlich ausgeschlossen.
