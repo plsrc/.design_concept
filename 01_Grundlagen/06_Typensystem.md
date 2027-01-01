@@ -29,3 +29,34 @@ x <int>       -- Expliziter Typ ohne Initialisierung
 Eine Definition ohne explizite Typangabe und ohne Initialisierungswert ist unzulässig, da der Typ nicht bestimmt werden kann.
 
 Der Typ einer Variablen wird bei ihrer Definition festgelegt. Eine spätere Zuweisung verändert den deklarierten Typ nicht.
+
+## 1.6.3 Initialisierung und Zuweisung
+
+Variablen und Konstanten dürfen zunächst ohne Initialisierungswert definiert werden. In diesem Fall befindet sich die Bindung im Initialisierungszustand `undefined`.
+
+Dieser Initialisierungszustand ist unabhängig vom deklarierten Typ. Eine Variable mit dem Typ `int` kann daher zunächst `undefined` sein, ohne dass `undefined` Bestandteil ihres deklarierten Typs sein muss.
+
+Die erste Initialisierung muss einen Wert liefern, der mit dem deklarierten Typ kompatibel ist. Nach der Initialisierung sind ausschließlich Zuweisungen zulässig, deren Werte mit dem deklarierten Typ kompatibel sind.
+
+`undefined` darf nach der Initialisierung nur dann ausdrücklich zugewiesen werden, wenn es Bestandteil des deklarierten Typs ist.
+
+Beispiele:
+
+```pulsar
+x <int>          -- Zunächst undefined
+x : 42           -- Gültige Initialisierung
+x : 100          -- Gültige Zuweisung
+x : undefined    -- Fehler
+
+y <int|null>     -- Zunächst undefined
+y : null         -- Gültige Initialisierung
+y : 42           -- Gültige Zuweisung
+y : undefined    -- Fehler
+
+z <int?>         -- Zunächst undefined
+z : 42           -- Gültige Initialisierung
+z : null         -- Gültige Zuweisung
+z : undefined    -- Gültige Zuweisung
+```
+
+Der deklarierte Typ bleibt während der gesamten Lebensdauer einer Variablen unverändert.
