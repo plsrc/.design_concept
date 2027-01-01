@@ -83,4 +83,5 @@ Design-Konzept für die Programmiersprache Pulsar.
 
 - [ ] [7.1 Compilerarchitektur](./07_Ökosystem/01_Compilerarchitektur.md)
 - [ ] [7.2 Standardbibliotheken](./07_Ökosystem/02_Standardbibliotheken.md)
-- [ ] [7.3 Paketverwaltung](./07_Ökosystem/03_Paketverwaltung.md)
+- [ ] [7.3 Interoperabilität und FFI](./07_Ökosystem/03_Interoperabilität.md)
+- [ ] [7.4 Paketverwaltung](./07_Ökosystem/04_Paketverwaltung.md)
