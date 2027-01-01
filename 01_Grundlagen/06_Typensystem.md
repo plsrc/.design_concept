@@ -81,3 +81,11 @@ PI <int>
 ```
 
 Die Konstante besitzt den deklarierten Typ `int`, erhält jedoch keinen Initialisierungswert. Da eine nachträgliche Initialisierung nicht möglich ist, kann sie dauerhaft keinen gültigen `int`-Wert enthalten. Dies gilt für alle Typen abgesehen von `undefined`.
+
+### 1.6.3.2 Mehrfachdeklaration
+
+Mehrere Variablen können innerhalb einer gemeinsamen Deklaration definiert werden. Die Typangabe gilt dabei für alle aufgeführten Bezeichner.
+
+```pulsar
+x, y <int>
+```
