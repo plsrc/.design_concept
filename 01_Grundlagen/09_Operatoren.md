@@ -383,3 +383,21 @@ Die Auswertung erfolgt von links nach rechts. Jeder Operand wird höchstens einm
 Allgemein gilt für die Operatorauswertung, dass Operanden nicht unbeabsichtigt mehrfach ausgewertet werden dürfen. Insbesondere bei zusammengesetzten und bedingten Zuweisungen muss sichergestellt sein, dass ein Operand mit möglichen Seiteneffekten nicht durch die Operatorimplementierung mehrfach ausgewertet wird.
 
 Weitere Muster und die Möglichkeit zur Verknüpfung unterschiedlicher Operatoren zum Musterabgleich oder der Gleichheitsprüfung finden sich im Abschnitt [1.11 Muster](./11_Muster.md).
+
+## 1.9.7 Seiteneffekte
+
+Die meisten Operatoren führen ausschließlich Wertberechnungen durch und verändern selbst keinen Zustand.
+
+Seiteneffekte entstehen insbesondere bei:
+
+- Prä- und Post-Inkrement sowie Dekrement.
+- Einfachen und zusammengesetzten Zuweisungen.
+- Bedingten und bedingten zusammengesetzten Zuweisungen.
+
+Prä- und Post-Inkrement sowie Dekrement verändern den Wert ihres Operanden. Ihr unterschiedliches Rückgabeverhalten ist in [Abschnitt 1.9.1](#1913-inkrement--und-dekrementoperatoren) beschrieben.
+
+Zuweisungsoperatoren verändern den Zustand ihres Ziels. Die bedingten Zuweisungsoperatoren führen diese Veränderung nur aus, wenn ihre jeweilige Bedingung erfüllt ist.
+
+Das Ziel einer Zuweisung wird nur einmal ausgewertet. Auch die Auswertung weiterer Operanden richtet sich nach den jeweiligen Regeln zur bedingten und kurzschließenden Auswertung.
+
+vgl. [3.1 Auswertung von Ausdrücken](../03_Funktionen/01_Auswertung.md) und [5.6 Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md)
