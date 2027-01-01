@@ -238,3 +238,24 @@ Auch optionale Argumente und Properties können über die Pfadnotation dokumenti
 ```pulsar
 -- @arg a? <int> [=5] Anzahl der Loops
 ```
+
+### 1.12.3.4 Rückgabewerte
+
+**`@ret`**
+
+```pulsar
+-- @ret [<type>] [description]
+```
+
+Dokumentiert den Rückgabewert einer Definition. Die Typangabe und Beschreibung sind optional.
+
+Auch einzelne Bestandteile des Rückgabewerts können über Pfade dokumentiert werden. Hierfür wird ein relativer Pfad mit einem führenden Punkt verwendet.
+
+```pulsar
+-- @ret <User> Der erstellte Benutzer
+-- @ret .id <int> Eindeutige Benutzer-ID
+-- @ret .name <string> Vollständiger Name
+createUser ( ... ) <User> : ...
+```
+
+Verschachtelte Properties und Indizes sind ebenfalls möglich.
