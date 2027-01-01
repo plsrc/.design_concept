@@ -83,3 +83,15 @@ not in 0..100
 ```
 
 Logische Verknüpfungen können beliebig mit anderen Musterarten kombiniert und verschachtelt werden. Insbesondere können strukturelle Muster Bestandteil einer logischen Verknüpfung sein.
+
+### 1.11.2.6 Typmuster
+
+Typmuster prüfen, ob der geprüfte Wert einem bestimmten Typ entspricht oder nicht entspricht. Dafür werden die Typprüfungsoperatoren `is` und `is not` verwendet.
+
+```pulsar
+is <int>
+is <string|char>
+is not <bool>
+```
+
+Für die Typprüfung und die anschließende Typverengung gelten die Regeln aus [Abschnitt 1.6](./06_Typensystem.md).
