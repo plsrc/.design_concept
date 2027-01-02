@@ -47,7 +47,7 @@ Folgende Schlüsselwörter sind reserviert:
 abstract, and, as, assert, async, await, break, case,
 catch, class, const, continue, def, default, defer,
 delete, do, each, elif, else, enum, exit, export, extends,
-fail, fall, false, finally, for, global, if, implements,
+fail, false, finally, for, global, if, implements,
 import, in, is, kill, lazy, match, nand, namespace, new,
 nor, not, null, of, or, pause, private, protected, pure,
 readonly, resume, return, self, spawn, strict, super,
