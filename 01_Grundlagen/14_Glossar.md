@@ -24,7 +24,7 @@ Details werden in den Abschnitten [1.10](./10_Ausdrücke.md), [2.1](../02_Datens
 
 ### 1.14.2.2 Kontrollfluss
 
-Die genannten Funktionswörter werden in [4.1](../04_Kontrollfluss/01_Kontrollfluss.md) bis [4.6](../04_Kontrollfluss/06_Exceptions.md) erläutert.
+Die genannten Funktionswörter werden in [4.1](../04_Kontrollfluss/01_Kontrollfluss.md) bis [4.6](../04_Kontrollfluss/05_Iteratoren.md) erläutert.
 
 | Funktionswort | Beschreibung |
 |:-:|---|
@@ -46,3 +46,17 @@ Die genannten Funktionswörter werden in [4.1](../04_Kontrollfluss/01_Kontrollfl
 | `continue` | Fortsetzung mit nächster Iteration |
 | `return` | Rückkehr aus einer Funktion |
 | `yield` | Übergabe eines Generatorwertes |
+
+### 1.14.2.3 Fehlerbehandlung und Beendigung
+
+Weiterführende Informationen finden sich in den Abschnitten [4.6](../04_Kontrollfluss/06_Exceptions.md) und [6.4](../06_Umgebung/04_Programmausführung.md).
+
+| Funktionswort | Beschreibung |
+|:-:|---|
+| `try` | Beginn eines überwachten Ausführungsbereichs |
+| `catch` | Behandlung eines Fehlers |
+| `finally` | Abschließende Ausführung |
+| `throw` | Auslösen eines Fehlers |
+| `fail` | Signalisieren eines Fehlschlags |
+| `exit` | Beenden der Programmausführung |
+| `defer` | Verzögerte Ausführung |
