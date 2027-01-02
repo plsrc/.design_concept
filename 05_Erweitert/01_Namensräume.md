@@ -133,3 +133,23 @@ Für die [Einschränkung der Sichtbarkeit](../03_Funktionen/10_Sichtbarkeit.md) 
 - `protected`: Eine Definition ist innerhalb des unmittelbar umschließenden Namespace sowie dessen untergeordneter Namespaces zugänglich.
 
 Ein qualifizierter Namenspfad allein hebt eine bestehende Zugriffsbeschränkung nicht auf.
+
+## 5.1.6 Namenskonflikte
+
+Innerhalb desselben Namenskontexts darf ein Name nicht mehrfach definiert werden. Das gilt sowohl für gewöhnliche Definitionen als auch für Namespace-Namen.
+
+Das Shadowing-Verbot aus [Abschnitt 1.5](../01_Grundlagen/05_Scope.md) gilt weiterhin innerhalb der lexikalischen Scopes eines Namespace. Eine bereits sichtbare Definition darf nicht durch eine weitere Definition gleichen Namens verdeckt werden.
+
+Gleichlautende Namen in unterschiedlichen Namenskontexten sind dagegen zulässig. Sie werden über ihre jeweiligen qualifizierten Namenspfade eindeutig unterschieden und stehen nicht in einem Shadowing-Verhältnis.
+
+Beispielsweise:
+
+```pulsar
+namespace a :
+  x <int>
+
+namespace b :
+  x <string>
+```
+
+Die beiden Definitionen `x` gehören zu unterschiedlichen Namenskontexten. Sie stehen deshalb nicht in einem Shadowing-Verhältnis.
