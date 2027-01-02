@@ -195,3 +195,37 @@ Das allgemeine Typensystem ist in [Abschnitt 1.6](./06_Typensystem.md) beschrieb
 | `iter` | Iterator für bereitgestellte Werte |
 | `generator` | Generator für erzeugte Werte |
 | `task` | Asynchrone Aufgabe mit Ergebniswert |
+
+## 1.14.5 Magische Konstanten
+
+Magische Konstanten werden in [Abschnitt 6.1](../06_Umgebung/01_Magische_Konstanten.md) erläutert.
+
+| Konstante | Beschreibung |
+|:-:|---|
+| `__dir__` | Verzeichnis der aktuellen Quelldatei |
+| `__file__` | Pfad der aktuellen Quelldatei |
+| `__line__` | Aktuelle Quelltextzeile |
+| `__cwd__` | Aktuelles Arbeitsverzeichnis |
+| `__exe__` | Pfad der ausführbaren Programmdatei |
+| `__ns__` | Aktueller Namespace |
+| `__class__` | Name der aktuellen Klasse |
+| `__fnc__` | Name der aktuellen Funktion |
+| `__argc__` | Anzahl der Kommandozeilenargumente |
+| `__argv__` | Kommandozeilenargumente |
+| `__pid__` | Prozess-ID |
+| `__ppid__` | Elternprozess-ID |
+| `__task__` | Aktuelle Task-ID |
+| `__tid__` | Aktuelle Thread-ID |
+| `__vers__` | Pulsar-Version |
+| `__build__` | Buildinformationen des Programms |
+| `__os__` | Betriebssystem |
+| `__arch__` | Prozessorarchitektur |
+| `__host__` | Hostname |
+| `__path__` | Suchpfade für ausführbare Programme |
+| `__platform__` | Plattformkennung |
+| `__endian__` | Byte-Reihenfolge |
+| `__ptrbits__` | Pointerbreite in Bit |
+| `__env__` | Deklarierte Runtime-Konfiguration |
+| `__cfg__` | Aufgelöste Konfigurationsinhalte |
+| `__pkg__` | Manifest des aktuellen Pakets |
+| `__meta__` | Projekt-, Paket- und Runtime-Metadaten |
