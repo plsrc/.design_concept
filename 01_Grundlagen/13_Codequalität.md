@@ -40,3 +40,9 @@ Die verbindlichen Regeln zur Block- und Zeilenstruktur sind in [Abschnitt 1.4](.
 ## 1.13.3 Konventionen
 
 Konventionen beschreiben empfohlene Schreibweisen und Formatierungsmuster, die einen einheitlichen und gut lesbaren Quellcode fördern. Ihre Nichteinhaltung verhindert die Kompilierung nicht. Ein Compiler oder Linter kann jedoch entsprechende Hinweise ausgeben.
+
+### 1.13.3.1 Namensschreibweise
+
+Für Namen und Bezeichner sollten die in den dafür vorgesehenen Abschnitten festgelegten [Schreibkonventionen](./02_Namenskonventionen.md) eingehalten werden. Abweichungen können durch statische Prüfungen erkannt werden, sofern eine eindeutige Bewertung möglich ist.
+
+Die Schreibweise eines Namens sollte insbesondere dessen Zweck und Rolle im jeweiligen Kontext erkennen lassen. Abkürzungen und sehr allgemeine Bezeichnungen sollten nur verwendet werden, wenn ihre Bedeutung im Kontext eindeutig ist.
