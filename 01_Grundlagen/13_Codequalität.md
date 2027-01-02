@@ -208,3 +208,17 @@ Das `continue` ist hier redundant, da die [Schleife](../04_Kontrollfluss/03_Schl
 Ein weiteres Beispiel ist ein nicht benötigter `else`-Zweig, wenn der vorangegangene Kontrollfluss bereits sicherstellt, dass dieser Zweig nur unter einer bestimmten [Bedingung](../04_Kontrollfluss/02_Bedingungen.md) erreicht werden kann.
 
 Die Erkennung solcher Fälle muss die tatsächliche Kontrollfluss- und Rückgabesemantik berücksichtigen. Ein Hinweis darf nicht allein aufgrund einer oberflächlichen syntaktischen Ähnlichkeit ausgegeben werden.
+
+### 1.13.3.18 Weitere statische Prüfungen
+
+Neben den Formatierungs- und Schreibkonventionen können weitere potenziell problematische oder vermeidbare Konstruktionen durch statische Analyse erkannt werden. Dazu gehören insbesondere:
+
+- Nicht verwendete Variablen, Funktionen und andere Definitionen.
+- Nicht verwendete Imports.
+- Unerreichbarer Quellcode, der aufgrund des Kontrollflusses niemals ausgeführt werden kann.
+- Zuweisungen, deren Werte unmittelbar überschrieben werden, ohne zuvor verwendet zu werden.
+- Doppelte oder offensichtlich redundante Bedingungen innerhalb derselben Kontrollflussstruktur.
+- Bedingungen, deren Ergebnis bereits zur Compilezeit feststeht.
+- Unnötig tief verschachtelte Kontrollflussstrukturen, die sich durch eine einfachere Konstruktion ersetzen lassen.
+
+Die Erkennung und Bewertung solcher Fälle sollte berücksichtigen, ob die jeweilige Konstruktion tatsächlich redundant oder lediglich ungewöhnlich ist. Insbesondere dürfen dynamische Eigenschaften, [Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md) und bewusst nicht [ausgewertete Werte](../03_Funktionen/01_Auswertung.md) nicht ohne ausreichende Grundlage als überflüssig eingestuft werden.
