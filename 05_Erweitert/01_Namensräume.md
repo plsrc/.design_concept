@@ -72,3 +72,33 @@ namespace graphics :
 ```
 
 Der Pfad `math.PI` wird vom globalen Namenskontext des Moduls aus aufgelöst und verweist daher unabhängig vom aktuellen Namespace auf `math.PI`.
+
+### 5.1.4.2 Relative Pfade
+
+Ein relativer Namenspfad beginnt beim aktuellen Namespace. `self` dient dabei als ausdrücklicher Ausgangspunkt des Pfades.
+
+Beispielsweise:
+
+```pulsar
+namespace graphics :
+  namespace color :
+    RED : 0xFF0000
+
+  fn () :
+    self.color.RED
+```
+
+Relative Pfade ermöglichen den Zugriff auf Definitionen des aktuellen und untergeordneter Namenskontexte. Für den Zugriff auf übergeordnete oder andere Namenskontexte muss dagegen der vollständige absolute Pfad angegeben werden. Ein Wechsel in einen übergeordneten Namenskontext über relative Pfadbestandteile ist nicht vorgesehen.
+
+Die Verwendung von `self` innerhalb lexikalischer Scopes ermöglicht außerdem den ausdrücklichen Zugriff auf Definitionen des umschließenden Namespace:
+
+```pulsar
+namespace math :
+  PI : 3.14159
+
+  circle_area ( radius <float> ) :
+    area : self.PI * radius * radius
+    return area
+```
+
+`self.PI` greift auf die Definition `PI` im Namenskontext von `math` zu. `radius` und `area` sind dagegen lokale Definitionen der Funktion und werden ohne Qualifizierung angesprochen.
