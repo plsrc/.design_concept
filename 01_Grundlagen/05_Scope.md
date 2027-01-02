@@ -59,3 +59,34 @@ res : match ( x : 42 ) :
 Die Scope-Übernahme setzt einen zugehörigen Block voraus. Eine gewöhnliche Klammerung ohne einen solchen Block bleibt ein eigenständiger, geschlossener Scope.
 
 Die Übernahme gilt nicht für `::`. Dieser Operator gehört zu den [besonderen Operatoren für Variablenzuweisungen mit Berechnung](./09_Operatoren.md#191114-bedingte-zusammengesetzte-zuweisungen) und stellt keine eigenständige Konstruktion mit einem vorangestellten Klammer-Scope und zugehörigem Block dar.
+
+## 1.5.3 Sichtbarkeit und lexikalische Namensauflösung
+
+Ein Name ist innerhalb seines Definitions-Scopes und aller darin liegenden, untergeordneten Scopes sichtbar, soweit keine andere Regel den Zugriff einschränkt.
+
+Ein innerer Scope kann somit auf Variablen und andere Definitionen äußerer Scopes zugreifen. Die Sichtbarkeit reicht über sämtliche Verschachtelungsebenen hinweg.
+
+Beispielsweise:
+
+```pulsar
+x : 42
+
+fn () :
+  print( x )
+```
+
+Der Funktionsblock kann auf `x` zugreifen, da die Variable in einem übergeordneten Scope definiert wurde.
+
+Die Sichtbarkeit richtet sich ausschließlich nach dem lexikalischen Definitionskontext. Ein Aufruf innerhalb eines anderen Scopes erweitert diesen Kontext nicht:
+
+```pulsar
+add () : x++
+
+namespace a :
+  x : 0
+  fn () : add()
+```
+
+Der Zugriff auf `x` innerhalb von `add` ist unzulässig, sofern im Definitionskontext von `add` kein entsprechendes `x` existiert. Dass `add` innerhalb eines Scopes aufgerufen wird, in dem `x` definiert ist, ändert daran nichts.
+
+Definitionen innerhalb eines Scopes werden außerhalb dieses Scopes nicht sichtbar. Insbesondere können äußere Scopes nicht auf Namen zugreifen, die ausschließlich in untergeordneten Scopes definiert wurden.
