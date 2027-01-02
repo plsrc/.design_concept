@@ -159,3 +159,22 @@ a : [
   calculate( 10, 20 )
 ]
 ```
+
+## 1.10.4 Auswertung von Ausdrücken
+
+Die Auswertung eines Ausdrucks bestimmt dessen Ergebnis anhand seiner syntaktischen Struktur und der Bedeutung seiner Bestandteile. Dabei gilt grundsätzlich eine Auswertungsreihenfolge von links nach rechts.
+
+Zusammengesetzte und verschachtelte Ausdrücke folgen demselben Prinzip: Ihre Bestandteile werden entsprechend ihrer Position im Quellcode berücksichtigt. Jeder tatsächlich ausgewertete Teilausdruck wird dabei einmal ausgewertet. Ausdrücklich festgelegte Ausnahmen, beispielsweise durch Kurzschlussregeln, bleiben davon unberührt.
+
+Die [Operatorpriorität](./09_Operatoren.md#192-priorität-der-operatoren) bestimmt die Gruppierung der Bestandteile, nicht deren zeitliche Auswertungsreihenfolge. So werden bei `foo() + bar() * baz()` zunächst die enthaltenen Aufrufe entsprechend ihrer Position berücksichtigt, auch wenn die Multiplikation aufgrund ihrer höheren Priorität zuerst mit ihren Operanden gruppiert wird. Seiteneffekte treten im Zuge der jeweiligen Auswertung auf und sind Bestandteil der allgemeinen Auswertungssemantik.
+
+Beispiel:
+
+```pulsar
+a : 10
+b : a++ + a++
+```
+
+Beide Inkrementoperationen werden jeweils einmal ausgewertet. Das Ergebnis hängt dabei von ihrer Reihenfolge innerhalb des Ausdrucks ab.
+
+Konkrete Regeln sind im Abschnitt [Auswertung von Ausdrücken](../03_Funktionen/01_Auswertung.md) beschrieben.
