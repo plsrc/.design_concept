@@ -71,3 +71,9 @@ Die Anzahl der physischen Zeilen bestimmt weder die semantische Rolle eines Bloc
 Insbesondere kann ein einzeiliger Block sowohl zu einer wertbildenden als auch zu einer Kontrollflusskonstruktion gehören. Ebenso können beide Arten beliebig komplexe verschachtelte Blöcke enthalten.
 
 Entscheidend ist die jeweilige Sprachkonstruktion. Ein einzeiliger Schleifenrumpf wird beispielsweise nicht allein aufgrund seiner Einzeiligkeit zu einer impliziten Rückgabe.
+
+## 1.4.3 Blockwerte und Rückgaben
+
+Wertbildende Konstruktionen können einen Wert aus ihrem Block übernehmen. Kontrollflusskonstruktionen erzeugen dagegen keine implizite Rückgabe.
+
+Die Rückgabesemantik richtet sich somit nicht ausschließlich nach der Anzahl der enthaltenen Anweisungen, sondern berücksichtigt zusätzlich die semantische Rolle der jeweiligen Konstruktion.
