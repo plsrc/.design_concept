@@ -284,3 +284,21 @@ results <
 ```
 
 Die fortgesetzten Zeilen gehören weiterhin zum selben Ausdruck und eröffnen keine neuen Blockebenen.
+
+## 1.4.8 Einrückung
+
+Die Blockstruktur wird anhand der Einrückungstiefe bestimmt.
+
+Für die Einrückung gelten folgende Regeln:
+
+- Es sind ausschließlich Leerzeichen zulässig; Tabs sind ausdrücklich untersagt.
+- Zwei Leerzeichen pro Ebene sind der empfohlene Standard.
+- Die konkrete Anzahl der Leerzeichen pro Ebene ist frei wählbar.
+- Eine neue Einrückungstiefe eröffnet eine neue Blockebene.
+- Beim Verlassen eines Blocks muss exakt auf eine zuvor eröffnete Einrückungsebene zurückgekehrt werden.
+- Ein Rücksprung auf eine nicht existierende Einrückungsebene verursacht einen Syntaxfehler.
+- Die Verschachtelungstiefe ist unbegrenzt.
+
+Zeilen, die einen fortgesetzten Ausdruck bilden, eröffnen keine neuen Blockebenen und unterliegen daher nicht der gewöhnlichen Blockeinrückung.
+
+Ungültige Einrückungen, insbesondere die Verwendung von Tabs und Rücksprünge auf nicht existierende Einrückungsebenen, verursachen Syntaxfehler.
