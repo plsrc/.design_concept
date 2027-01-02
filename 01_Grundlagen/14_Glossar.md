@@ -75,3 +75,14 @@ Weitere Informationen zu Klassen in [Abschnitt 3.7](../03_Funktionen/07_OOP.md),
 | `namespace` | Deklaration eines Namensraums |
 | `self` | Aktueller Namensraum (bzw. Namenskontext) |
 | `global` | Globaler Namenskontext |
+
+### 1.14.2.5 Importe und Exporte
+
+Das Im- und Export-Modell wird in [Abschnitt 6.2](../06_Umgebung/02_Import_Export.md) behandelt, für Verwendung eines Modules ohne Importierung siehe [6.3](../06_Umgebung/03_Dateimodule.md).
+
+| Funktionswort | Beschreibung |
+|:-:|---|
+| `import` | Einbinden externer Definitionen |
+| `export` | Freigeben eigener Definitionen |
+| `as` | Vergabe eines Aliasnamens |
+| `use` | Verwendung eines Modules ohne Importierung |
