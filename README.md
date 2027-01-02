@@ -16,7 +16,7 @@ Design-Konzept für die Programmiersprache Pulsar.
 - [x] [1.10 Ausdrücke und Anweisungen](./01_Grundlagen/10_Ausdrücke.md)
 - [x] [1.11 Muster](./01_Grundlagen/11_Muster.md)
 - [x] [1.12 Kommentare](./01_Grundlagen/12_Kommentare.md)
-- [ ] [1.13 Codequalität](./01_Grundlagen/13_Codequalität.md)
+- [x] [1.13 Codequalität](./01_Grundlagen/13_Codequalität.md)
 - [x] [1.14 Glossar](./01_Grundlagen/14_Glossar.md)
 
 ## 2. Datenstrukturen und Datenzugriff
