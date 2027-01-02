@@ -153,3 +153,22 @@ namespace b :
 ```
 
 Die beiden Definitionen `x` gehören zu unterschiedlichen Namenskontexten. Sie stehen deshalb nicht in einem Shadowing-Verhältnis.
+
+## 5.1.7 Globaler Namenskontext
+
+Innerhalb eines Namespace müssen Definitionen des globalen Namenskontexts über die Referenz `global` angesprochen werden. Ein unqualifizierter Zugriff auf solche Definitionen ist innerhalb eines Namespace nicht zulässig.
+
+`global` bildet dabei den festen Bezugspunkt zum globalen Namenskontext des Moduls und bleibt auch innerhalb verschachtelter Namespaces und lexikalischer Scopes erhalten.
+
+Beispielsweise:
+
+```pulsar
+x <int>
+
+namespace a :
+  fn () :
+    global.x++
+    print( global.x )
+```
+
+Die Referenz `global` bleibt auch innerhalb verschachtelter Namespaces und lexikalischer Scopes auf den globalen Namenskontext des Moduls bezogen. Ihre allgemeine Bedeutung ist in [Abschnitt 1.5](../01_Grundlagen/05_Scope.md) beschrieben.
