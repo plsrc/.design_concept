@@ -4,7 +4,9 @@ Dieses Glossar erklärt Begriffe im Umfeld von Pulsar und enthält vorgesehene r
 
 ## 1.14.1 Begriffe
 
-*WORK IN PROGRESS*
+- **[Ausdruck](./10_Ausdrücke.md#1101-ausdrücke-und-anweisungen):** Syntaktisches Konstrukt, dessen Auswertung ein typisiertes Ergebnis liefert.
+- **[Anweisung](./10_Ausdrücke.md#1101-ausdrücke-und-anweisungen):** Syntaktische Einheit, die einen Verarbeitungsschritt oder eine auszuführende Aktion festlegt und selbst keinen Ausdruckswert bildet.
+- **[Ausdrucksanweisung](./10_Ausdrücke.md#1103-anweisungen-und-ausdrucksanweisungen):** Eigenständig ausgeführter Ausdruck, dessen Ergebnis verworfen wird. Zulässig ist dies nur bei vorhandenem Seiteneffektpotenzial.
 
 ## 1.14.2 Funktionswörter
 
