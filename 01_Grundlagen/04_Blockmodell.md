@@ -150,3 +150,27 @@ Die Variablendefinition `x` ist eine wertbildende Konstruktion. Ihre implizite R
 Die umschließende `while`-Konstruktion ist dagegen eine Kontrollflusskonstruktion. Sie fängt keine Rückgabe ab und bildet selbst keine Rückgabegrenze. Da das `return` bereits innerhalb des Blocks von `x` abgeschlossen wurde, wird die Schleifenausführung anschließend regulär fortgesetzt.
 
 Diese Unterscheidung gilt unabhängig von der Verschachtelungstiefe. Kontrollflusskonstruktionen können beliebig tief ineinander verschachtelt sein, ohne dadurch die Rückgabewirkung eines expliziten `return` zu verändern.
+
+### 1.4.3.4 Void-Rückgaben
+
+Eine explizite Rückgabe von `void` ist uneingeschränkt zulässig.
+
+`void` kann außerdem dazu verwendet werden, einen Rückgabewert zu verwerfen, ohne die zugehörige Definition oder Ausführung aufzuheben.
+
+```pulsar
+void x <int>
+```
+
+Dabei wird lediglich der Rückgabewert verworfen. `x` bleibt als Integer definiert und besitzt zunächst den Wert `undefined`.
+
+Auch eine einzeilige Funktion kann ausdrücklich auf die Übernahme eines Rückgabewerts verzichten:
+
+```pulsar
+s <int>
+
+add ( a <int> ) : void s +:: a
+```
+
+Die Addition wird ausgeführt und ihre Seiteneffekte bleiben erhalten. Ein Ergebnis wird jedoch nicht als Funktionsrückgabewert übernommen. Die Funktion liefert `void`.
+
+Die Definition und die allgemeine Bedeutung des Typs `void` werden im [Abschnitt 1.6](./06_Typensystem.md) behandelt.
