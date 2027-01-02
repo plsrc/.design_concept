@@ -1,1 +1,26 @@
 # 1.10 Ausdrücke und Anweisungen
+
+## 1.10.1 Ausdrücke
+
+Ein Ausdruck ist ein syntaktisches Konstrukt, dessen [Auswertung](../03_Funktionen/01_Auswertung.md) ein Ergebnis liefert. Ausdrücke können einfache Werte darstellen, aus mehreren Bestandteilen zusammengesetzt sein oder selbst weitere Ausdrücke enthalten.
+
+Zu den Ausdrucksformen gehören insbesondere [Literale](../02_Datenstrukturen/01_Primitive.md), Bezeichner, Aufrufe, Zuweisungen, Zugriffe, [Operatorausdrücke](./09_Operatoren.md) und zusammengesetzte Ausdrücke. Auch [Blöcke](./04_Blockmodell.md) können als Bestandteile von Ausdrücken verwendet werden. `void`, `null` und `undefined` sind ebenfalls Ausdrucksformen, die jeweils ein spezielles Ergebnis liefern.
+
+Ein Ausdruck kann eigenständig als Anweisung auftreten oder Bestandteil eines übergeordneten Ausdrucks sein. Seine konkrete Bedeutung ergibt sich aus der jeweiligen Ausdrucksform und den dafür geltenden Regeln.
+
+Beispiele:
+
+```pulsar
+42
+"Hallo"
+name
+calculate( 10, 20 )
+a + b * c
+value : 42
+```
+
+Ausdrücke können beliebig miteinander kombiniert werden. So kann beispielsweise ein Funktionsaufruf Bestandteil einer Berechnung sein, deren Ergebnis wiederum einer Variablen zugewiesen wird.
+
+```pulsar
+result : calculate( a + b, c * 2 ) / 5
+```
