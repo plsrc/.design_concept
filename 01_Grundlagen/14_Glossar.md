@@ -12,6 +12,9 @@ Dieses Glossar erklärt Begriffe im Umfeld von Pulsar und enthält vorgesehene r
 - **[Namenskontext](../05_Erweitert/01_Namensräume.md):** Eigenständiger Kontext, in dem Definitionen unter einem gemeinsamen Namen organisiert und qualifiziert angesprochen werden. Namenskontexte sind von lexikalischen Scopes zu unterscheiden.
 - **[Definition und Bindung](./05_Scope.md#154-definitionen-bindungen-und-shadowing):** Eine Definition führt einen Namen ein und bindet ihn an die definierte Variable oder einen anderen Inhalt.
 - **[Shadowing](./05_Scope.md#154-definitionen-bindungen-und-shadowing):** Verdecken einer bereits sichtbaren Definition durch eine gleichnamige Definition in einem untergeordneten Scope. Shadowing ist in Pulsar grundsätzlich unzulässig.
+- **[Wertbildende Konstruktion](./04_Blockmodell.md#1411-blockarten):** Sprachkonstruktion, die einen Wert aus ihrem Block übernimmt oder hervorbringt, beispielsweise eine Variablen- oder Funktionsdefinition.
+- **[Kontrollflusskonstruktion](./04_Blockmodell.md#1411-blockarten):** Sprachkonstruktion, die den Ausführungsablauf steuert, aber selbst keine implizite Rückgabe bildet.
+- **[Rückgabegrenze](./04_Blockmodell.md#1433-rückgabegrenzen-und-kontrollfluss):** Grenze eines wertbildenden Blocks, an der eine explizite Rückgabe abgeschlossen wird. Kontrollflusskonstruktionen bilden keine eigenen Rückgabegrenzen.
 
 ## 1.14.2 Funktionswörter
 
