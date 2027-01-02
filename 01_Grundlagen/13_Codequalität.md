@@ -248,3 +248,25 @@ Bei der [Modularisierung](../06_Umgebung/03_Dateimodule.md) sollte ein ausgewoge
 Doppelte Implementierungen, unnötige Definitionen und nicht benötigter Quellcode sollten vermieden werden. Dazu gehören insbesondere ungenutzte Variablen, Funktionen, Imports und andere nicht verwendete Definitionen.
 
 Gemeinsame Funktionalität sollte nach Möglichkeit an geeigneter Stelle zusammengefasst werden, anstatt sie mehrfach unabhängig voneinander zu implementieren. Eine Zusammenfassung ist jedoch nur dann sinnvoll, wenn dadurch tatsächlich eine gemeinsame Verantwortung oder ein wiederverwendbarer Zusammenhang entsteht.
+
+### 1.13.4.5 Angemessene Abstraktion
+
+Abstraktionen sollten eingesetzt werden, wenn sie Komplexität reduzieren, Wiederverwendung ermöglichen oder eine fachlich sinnvolle Grenze ausdrücken. Abstraktionen ohne erkennbaren Nutzen und unnötig generische Lösungen sollten vermieden werden.
+
+Die Anzahl der Abstraktionsebenen ist kein eigenständiges Qualitätsmerkmal. Entscheidend ist, ob eine Struktur das Verständnis und die Weiterentwicklung des Programms erleichtert.
+
+### 1.13.4.6 Fehlerbehandlung
+
+[Fehler](../04_Kontrollfluss/06_Exceptions.md) sollten möglichst dort behandelt werden, wo eine sinnvolle Reaktion auf sie möglich ist. Fehler dürfen nicht ohne nachvollziehbaren Grund verschluckt oder durch unpassende Ersatzwerte verdeckt werden.
+
+Die konkrete Fehlerbehandlung richtet sich nach den dafür vorgesehenen Sprach- und Bibliotheksmechanismen. Qualitätsprüfungen sollten insbesondere auf offensichtlich unbehandelte oder unnötig verworfene Fehlerzustände aufmerksam machen können.
+
+## 1.13.5 Linter und statische Codeanalyse
+
+Die Überprüfung von Formatierungsregeln, Konventionen und weiteren Qualitätsmerkmalen kann durch einen Linter erfolgen. Dieser kann Bestandteil des Pulsar-Compilers sein oder als eigenständiges Werkzeug bereitgestellt werden.
+
+### 1.13.5.1 Prüfungen
+
+Ein Linter kann die in diesem Abschnitt beschriebenen Konventionen automatisiert überprüfen. Darüber hinaus können weitere statische Qualitätsprüfungen bereitgestellt werden, um potenzielle Probleme und Verbesserungsmöglichkeiten im Quellcode zu erkennen.
+
+Die Prüfungen sollten möglichst einheitlich definiert sein, sodass sie sowohl durch den Compiler als auch durch ein eigenständiges Werkzeug ausgeführt werden können. Eine Prüfung darf nur dann als verbindliche Sprachregel behandelt werden, wenn sie ausdrücklich in der Sprachspezifikation festgelegt ist.
