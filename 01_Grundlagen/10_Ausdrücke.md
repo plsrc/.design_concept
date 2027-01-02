@@ -30,3 +30,33 @@ result : calculate( a + b, c * 2 ) / 5
 Nicht jeder Ausdruck darf eigenständig als Anweisung verwendet werden. Voraussetzung dafür ist, dass der Ausdruck selbst oder mindestens einer seiner Bestandteile [Seiteneffektpotenzial](../05_Erweitert/06_Seiteneffekte.md) besitzt.
 
 Diese Regel ermöglicht es, neben Zuweisungen und Aufrufen auch komplexere Ausdrücke als Anweisungen zu verwenden, sofern sie eine potenziell wirksame Operation enthalten. Reine Berechnungen und Zugriffe ohne Seiteneffektpotenzial sind dagegen keine zulässigen eigenständigen Anweisungen.
+
+### 1.10.2.1 Seiteneffektpotenzial
+
+Seiteneffektpotenzial bezeichnet die Möglichkeit, dass die Auswertung eines Ausdrucks den Zustand des [Programms](../06_Umgebung/04_Programmausführung.md) oder seiner Umgebung beeinflusst. Entscheidend ist dabei die grundsätzliche Möglichkeit einer solchen Wirkung, nicht deren tatsächliches Eintreten bei einer konkreten Ausführung.
+
+Insbesondere Zuweisungen, [Inkrement- und Dekrementoperationen](./09_Operatoren.md) sowie [Funktions- und Methodenaufrufe](../03_Funktionen/03_Funktionen.md) besitzen Seiteneffektpotenzial. Bei Zuweisungen umfasst dies sämtliche einfachen, zusammengesetzten und bedingten Zuweisungsformen.
+
+Beispiele für Zuweisungen und mutierende Operationen:
+
+```pulsar
+x : 42
+x +: 5
+x++
+--x
+```
+
+Auch Funktions- und Methodenaufrufe besitzen grundsätzlich Seiteneffektpotenzial. Das gilt unabhängig davon, ob die aufgerufene Funktion tatsächlich eine Zustandsänderung verursacht oder ausschließlich ein Ergebnis berechnet.
+
+```pulsar
+calculate( 10, 20 )
+object.update()
+```
+
+Die bloße Erzeugung temporärer Werte und Datenstrukturen besitzt hingegen kein Seiteneffektpotenzial.
+
+```pulsar
+[ 1, 2, 3 ]
+{ x : 10 }
+a + b
+```
