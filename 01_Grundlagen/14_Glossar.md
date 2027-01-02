@@ -18,6 +18,8 @@ Dieses Glossar erklärt Begriffe im Umfeld von Pulsar und enthält vorgesehene r
 - **[Implizite Rückgabe](./04_Blockmodell.md#1431-implizite-rückgabe):** Übernahme des Ergebnisses der einzigen geeigneten Anweisung eines wertbildenden Blocks, ohne dass ein ausdrückliches `return` erforderlich ist.
 - **[Seiteneffekt](./04_Blockmodell.md#144-seiteneffekte):** Wirkung einer Auswertung, die den Zustand des Programms oder seiner Umgebung verändert. Seiteneffekte sind unabhängig vom Rückgabewert eines Blocks.
 - **[Seiteneffektpotenzial](./10_Ausdrücke.md#11031-seiteneffektpotenzial):** Möglichkeit, dass ein Ausdruck bei seiner Auswertung einen Seiteneffekt verursacht. Für die Zulässigkeit einer Ausdrucksanweisung ist das Potenzial entscheidend, nicht das tatsächliche Eintreten einer Zustandsänderung.
+- **[Auswertung](./10_Ausdrücke.md#1105-auswertung-von-ausdrücken):** Verarbeitung eines Ausdrucks oder Blocks gemäß seiner syntaktischen Struktur und semantischen Regeln.
+- **[Operatorpriorität](./09_Operatoren.md#192-priorität-der-operatoren):** Regel, die festlegt, wie Bestandteile eines Ausdrucks durch Operatoren gruppiert werden. Sie bestimmt nicht automatisch deren zeitliche Auswertungsreihenfolge.
 
 ## 1.14.2 Funktionswörter
 
