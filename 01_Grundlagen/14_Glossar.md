@@ -7,6 +7,9 @@ Dieses Glossar erklärt Begriffe im Umfeld von Pulsar und enthält vorgesehene r
 - **[Ausdruck](./10_Ausdrücke.md#1101-ausdrücke-und-anweisungen):** Syntaktisches Konstrukt, dessen Auswertung ein typisiertes Ergebnis liefert.
 - **[Anweisung](./10_Ausdrücke.md#1101-ausdrücke-und-anweisungen):** Syntaktische Einheit, die einen Verarbeitungsschritt oder eine auszuführende Aktion festlegt und selbst keinen Ausdruckswert bildet.
 - **[Ausdrucksanweisung](./10_Ausdrücke.md#1103-anweisungen-und-ausdrucksanweisungen):** Eigenständig ausgeführter Ausdruck, dessen Ergebnis verworfen wird. Zulässig ist dies nur bei vorhandenem Seiteneffektpotenzial.
+- **[Block](./04_Blockmodell.md#141-allgemeines-blockmodell):** Syntaktische Einheit, die durch einen Doppelpunkt oder einen entsprechenden Operator eröffnet wird und mindestens einen zulässigen Ausdruck oder eine Anweisung enthält.
+- **[Scope](./05_Scope.md#151-grundlagen) (Gültigkeitsbereich):** Bereich, innerhalb dessen Definitionen sichtbar und verwendbar sind. Jeder Block und jede eigenständige Klammerung mit `()` eröffnet grundsätzlich einen eigenen Scope.
+- **[Namenskontext](../05_Erweitert/01_Namensräume.md):** Eigenständiger Kontext, in dem Definitionen unter einem gemeinsamen Namen organisiert und qualifiziert angesprochen werden. Namenskontexte sind von lexikalischen Scopes zu unterscheiden.
 
 ## 1.14.2 Funktionswörter
 
