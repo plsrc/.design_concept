@@ -86,3 +86,15 @@ Das Im- und Export-Modell wird in [Abschnitt 6.2](../06_Umgebung/02_Import_Expor
 | `export` | Freigeben eigener Definitionen |
 | `as` | Vergabe eines Aliasnamens |
 | `use` | Verwendung eines Modules ohne Importierung |
+
+### 1.14.2.6 Sichtbarkeit und Modifikatoren
+
+Weiter Informationen finden sich u.a. in den Abschnitten [3.7](../03_Funktionen/07_OOP.md), [3.8](../03_Funktionen/08_Lazy.md), [3.10](../03_Funktionen/10_Sichtbarkeit.md) und [5.1](../05_Erweitert/01_Namensräume.md).
+
+| Funktionswort | Beschreibung |
+|:-:|---|
+| `private` | Ausschließlich intern zugänglich |
+| `protected` | Für abgeleitete Definitionen zugänglich |
+| `readonly` | Schreibgeschützter Zugriff |
+| `delete` | Entfernen einer Definition oder Eigenschaft |
+| `lazy` | Verzögerte Auswertung |
