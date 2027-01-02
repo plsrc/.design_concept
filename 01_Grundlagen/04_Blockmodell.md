@@ -252,3 +252,35 @@ add () :
 Zuweisungen und andere entsprechende Konstruktionen, die selbst Blöcke darstellen, sind keine gewöhnlichen Ausdrucksanweisungen.
 
 Pulsar verwendet keine Semikolons als Abschlusszeichen oder Trenner zwischen Anweisungen.
+
+## 1.4.7 Fortgesetzte Ausdrücke
+
+Bestimmte syntaktische Konstruktionen können über mehrere Zeilen fortgesetzt werden, ohne dadurch neue Blockebenen zu eröffnen.
+
+Dazu gehören insbesondere:
+
+- Mehrzeilige Ausdrücke innerhalb von Klammern `()`, `[]` und `{}`.
+- Mehrzeilige Funktionsaufrufe.
+- [Verkettungen](../03_Funktionen/09_Funktionsverkettung.md) über den Member-Operator `.` am Beginn einer Folgezeile.
+- Mehrzeilige [Typdefinitionen](./06_Typensystem.md) innerhalb von `<>`.
+- Weitere syntaktisch zusammengehörige Ausdrucksfortsetzungen.
+
+Solche Zeilenumbrüche unterbrechen die normale Block- und Einrückungslogik nicht. Sie dienen ausschließlich der Formatierung und Fortsetzung des jeweiligen Ausdrucks.
+
+Beispiel:
+
+```pulsar
+results <
+  arr<
+    int
+  >
+> : [
+  ...a,
+  ...b
+]
+  .filter( ... )
+  .sort( ... )
+  .slice( ... )
+```
+
+Die fortgesetzten Zeilen gehören weiterhin zum selben Ausdruck und eröffnen keine neuen Blockebenen.
