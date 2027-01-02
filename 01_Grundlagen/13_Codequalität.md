@@ -62,3 +62,9 @@ Eine Zeilenlänge von ungefähr 100 Zeichen sollte im Normalfall eingehalten wer
 Erst bei deutlich längeren Zeilen, beispielsweise ab ungefähr 140 Zeichen, sollte ein Compiler oder Linter einen Hinweis ausgeben. Solche Grenzwerte sind konfigurierbare Prüfparameter und keine Sprachregeln.
 
 Lange Ausdrücke und Verkettungen sollten an syntaktisch sinnvollen Stellen umgebrochen werden. Zusammengehörige Bestandteile sollten dabei möglichst nicht unnötig voneinander getrennt werden.
+
+### 1.13.3.4 Einrückung
+
+Für jede Einrückungsebene sollten zwei Leerzeichen verwendet werden. Die Einrückung sollte innerhalb zusammengehöriger Codebereiche konsistent sein.
+
+Abweichende Einrückungsschritte können durch einen Compiler oder Linter angezeigt werden. Die strukturelle Bedeutung der Einrückung und die zulässigen Fortsetzungen richten sich ausschließlich nach den [Regeln des Blockmodells](./04_Blockmodell.md).
