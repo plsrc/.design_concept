@@ -10,6 +10,8 @@ Dieses Glossar erklärt Begriffe im Umfeld von Pulsar und enthält vorgesehene r
 - **[Block](./04_Blockmodell.md#141-allgemeines-blockmodell):** Syntaktische Einheit, die durch einen Doppelpunkt oder einen entsprechenden Operator eröffnet wird und mindestens einen zulässigen Ausdruck oder eine Anweisung enthält.
 - **[Scope](./05_Scope.md#151-grundlagen) (Gültigkeitsbereich):** Bereich, innerhalb dessen Definitionen sichtbar und verwendbar sind. Jeder Block und jede eigenständige Klammerung mit `()` eröffnet grundsätzlich einen eigenen Scope.
 - **[Namenskontext](../05_Erweitert/01_Namensräume.md):** Eigenständiger Kontext, in dem Definitionen unter einem gemeinsamen Namen organisiert und qualifiziert angesprochen werden. Namenskontexte sind von lexikalischen Scopes zu unterscheiden.
+- **[Definition und Bindung](./05_Scope.md#154-definitionen-bindungen-und-shadowing):** Eine Definition führt einen Namen ein und bindet ihn an die definierte Variable oder einen anderen Inhalt.
+- **[Shadowing](./05_Scope.md#154-definitionen-bindungen-und-shadowing):** Verdecken einer bereits sichtbaren Definition durch eine gleichnamige Definition in einem untergeordneten Scope. Shadowing ist in Pulsar grundsätzlich unzulässig.
 
 ## 1.14.2 Funktionswörter
 
