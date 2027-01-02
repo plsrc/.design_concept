@@ -90,3 +90,34 @@ namespace a :
 Der Zugriff auf `x` innerhalb von `add` ist unzulässig, sofern im Definitionskontext von `add` kein entsprechendes `x` existiert. Dass `add` innerhalb eines Scopes aufgerufen wird, in dem `x` definiert ist, ändert daran nichts.
 
 Definitionen innerhalb eines Scopes werden außerhalb dieses Scopes nicht sichtbar. Insbesondere können äußere Scopes nicht auf Namen zugreifen, die ausschließlich in untergeordneten Scopes definiert wurden.
+
+## 1.5.4 Definitionen, Bindungen und Shadowing
+
+Shadowing bezeichnet das Verdecken einer bereits sichtbaren Definition durch eine weitere Definition gleichen Namens in einem untergeordneten Scope.
+
+Shadowing ist in Pulsar grundsätzlich nicht zulässig.
+
+Existiert ein Name bereits im aktuellen Scope, wird eine erneute Definition mit `:` als Zuweisung behandelt. Eine solche Zuweisung ist ausschließlich bei veränderlichen Variablen zulässig. Andere Definitionen können nicht überschrieben werden.
+
+Auch die Definition eines bereits sichtbaren Namens in einem untergeordneten Scope ist unzulässig. Das Verbot gilt unabhängig davon, ob die bestehende Definition eine Variable, Konstante oder eine andere Art von Definition ist.
+
+Eine neue Variable wird erst nach vollständiger Auswertung ihres Definitionsblocks gebunden. Innerhalb des eigenen Definitionsblocks ist sie daher noch nicht sichtbar.
+
+Beispielsweise ist folgende Schreibweise unzulässig:
+
+```pulsar
+x :
+  y : x
+```
+
+Sofern kein bereits vorhandenes `x` in einem übergeordneten Scope existiert, kann innerhalb des Definitionsblocks nicht auf die gerade definierte Variable zugegriffen werden.
+
+Dagegen ist folgende Verschachtelung zulässig:
+
+```pulsar
+x : x : x : x : 42
+```
+
+Die inneren Blöcke werden jeweils vollständig ausgewertet, bevor die zugehörige äußere Bindung entsteht. Es liegt daher kein Shadowing vor.
+
+Das Shadowing-Verbot betrifft lexikalisch überlappende Sichtbarkeitsbereiche. Gleichlautende Namen in unterschiedlichen, ausdrücklich qualifizierten Namenskontexten sind davon nicht betroffen.
