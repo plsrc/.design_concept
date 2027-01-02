@@ -102,3 +102,23 @@ namespace math :
 ```
 
 `self.PI` greift auf die Definition `PI` im Namenskontext von `math` zu. `radius` und `area` sind dagegen lokale Definitionen der Funktion und werden ohne Qualifizierung angesprochen.
+
+### 5.1.4.3 Bevorzugung relativer Namenspfade
+
+Der Compiler gibt einen Hinweis, wenn innerhalb eines Namespace ein absoluter Pfad verwendet wird, obwohl derselbe Zugriff über einen kürzeren relativen Pfad möglich ist.
+
+Beispielsweise:
+
+```pulsar
+namespace math :
+  PI : 3.14159
+
+  namespace integer :
+    max_value : 2147483647
+
+    fn () :
+      math.integer.max_value
+      math.PI
+```
+
+Im obigen Beispiel würde für `math.integer.max_value` die kürzere Schreibweise `self.max_value` vorgeschlagen.
