@@ -9,3 +9,13 @@ Scopes können ineinander verschachtelt sein. Ein innerer Scope kann auf Definit
 Die Namensauflösung erfolgt lexikalisch anhand der syntaktischen Verschachtelung und des jeweiligen Definitionskontexts. Der Ort, an dem eine Funktion oder ein anderer verzögert ausgewerteter Block aufgerufen wird, verändert dessen ursprünglichen Namenskontext nicht.
 
 Die Existenz eines eigenen Scopes ist unabhängig davon, ob der zugehörige Block einen Wert bildet oder ausschließlich der Steuerung des [Kontrollflusses](../04_Kontrollfluss/01_Kontrollfluss.md) dient. Wertbildende Blöcke und Kontrollflussblöcke folgen daher denselben grundsätzlichen Regeln der Scope-Verschachtelung.
+
+## 1.5.2 Block-Scopes und Klammer-Scopes
+
+Jeder durch einen Doppelpunkt eröffnete Block besitzt einen eigenen Scope. Dies gilt unabhängig davon, ob der Block zu einer [Funktionsdefinition](../03_Funktionen/03_Funktionen.md), einer [Variablendefinition](../03_Funktionen/02_Variablen.md), einer Kontrollflussstruktur oder einem anderen Sprachkonstrukt gehört.
+
+Klammerungen mit `()` eröffnen ebenfalls grundsätzlich einen eigenen Scope. Gehören eine oder mehrere Klammerungen zum Ausdruck vor einem Blockdoppelpunkt, werden die betreffenden Klammer-Scopes in den zugehörigen Block übernommen.
+
+Diese Regel gilt unabhängig davon, zu welchem Sprachkonstrukt der Block gehört. Sie betrifft insbesondere Funktionsdefinitionen, Variablen- und andere Definitionen, Kontrollflussstrukturen sowie wertbildende Konstrukte.
+
+Die Übernahme ermöglicht es, auf Definitionen aus den betreffenden Klammer-Scopes innerhalb des zugehörigen Blocks zuzugreifen. Die Klammer-Scopes behalten dabei ihre Eigenständigkeit und werden nicht mit dem Scope des Blockkörpers zusammengelegt.
