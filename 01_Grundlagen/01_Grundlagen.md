@@ -22,7 +22,7 @@ Die Entwicklung von Pulsar orientiert sich an folgenden Leitzielen:
 - **Einfachheit:** Sprachkonzepte sollen möglichst leicht verständlich und miteinander vereinbar sein.
 - **Eigenständigkeit:** Pulsar ist eine eigenständige Programmiersprache mit eigenen Konzepten und Regeln.
 
-Kompaktheit ist ein ausdrücklich angestrebtes Ziel. Sprachkonstrukte sollen möglichst prägnant und ohne unnötigen syntaktischen Aufwand formuliert werden können. Kompakte Schreibweisen sind zu bevorzugen, sofern sie die Lesbarkeit, Verständlichkeit und Eindeutigkeit nicht beeinträchtigen. Eine größere Ausführlichkeit ist dann sinnvoll, wenn sie einen tatsächlichen Mehrwert für die Verständlichkeit oder Strukturierung des Codes bietet, siehe [Codeformatierung](./13_Codeformatierung.md).
+Kompaktheit ist ein ausdrücklich angestrebtes Ziel. Sprachkonstrukte sollen möglichst prägnant und ohne unnötigen syntaktischen Aufwand formuliert werden können. Kompakte Schreibweisen sind zu bevorzugen, sofern sie die Lesbarkeit, Verständlichkeit und Eindeutigkeit nicht beeinträchtigen. Eine größere Ausführlichkeit ist dann sinnvoll, wenn sie einen tatsächlichen Mehrwert für die Verständlichkeit oder Strukturierung des Codes bietet, siehe [Codequalität](./13_Codequalität.md).
 
 Darüber hinaus soll Pulsar wiederkehrenden Boilerplate-Code reduzieren, typische Programmierfehler durch geeignete Sprachregeln und Syntax möglichst früh vermeiden und die Entwicklung sauberen, strukturierten Codes fördern.
 

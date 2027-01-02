@@ -57,7 +57,7 @@ b :
   42
 ```
 
-Die Formatierung ist grundsätzlich dem Entwickler überlassen. Es besteht keine Verpflichtung, bestimmte Sprachkonstruktionen ein- oder mehrzeilig zu schreiben. Eine kompakte Schreibweise wird grundsätzlich bevorzugt, sofern sie die Lesbarkeit nicht beeinträchtigt. Dies gilt ausdrücklich auch für Funktionen und andere Definitionen, vgl. [Abschnitt 1.13](./13_Codeformatierung.md).
+Die Formatierung ist grundsätzlich dem Entwickler überlassen. Es besteht keine Verpflichtung, bestimmte Sprachkonstruktionen ein- oder mehrzeilig zu schreiben. Eine kompakte Schreibweise wird grundsätzlich bevorzugt, sofern sie die Lesbarkeit nicht beeinträchtigt. Dies gilt ausdrücklich auch für Funktionen und andere Definitionen, vgl. [Abschnitt 1.13](./13_Codequalität.md).
 
 Beispielsweise sind beide Schreibweisen zulässig:
 
@@ -96,7 +96,7 @@ a :
 
 Wenn ausdrücklich kein Rückgabewert hervorgebracht werden soll, ist `void` die bevorzugte Schreibweise. Bei einem alleinstehenden `return` ohne Rückgabewert kann der Compiler oder Linter darauf hinweisen, dass `void` die Absicht direkter ausdrückt. Bei `return void` kann ein Hinweis auf das redundante `return` ausgegeben werden.
 
-Solche Hinweise betreffen ausschließlich die [Codequalität](./13_Codeformatierung.md) und ändern nichts an der syntaktischen Gültigkeit der jeweiligen Schreibweise.
+Solche Hinweise betreffen ausschließlich die [Codequalität](./13_Codequalität.md) und ändern nichts an der syntaktischen Gültigkeit der jeweiligen Schreibweise.
 
 ## 1.4.3 Blockwerte und Rückgaben
 
@@ -339,4 +339,4 @@ Leerzeilen dürfen keinerlei Leerzeichen oder andere Whitespace-Zeichen enthalte
 
 Auch am Ende einer nicht leeren Zeile sind nach dem letzten Zeichen des Quelltexts keine Leerzeichen oder anderen Whitespace-Zeichen zulässig. Die unterschiedlichen Zeilenumbruchdarstellungen werden dabei als Zeilenbegrenzung behandelt und nicht als abschließende Whitespace-Zeichen der vorherigen Zeile.
 
-vgl. [1.13 Codeformatierung](./13_Codeformatierung.md)
+vgl. [1.13 Codequalität](./13_Codequalität.md)

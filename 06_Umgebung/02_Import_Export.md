@@ -220,7 +220,7 @@ Im Gegensatz zu einem gewöhnlichen Modulimport wird dabei nicht der Modulname r
 
 Die Schreibweise ist für sämtliche Importquellen zulässig. Sie unterliegt denselben Regeln zur Namensauflösung und zu Namenskollisionen wie gewöhnliche Definitionen und Importe.
 
-Da ein globaler Import zahlreiche Namen im TL-Scope reservieren kann, ist seine Verwendung mit [besonderer Sorgfalt](../01_Grundlagen/13_Codeformatierung.md) abzuwägen. Insbesondere können zusätzliche Exporte eines importierten Moduls bei späteren Änderungen zu Namenskollisionen führen.
+Da ein globaler Import zahlreiche Namen im TL-Scope reservieren kann, ist seine Verwendung mit [besonderer Sorgfalt](../01_Grundlagen/13_Codequalität.md) abzuwägen. Insbesondere können zusätzliche Exporte eines importierten Moduls bei späteren Änderungen zu Namenskollisionen führen.
 
 Der Compiler kann deshalb einen Hinweis auf mögliche Wartbarkeitsprobleme und die Risiken eines globalen Imports ausgeben. Ein solcher Hinweis verhindert die Kompilierung nicht.
 
@@ -375,4 +375,4 @@ import http.{fetch, get, request}
 
 Die getrennte Angabe von Typ- und Runtime-Importen bleibt davon ausdrücklich unberührt und kann insbesondere bei umfangreichen Importlisten sinnvoll sein. Der Compiler kann auch hier eine entsprechende Strukturierung empfehlen.
 
-Compiler-Hinweise zur Importstruktur dienen ausschließlich der [Verbesserung von Lesbarkeit, Übersichtlichkeit und Wartbarkeit](../01_Grundlagen/13_Codeformatierung.md). Sie verhindern die Kompilierung nicht.
+Compiler-Hinweise zur Importstruktur dienen ausschließlich der [Verbesserung von Lesbarkeit, Übersichtlichkeit und Wartbarkeit](../01_Grundlagen/13_Codequalität.md). Sie verhindern die Kompilierung nicht.
