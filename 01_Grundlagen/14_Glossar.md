@@ -108,3 +108,16 @@ Für weiterführende Informationen, vgl. [Abschnitt 3.3](../03_Funktionen/03_Fun
 | `pure` | Seiteneffektfreie, deterministische Funktion |
 | `const` | Compile-Time-fähige Funktion |
 | `async` | Asynchrone Funktionsausführung |
+
+### 1.14.2.8 Nebenläufigkeit
+
+Konzepte der Nebenläufigkeit und Parallelität werden in [Abschnitt 5.5](../05_Erweitert/05_Nebenläufigkeit.md) behandelt.
+
+| Funktionswort | Beschreibung |
+|:-:|---|
+| `await` | Warten auf ein asynchrones Ergebnis |
+| `task` | Asynchrone Ausführungseinheit |
+| `spawn` | Starten einer nebenläufigen Ausführung |
+| `pause` | Unterbrechen einer laufenden Ausführung |
+| `resume` | Fortsetzen einer unterbrochenen Ausführung |
+| `kill` | Beenden einer laufenden Ausführung |
