@@ -202,3 +202,36 @@ Auch [Dateimodule](../06_Umgebung/03_Dateimodule.md) besitzen jeweils einen eige
 Bei einem Elementimport werden ausschließlich die ausdrücklich ausgewählten Definitionen als eigenständige Namen im TL-Scope eingebunden. Der Name des übergeordneten Moduls wird dabei nicht reserviert. Ein globaler Import bindet dagegen sämtliche exportierten Definitionen unmittelbar unter ihren jeweiligen Namen im TL-Scope ein.
 
 Die konkreten Regeln für Modulimporte, Elementimporte, globale Importe und die daraus entstehende Namensreservierung sind in [Abschnitt 6.2](../06_Umgebung/02_Import_Export.md) festgelegt. Die Regeln für die Entstehung, Verschachtelung und Sichtbarkeit von Namenskontexten werden in [Abschnitt 5.1](../05_Erweitert/01_Namensräume.md) näher beschrieben.
+
+## 1.5.8 Globale und aktuelle Namenskontexte
+
+Für den expliziten Zugriff auf bestimmte Namenskontexte stehen die reservierten Schlüsselwörter `global` und `self` zur Verfügung.
+
+`global` referenziert den globalen Namenskontext des aktuellen Moduls. Damit können Definitionen des Top-Level-Scopes unabhängig vom aktuellen Scope ausdrücklich angesprochen werden.
+
+Beispielsweise:
+
+```pulsar
+x <int>
+
+namespace a :
+  x <bool>
+
+  fn () :
+    global.x++
+    print( self.x )
+```
+
+`global` referenziert den globalen Namenskontext des aktuellen Moduls. Die Referenz steht in sämtlichen Scopes zur Verfügung und ermöglicht den expliziten Zugriff auf Definitionen des Top-Level-Scopes. Direkt im Top-Level-Scope ist ihre Verwendung redundant, da dort ohnehin der globale Namenskontext gilt.
+
+`self` referenziert den Namenskontext des jeweils umschließenden [Namespace](../05_Erweitert/01_Namensräume.md). Die Referenz steht ausschließlich innerhalb eines Namespace zur Verfügung und bleibt auch in dessen untergeordneten lexikalischen Scopes erhalten. Dadurch können Definitionen des Namespace unabhängig von der aktuellen lexikalischen Verschachtelung ausdrücklich angesprochen werden.
+
+Beispielsweise:
+
+```pulsar
+namespace a :
+  x : 42
+  out () : print( self.x )
+```
+
+Gewöhnliche, nicht qualifizierte Namen werden weiterhin anhand der lexikalischen Namensauflösung aufgelöst. `self` und `global` ermöglichen dagegen den gezielten Zugriff auf einen bestimmten Namenskontext.
