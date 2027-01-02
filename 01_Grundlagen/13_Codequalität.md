@@ -182,3 +182,29 @@ Kommentare sollten durch geeignete Abstände klar vom umgebenden Quellcode und v
 ### 1.13.3.16 Zahlenliterale
 
 Große [Zahlen](../02_Datenstrukturen/02_Zahlen.md) sollten möglichst gut lesbar dargestellt werden. Pulsar unterstützt für die jeweiligen Zahlentypen eine geeignete Schreibweise zur Gruppierung von Ziffern. Die dafür geltenden Schreibweisen sind im [Abschnitt zu Zahlensystemen](./07_Zahlensysteme.md) festgelegt.
+
+### 1.13.3.17 Redundante Anweisungen
+
+Anweisungen und Ausdrücke, deren Wirkung bereits durch die umgebende Konstruktion abgedeckt ist, sollten vermieden werden. Ein Compiler oder Linter kann auf solche Redundanzen hinweisen.
+
+Beispiele:
+
+```pulsar
+return void
+```
+
+Eine solche Rückgabe ist zulässig, aber redundant, sofern `return` ohne expliziten Wert bereits `void` liefert.
+
+Auch bei [Kontrollflusskonstruktionen](../04_Kontrollfluss/01_Kontrollfluss.md) können überflüssige Anweisungen auftreten:
+
+```pulsar
+while condition :
+  process()
+  continue
+```
+
+Das `continue` ist hier redundant, da die [Schleife](../04_Kontrollfluss/03_Schleifen.md) ohnehin mit der nächsten Iteration fortgesetzt wird.
+
+Ein weiteres Beispiel ist ein nicht benötigter `else`-Zweig, wenn der vorangegangene Kontrollfluss bereits sicherstellt, dass dieser Zweig nur unter einer bestimmten [Bedingung](../04_Kontrollfluss/02_Bedingungen.md) erreicht werden kann.
+
+Die Erkennung solcher Fälle muss die tatsächliche Kontrollfluss- und Rückgabesemantik berücksichtigen. Ein Hinweis darf nicht allein aufgrund einer oberflächlichen syntaktischen Ähnlichkeit ausgegeben werden.
