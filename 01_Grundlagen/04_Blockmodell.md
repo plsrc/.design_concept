@@ -41,3 +41,33 @@ Im ersten Beispiel wird der Block unmittelbar ausgewertet und sein Ergebnis `x` 
 Auch verschachtelte Blöcke und Blöcke innerhalb zusammengesetzter Datenstrukturen folgen demselben Prinzip. Es gibt keine gesonderte Blocksyntax für [Objekte](../02_Datenstrukturen/06_Objekte.md) oder andere Konstruktionen.
 
 Jeder eröffnete Block bildet zugleich einen neuen, tieferliegenden Scope. Die Regeln für Gültigkeitsbereiche und Namensauflösung werden in [Abschnitt 1.5](./05_Scope.md) festgelegt.
+
+## 1.4.2 Ein- und mehrzeilige Blöcke
+
+Ein Block kann unmittelbar nach dem einleitenden Doppelpunkt einzeilig oder durch einen Zeilenumbruch mehrzeilig geschrieben werden.
+
+Beide Schreibweisen sind semantisch gleichwertig:
+
+```pulsar
+a : 42
+
+b :
+  42
+```
+
+Die Formatierung ist grundsätzlich dem Entwickler überlassen. Es besteht keine Verpflichtung, bestimmte Sprachkonstruktionen ein- oder mehrzeilig zu schreiben. Eine kompakte Schreibweise wird grundsätzlich bevorzugt, sofern sie die Lesbarkeit nicht beeinträchtigt. Dies gilt ausdrücklich auch für Funktionen und andere Definitionen, vgl. [Abschnitt 1.13](./13_Codeformatierung.md).
+
+Beispielsweise sind beide Schreibweisen zulässig:
+
+```pulsar
+add ( a <int>, b <int> ) <int> :
+  a + b
+
+sub ( a <int>, b <int> ) <int> : a - b
+```
+
+Die Anzahl der physischen Zeilen bestimmt weder die semantische Rolle eines Blocks noch dessen Rückgabeverhalten.
+
+Insbesondere kann ein einzeiliger Block sowohl zu einer wertbildenden als auch zu einer Kontrollflusskonstruktion gehören. Ebenso können beide Arten beliebig komplexe verschachtelte Blöcke enthalten.
+
+Entscheidend ist die jeweilige Sprachkonstruktion. Ein einzeiliger Schleifenrumpf wird beispielsweise nicht allein aufgrund seiner Einzeiligkeit zu einer impliziten Rückgabe.
