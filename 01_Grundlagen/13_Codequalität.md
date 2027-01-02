@@ -74,3 +74,9 @@ Abweichende Einrückungsschritte können durch einen Compiler oder Linter angeze
 Pulsar erlaubt beliebige Verschachtelungstiefen, soweit keine andere Sprachregel entgegensteht. Dennoch sollte eine übermäßig tiefe Verschachtelung vermieden werden, da sie die Übersichtlichkeit und Verständlichkeit des Quellcodes beeinträchtigen kann.
 
 Ab ungefähr 10 bis 12 Verschachtelungsebenen kann ein Compiler oder Linter einen Hinweis ausgeben. Die konkrete Bewertung sollte die Art der Verschachtelung berücksichtigen. Eine tiefe Datenstruktur ist beispielsweise nicht ohne Weiteres mit einer tief verschachtelten [Kontrollflussstruktur](../04_Kontrollfluss/01_Kontrollfluss.md) gleichzusetzen.
+
+### 1.13.3.6 Dateilänge
+
+Quelldateien sollten eine überschaubare Länge behalten. Dateien mit mehr als ungefähr 1.000 Zeilen können Anlass sein, ihre Aufteilung und Strukturierung zu überprüfen.
+
+Die tatsächliche Dateilänge allein ist jedoch kein Qualitätsmaßstab. Umfangreiche Datendefinitionen, generierter Quellcode oder andere besondere Anwendungsfälle können größere Dateien rechtfertigen. Ein entsprechender Hinweis sollte daher nicht automatisch eine Aufteilung verlangen.
