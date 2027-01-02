@@ -90,7 +90,7 @@ x : 42
 add ( a <int>, b <int> ) :
   a + b
 
-test () : print( "Hallo Welt" )
+hello () : print( "Hallo Welt" )
 ```
 
 Die implizite Rückgabe gilt unabhängig davon, ob die jeweilige Anweisung einen gewöhnlichen Wert oder `void` liefert.
@@ -100,7 +100,7 @@ Auch eine Definition, deren einzige Anweisung selbst einen umfangreichen Block e
 Kontrollflusskonstruktionen lösen diese implizite Rückgabe dagegen nicht aus. Selbst wenn ein Kontrollflussblock die einzige Anweisung eines umschließenden wertbildenden Blocks darstellt, wird er nicht automatisch zurückgegeben.
 
 ```pulsar
-test ( x <int> ) : while x > 0 : for i in 0..10 : y *: i + x
+fn ( x <int> ) : while x > 0 : for i in 0..10 : y *: i + x
 ```
 
 Die Funktion enthält ausschließlich Kontrollflusskonstruktionen. Die darin ausgeführten Zuweisungen und sonstigen Seiteneffekte bleiben vollständig erhalten. Da keine Rückgabe erfolgt, besitzt die Funktion den Rückgabewert `void`.
