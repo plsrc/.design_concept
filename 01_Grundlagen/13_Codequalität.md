@@ -80,3 +80,9 @@ Ab ungefähr 10 bis 12 Verschachtelungsebenen kann ein Compiler oder Linter eine
 Quelldateien sollten eine überschaubare Länge behalten. Dateien mit mehr als ungefähr 1.000 Zeilen können Anlass sein, ihre Aufteilung und Strukturierung zu überprüfen.
 
 Die tatsächliche Dateilänge allein ist jedoch kein Qualitätsmaßstab. Umfangreiche Datendefinitionen, generierter Quellcode oder andere besondere Anwendungsfälle können größere Dateien rechtfertigen. Ein entsprechender Hinweis sollte daher nicht automatisch eine Aufteilung verlangen.
+
+### 1.13.3.7 Funktionsargumente
+
+[Funktionssignaturen](../03_Funktionen/04_Argumente.md) sollten eine überschaubare Anzahl an Parametern besitzen. Eine übermäßig große Anzahl kann die Verwendung und Verständlichkeit einer Funktion erschweren.
+
+Ein Compiler oder Linter kann bei auffällig umfangreichen Parameterlisten einen Hinweis ausgeben. Die Bewertung sollte nicht ausschließlich anhand einer festen Grenze erfolgen, sondern auch den jeweiligen Kontext berücksichtigen. Zusammengehörige Parameter können beispielsweise eine eigene zusammengesetzte Datenstruktur rechtfertigen, sofern diese dadurch tatsächlich verständlicher wird.
