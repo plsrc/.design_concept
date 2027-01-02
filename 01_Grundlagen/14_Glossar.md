@@ -157,3 +157,41 @@ Weiterführende Informationen finden sich in den Abschnitten [1.6](./06_Typensys
 | `is` | Prüft die Übereinstimmung mit einem Typ |
 | `is not` | Prüft die Nichtübereinstimmung mit einem Typ |
 | `assert` |	Erzwingt eine Typprüfung mit Fehlerauslösung |
+
+## 1.14.4 Typen
+
+Das allgemeine Typensystem ist in [Abschnitt 1.6](./06_Typensystem.md) beschrieben.
+
+| Typ | Beschreibung |
+|:-:|---|
+| `bool` | Wahrheitswert mit `true` und `false` |
+| `byte` | Vorzeichenlose Ganzzahl mit 8 Bit |
+| `int` | Vorzeichenbehaftete Ganzzahl mit 64 Bit |
+| `bigint` | Ganzzahl mit beliebiger Genauigkeit |
+| `float` | Gleitkommazahl nach IEEE 754 Binary64 |
+| `decimal` | Dezimalgleitkommazahl nach IEEE 754 Decimal64 |
+| `char` | Einzelner Unicode Scalar Value |
+| `string` | Geordnete Sequenz von Zeichen |
+| `null` | Ausdrücklich vorhandener Nullwert |
+| `void` | Wert eines Blocks ohne regulären Rückgabewert |
+| `undefined` | Undefinierter Wert oder Initialisierungszustand |
+| `unknown` | Wert mit erst zur Laufzeit bekanntem Typ |
+| `never` | Typ ohne gültige Werte |
+| `this` | Typ der aktuellen Instanz |
+| `arr` | Geordnete Sammlung gleichartiger Elemente |
+| `tuple` | Geordnete Sammlung unterschiedlich typisierter Elemente |
+| `pair` | Tupel mit genau zwei Elementen |
+| `map` | Sammlung von Schlüssel-Wert-Paaren |
+| `set` | Sammlung eindeutiger Werte |
+| `obj` | Strukturierter Typ mit benannten Eigenschaften |
+| `tensor` | Mehrdimensionale numerische Datenstruktur |
+| `vector` | Eindimensionale Ausprägung eines Tensors |
+| `matrix` | Zweidimensionale Ausprägung eines Tensors |
+| `regex` | Darstellung und Verarbeitung regulärer Ausdrücke |
+| `process` | Repräsentation und Verwaltung von Prozessen |
+| `buf` | Darstellung und Verarbeitung von Byte-Puffern |
+| `callable` | Aufrufbarer Wert |
+| `result` | Ergebnis mit Erfolgs- oder Fehlerwert |
+| `iter` | Iterator für bereitgestellte Werte |
+| `generator` | Generator für erzeugte Werte |
+| `task` | Asynchrone Aufgabe mit Ergebniswert |
