@@ -302,3 +302,15 @@ Für die Einrückung gelten folgende Regeln:
 Zeilen, die einen fortgesetzten Ausdruck bilden, eröffnen keine neuen Blockebenen und unterliegen daher nicht der gewöhnlichen Blockeinrückung.
 
 Ungültige Einrückungen, insbesondere die Verwendung von Tabs und Rücksprünge auf nicht existierende Einrückungsebenen, verursachen Syntaxfehler.
+
+## 1.4.9 Leerzeilen und Whitespace
+
+Pulsar unterstützt sowohl LF (`\n`) als auch CRLF (`\r\n`) als Zeilenumbruch. Beide Darstellungen sind gleichwertig und werden vom Compiler intern auf eine einheitliche Zeilenumbruchdarstellung normalisiert. Alleinstehende CR-Zeichen (`\r`) werden nicht als Zeilenumbruch unterstützt.
+
+Vollständig leere Zeilen sind innerhalb und außerhalb von Blöcken uneingeschränkt zulässig. Sie werden bei der syntaktischen Verarbeitung ignoriert und beeinflussen weder die Blockstruktur noch die Auswertung.
+
+Leerzeilen dürfen keinerlei Leerzeichen oder andere Whitespace-Zeichen enthalten. Bereits ein einzelnes Leerzeichen in einer ansonsten leeren Zeile verursacht einen Syntaxfehler.
+
+Auch am Ende einer nicht leeren Zeile sind nach dem letzten Zeichen des Quelltexts keine Leerzeichen oder anderen Whitespace-Zeichen zulässig. Die unterschiedlichen Zeilenumbruchdarstellungen werden dabei als Zeilenbegrenzung behandelt und nicht als abschließende Whitespace-Zeichen der vorherigen Zeile.
+
+vgl. [1.13 Codeformatierung](./13_Codeformatierung.md)
