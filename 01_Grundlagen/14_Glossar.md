@@ -129,3 +129,19 @@ Die folgenden Funktionswörter sind reserviert, besitzen derzeit jedoch keine fe
 ```text
 def, new, strict
 ```
+
+## 1.14.3 Operatoren
+
+Die folgenden Operatoren werden in [Abschnitt 1.9](./09_Operatoren.md) behandelt.
+
+### 1.14.3.1 Logische Operatoren
+
+| Operator | Beschreibung |
+|:-:|---|
+| `not` | Logische Negation |
+| `and` | Logisches UND |
+| `nand` | Negiertes logisches UND |
+| `or` | Logisches ODER |
+| `nor` | Negiertes logisches ODER |
+| `xor` | Exklusives logisches ODER |
+| `xnor` | Negiertes exklusives logisches ODER |
