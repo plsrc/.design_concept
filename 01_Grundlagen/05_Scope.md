@@ -121,3 +121,42 @@ x : x : x : x : 42
 Die inneren Blöcke werden jeweils vollständig ausgewertet, bevor die zugehörige äußere Bindung entsteht. Es liegt daher kein Shadowing vor.
 
 Das Shadowing-Verbot betrifft lexikalisch überlappende Sichtbarkeitsbereiche. Gleichlautende Namen in unterschiedlichen, ausdrücklich qualifizierten Namenskontexten sind davon nicht betroffen.
+
+## 1.5.5 Äußere Variablen und Seiteneffekte
+
+Ein untergeordneter Scope darf auf bereits definierte veränderliche Variablen äußerer Scopes zugreifen und diese verändern.
+
+Die Zuweisung erfolgt dabei an die bereits vorhandene Bindung. Es entsteht keine neue Variable im untergeordneten Scope.
+
+Beispielsweise:
+
+```pulsar
+x <int>
+
+fn () :
+  x : 42
+```
+
+Die Zuweisung verändert die äußere Variable `x`.
+
+[Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md) sind unabhängig vom Rückgabewert eines Blocks. Ein untergeordneter Block kann somit eine äußere Variable verändern und gleichzeitig einen eigenen Blockwert an den umgebenden [Ausdruck](./10_Ausdrücke.md) zurückgeben.
+
+Das gilt auch innerhalb zusammengesetzter Ausdrücke wie Tupeln und Arrays:
+
+```pulsar
+x <int>
+a : ( x : 42, true )
+```
+
+Nach der Auswertung enthält `x` den Wert `42` und `a` das Tupel `( 42, true )`.
+
+Ebenso:
+
+```pulsar
+x <int>
+a : [ x : 42, true ]
+```
+
+Hier enthält `x` ebenfalls den Wert `42` und `a` das Array `[ 42, true ]`.
+
+Der untergeordnete Block besitzt dabei weiterhin seinen eigenen Scope. Sein Ergebnis wird als Bestandteil des umgebenden Ausdrucks verwendet.
