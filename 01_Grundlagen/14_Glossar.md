@@ -70,6 +70,7 @@ Weitere Informationen zu Klassen in [Abschnitt 3.7](../03_Funktionen/07_OOP.md),
 | `class` | Deklaration einer Klasse |
 | `this` | Referenz auf die aktuelle Instanz |
 | `super` | Referenz auf die übergeordnete Implementierung |
+| `abstract` | Deklaration einer abstrakten Definition |
 | `extends` | Erweiterung einer bestehenden Definition |
 | `implements` | Implementierung eines Typs |
 | `namespace` | Deklaration eines Namensraums |
@@ -96,7 +97,6 @@ Weiter Informationen finden sich u.a. in den Abschnitten [3.7](../03_Funktionen/
 | `private` | Ausschließlich intern zugänglich |
 | `protected` | Für abgeleitete Definitionen zugänglich |
 | `readonly` | Schreibgeschützter Zugriff |
-| `namespace` | Definition eines Namensraums |
 | `lazy` | Verzögerte Auswertung |
 | `delete` | Entfernen einer Definition oder Eigenschaft |
 
