@@ -104,3 +104,28 @@ fn ( x <int> ) : while x > 0 : for i in 0..10 : y *: i + x
 ```
 
 Die Funktion enthält ausschließlich Kontrollflusskonstruktionen. Die darin ausgeführten Zuweisungen und sonstigen Seiteneffekte bleiben vollständig erhalten. Da keine Rückgabe erfolgt, besitzt die Funktion den Rückgabewert `void`.
+
+### 1.4.3.2 Mehrere Anweisungen
+
+Ein wertbildender Block mit mehreren [Anweisungen](./10_Ausdrücke.md) benötigt ein explizites `return`, wenn er einen non-`void`-Wert zurückgeben soll.
+
+Ohne ein entsprechendes `return` besitzt der Block den Wert `void`.
+
+```pulsar
+y :
+  a : 1
+  a++
+  return --a
+```
+
+Das explizite `return` beendet den unmittelbar zugehörigen wertbildenden Block und liefert dessen Ergebnis.
+
+Kontrollflusskonstruktionen innerhalb dieses Blocks bilden keine eigenen Rückgabegrenzen. Ein darin ausgeführtes `return` wird deshalb an den umschließenden wertbildenden Block weitergegeben.
+
+```pulsar
+x () : if true : return 42
+```
+
+Hier beendet `return 42` den Funktionsblock. Die dazwischenliegende Kontrollflusskonstruktion `if` fängt die Rückgabe nicht ab.
+
+Die Rückgabewirkung richtet sich somit nach der nächsten umschließenden wertbildenden Blockgrenze, nicht nach der nächsten syntaktischen Blockgrenze.
