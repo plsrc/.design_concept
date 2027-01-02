@@ -270,3 +270,27 @@ Die Überprüfung von Formatierungsregeln, Konventionen und weiteren Qualitätsm
 Ein Linter kann die in diesem Abschnitt beschriebenen Konventionen automatisiert überprüfen. Darüber hinaus können weitere statische Qualitätsprüfungen bereitgestellt werden, um potenzielle Probleme und Verbesserungsmöglichkeiten im Quellcode zu erkennen.
 
 Die Prüfungen sollten möglichst einheitlich definiert sein, sodass sie sowohl durch den Compiler als auch durch ein eigenständiges Werkzeug ausgeführt werden können. Eine Prüfung darf nur dann als verbindliche Sprachregel behandelt werden, wenn sie ausdrücklich in der Sprachspezifikation festgelegt ist.
+
+### 1.13.5.2 Konfiguration
+
+Die Prüfungen und ihre Bewertung sollten konfigurierbar sein. [Projekte](./03_Struktur.md) können dadurch eigene Schwerpunkte setzen und beispielsweise bestimmte Konventionen strenger oder weniger streng bewerten.
+
+Auch das Aktivieren und Deaktivieren einzelner Prüfungen sowie die Festlegung von Grenzwerten sollte möglich sein. Die Konfiguration darf jedoch keine verbindlichen Sprachregeln außer Kraft setzen oder die Bedeutung eines Programms verändern.
+
+### 1.13.5.3 Bewertungssystem
+
+Zur zusätzlichen Bewertung der Codequalität kann ein Punktesystem eingesetzt werden, das sich konzeptionell an Werkzeugen wie `pylint` orientiert.
+
+Dabei können unterschiedliche Auffälligkeiten mit unterschiedlich hohen Gewichtungen bewertet werden. Schwerwiegendere Probleme erhalten eine höhere Gewichtung als geringfügige Abweichungen von empfohlenen Konventionen.
+
+Eine solche Bewertung kann sowohl für einzelne Dateien als auch für ein vollständiges Projekt ermittelt werden. Projekte können außerdem Grenzwerte festlegen, ab denen eine bestimmte Bewertung als nicht mehr ausreichend gilt.
+
+Eine numerische Bewertung ist jedoch nur eine Orientierungshilfe. Sie stellt weder einen vollständigen Qualitätsnachweis dar noch erlaubt sie einen zuverlässigen Vergleich unterschiedlicher Projekte ohne Berücksichtigung ihrer jeweiligen Anforderungen und Kontexte.
+
+### 1.13.5.4 Trennung von Sprachkonformität und Qualitätsbewertung
+
+Ein Bewertungssystem dient ausschließlich der zusätzlichen Einschätzung von Codequalität und Stil. Es ersetzt nicht die verbindlichen Regeln der Sprache.
+
+Compilerfehler bleiben unabhängig von einer solchen Bewertung bestehen. Ebenso werden Warnungen und Hinweise entsprechend ihrer jeweiligen Bedeutung behandelt. Projekte können zusätzliche Qualitätsprüfungen aktivieren, ohne dadurch die sprachliche Konformität eines Programms neu zu definieren.
+
+Das Linter-System soll Programmierer dabei unterstützen, einheitlichen, verständlichen und wartbaren Quellcode zu erstellen, ohne die individuelle Gestaltung innerhalb der zulässigen Sprachregeln unnötig einzuschränken.
