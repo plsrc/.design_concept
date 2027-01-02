@@ -14,3 +14,13 @@ namespace math :
 Die Definition `PI` gehört zum Namenskontext von `math` und kann über den qualifizierten Namen `math.PI` angesprochen werden.
 
 Namespaces sind eigenständige Namenskontexte und keine gewöhnlichen lexikalischen Scopes. Die allgemeinen Grundlagen zu Scopes und Namensauflösung sind in [Abschnitt 1.5](../01_Grundlagen/05_Scope.md) beschrieben. Insbesondere begründet die Verschachtelung von Namespaces keine gewöhnliche lexikalische Sichtbarkeit zwischen ihren Namenskontexten.
+
+## 5.1.2 Deklaration
+
+Ein Namespace wird mit dem Schlüsselwort `namespace` und einem Namen deklariert. Der anschließende Block enthält die zugehörigen Definitionen.
+
+Namespace-Deklarationen sind auf [Modulebene](../06_Umgebung/03_Dateimodule.md) sowie innerhalb anderer Namespaces zulässig. Sie können nicht innerhalb gewöhnlicher lexikalischer Scopes deklariert werden.
+
+Der Name des Namespace bezeichnet seinen Namenskontext und dient als Bestandteil qualifizierter Namen.
+
+Ein Namespace kann innerhalb seines unmittelbar übergeordneten Namenskontexts nur einmal deklariert werden. Eine nachträgliche Erweiterung durch eine weitere Deklaration desselben Namespace ist nicht zulässig.
