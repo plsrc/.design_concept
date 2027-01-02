@@ -174,3 +174,30 @@ add ( a <int> ) : void s +:: a
 Die Addition wird ausgeführt und ihre Seiteneffekte bleiben erhalten. Ein Ergebnis wird jedoch nicht als Funktionsrückgabewert übernommen. Die Funktion liefert `void`.
 
 Die Definition und die allgemeine Bedeutung des Typs `void` werden im [Abschnitt 1.6](./06_Typensystem.md) behandelt.
+
+## 1.4.4 Seiteneffekte
+
+Der Rückgabewert eines Blocks ist unabhängig von den [Seiteneffekten](../05_Erweitert/06_Seiteneffekte.md), die während seiner Auswertung entstehen.
+
+Seiteneffekte werden unabhängig davon ausgeführt, ob ein Block einen non-`void`-Wert oder `void` zurückgibt.
+
+```pulsar
+y, z : 0
+
+a :
+  y++
+  z--
+
+b : void y++
+```
+
+Nach der Auswertung gilt:
+
+- `a` besitzt den Wert `void`.
+- `b` besitzt den Wert `void`.
+- `y` besitzt den Wert `2`.
+- `z` besitzt den Wert `-1`.
+
+Die Seiteneffekte der jeweiligen Anweisungen bleiben vollständig erhalten. Das Verwerfen eines Rückgabewerts verhindert nicht die Ausführung der zugehörigen Anweisungen.
+
+Auch Kontrollflusskonstruktionen können innerhalb wertbildender Blöcke Seiteneffekte auslösen, ohne dadurch selbst einen Rückgabewert zu erzeugen.
