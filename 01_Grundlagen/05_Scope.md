@@ -39,3 +39,23 @@ fn ( a <int>, ( b : 42 ) ) : a + b
 ```
 
 Diese Schreibweise ist syntaktisch unzulässig.
+
+Die Übernahme gilt ebenso für Kontrollflussstrukturen und zusammengesetzte Ausdrücke. Auch mehrere Klammer-Scopes innerhalb eines solchen Ausdrucks können übernommen werden, sofern sie zum jeweiligen Block gehören:
+
+```pulsar
+if ( a : 10 ) + ( b : 20 ) > 42 : print( a + b )
+```
+
+Beide Klammer-Scopes gehören zum Ausdruck der Kontrollflussstruktur. Die darin definierten Variablen sind deshalb im Kontrollflussblock sichtbar.
+
+Entsprechendes gilt für wertbildende Konstrukte:
+
+```pulsar
+res : match ( x : 42 ) :
+  is <int> : x
+  default : 0
+```
+
+Die Scope-Übernahme setzt einen zugehörigen Block voraus. Eine gewöhnliche Klammerung ohne einen solchen Block bleibt ein eigenständiger, geschlossener Scope.
+
+Die Übernahme gilt nicht für `::`. Dieser Operator gehört zu den [besonderen Operatoren für Variablenzuweisungen mit Berechnung](./09_Operatoren.md#191114-bedingte-zusammengesetzte-zuweisungen) und stellt keine eigenständige Konstruktion mit einem vorangestellten Klammer-Scope und zugehörigem Block dar.
