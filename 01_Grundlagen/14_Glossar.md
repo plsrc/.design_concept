@@ -121,3 +121,11 @@ Konzepte der Nebenläufigkeit und Parallelität werden in [Abschnitt 5.5](../05_
 | `pause` | Unterbrechen einer laufenden Ausführung |
 | `resume` | Fortsetzen einer unterbrochenen Ausführung |
 | `kill` | Beenden einer laufenden Ausführung |
+
+### 1.14.2.9 Vorerst ungenutzte Reservierungen
+
+Die folgenden Funktionswörter sind reserviert, besitzen derzeit jedoch keine festgelegte Sprachfunktion. Die Reservierung hält eine spätere Verwendung offen und verhindert Konflikte mit bereits verwendeten Bezeichnern:
+
+```text
+def, new, strict
+```
