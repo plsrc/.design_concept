@@ -51,3 +51,24 @@ graphics.color.rgb.blue
 Jeder Namespace besitzt seinen eigenen Namenskontext. Bei einem Wechsel in einen untergeordneten Namespace bezieht sich `self` auf diesen neuen Kontext.
 
 Die Verschachtelung dient ausschließlich der Organisation von Namenskontexten. Sie begründet keine Vererbungshierarchie und führt insbesondere nicht dazu, dass Definitionen übergeordneter Namespaces automatisch im untergeordneten Namenskontext sichtbar werden.
+
+## 5.1.4 Namensauflösung
+
+Die Namensauflösung innerhalb von Namespaces erfolgt über Namenspfade. Die einzelnen Bestandteile eines Pfades werden durch Punkte voneinander getrennt. Dabei wird zwischen relativen und absoluten Pfaden unterschieden.
+
+### 5.1.4.1 Absolute Pfade
+
+Ein absoluter Namenspfad beginnt beim globalen Namenskontext des Moduls. Er kann unabhängig vom aktuellen Namespace verwendet werden.
+
+Beispielsweise:
+
+```pulsar
+namespace math :
+  PI : 3.14159
+
+namespace graphics :
+  namespace color :
+    value : math.PI
+```
+
+Der Pfad `math.PI` wird vom globalen Namenskontext des Moduls aus aufgelöst und verweist daher unabhängig vom aktuellen Namespace auf `math.PI`.
