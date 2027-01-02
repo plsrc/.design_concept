@@ -223,3 +223,32 @@ add( 5 )
 ```
 
 Der durch `::` eingeleitete Block unterliegt denselben grundlegenden Blockregeln wie jeder andere Block. Auch hier kann der Block einzeilig oder mehrzeilig sein und beliebig komplexe Anweisungen enthalten.
+
+## 1.4.6 Zeilen und Anweisungen
+
+Zeilen besitzen grundsätzlich keinen eigenen Wert. Es gibt keine implizite Rückgabe eines Zeilenwerts und insbesondere keine automatische Rückgabe der letzten Zeile eines Blocks.
+
+Die Rückgabesemantik ergibt sich ausschließlich aus den Regeln für Blöcke, deren semantische Rolle und deren [Anweisungen](./10_Ausdrücke.md).
+
+Zeilenumbrüche dienen der Formatierung und Lesbarkeit und bestimmen nicht grundsätzlich die Anzahl oder Abgrenzung syntaktischer Anweisungen.
+
+Eigenständige Ausdrucksanweisungen sind grundsätzlich eingeschränkt. Reine Wertberechnungen und [Literale](../02_Datenstrukturen/01_Primitive.md) ohne eine ausführbare Anweisung sind nicht zulässig.
+
+Beispiele für unzulässige eigenständige Anweisungen:
+
+```pulsar
+42
+"Hans"
+true
+
+add () :
+  [ 1, 2, 3 ]
+  false
+  5 + 40
+```
+
+[Funktions- und Methodenaufrufe](../03_Funktionen/03_Funktionen.md) sind dagegen als eigenständige Anweisungen zulässig. Auch Aufrufe über aufrufbare Variablen oder andere aufrufbare Werte sind davon umfasst.
+
+Zuweisungen und andere entsprechende Konstruktionen, die selbst Blöcke darstellen, sind keine gewöhnlichen Ausdrucksanweisungen.
+
+Pulsar verwendet keine Semikolons als Abschlusszeichen oder Trenner zwischen Anweisungen.
