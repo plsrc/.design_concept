@@ -129,3 +129,24 @@ x () : if true : return 42
 Hier beendet `return 42` den Funktionsblock. Die dazwischenliegende Kontrollflusskonstruktion `if` fängt die Rückgabe nicht ab.
 
 Die Rückgabewirkung richtet sich somit nach der nächsten umschließenden wertbildenden Blockgrenze, nicht nach der nächsten syntaktischen Blockgrenze.
+
+### 1.4.3.3 Rückgabegrenzen und Kontrollfluss
+
+Wertbildende Konstruktionen bilden Rückgabegrenzen. Eine explizite Rückgabe innerhalb eines solchen Blocks beendet diesen Block unmittelbar. Sie wird nicht über dessen Grenze hinaus weitergegeben.
+
+Kontrollflusskonstruktionen bilden dagegen keine Rückgabegrenzen. Eine explizite Rückgabe innerhalb ihrer Blöcke wird durch diese Konstruktionen hindurch weitergegeben, bis eine wertbildende Blockgrenze erreicht wird.
+
+Damit wird insbesondere zwischen dem regulären Abschluss eines inneren Blocks und einer Rückgabe aus einem übergeordneten Block unterschieden.
+
+Beispiel:
+
+```pulsar
+while true :
+  x : 42
+```
+
+Die Variablendefinition `x` ist eine wertbildende Konstruktion. Ihre implizite Rückgabe beendet ausschließlich den Block der Definition und liefert `42` an `x`.
+
+Die umschließende `while`-Konstruktion ist dagegen eine Kontrollflusskonstruktion. Sie fängt keine Rückgabe ab und bildet selbst keine Rückgabegrenze. Da das `return` bereits innerhalb des Blocks von `x` abgeschlossen wurde, wird die Schleifenausführung anschließend regulär fortgesetzt.
+
+Diese Unterscheidung gilt unabhängig von der Verschachtelungstiefe. Kontrollflusskonstruktionen können beliebig tief ineinander verschachtelt sein, ohne dadurch die Rückgabewirkung eines expliziten `return` zu verändern.
