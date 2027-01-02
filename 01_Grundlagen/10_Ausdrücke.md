@@ -178,3 +178,21 @@ b : a++ + a++
 Beide Inkrementoperationen werden jeweils einmal ausgewertet. Das Ergebnis hängt dabei von ihrer Reihenfolge innerhalb des Ausdrucks ab.
 
 Konkrete Regeln sind im Abschnitt [Auswertung von Ausdrücken](../03_Funktionen/01_Auswertung.md) beschrieben.
+
+## 1.10.5 Typinferenz
+
+Der Typ eines Ausdrucks ergibt sich aus den möglichen Ergebnissen seiner Auswertung. Die [Typinferenz](./06_Typensystem.md#162-typangaben-und-typinferenz) berücksichtigt dabei sowohl die Ausdrucksform als auch die Typen der enthaltenen Bestandteile.
+
+Bei einfachen Ausdrücken kann der Typ unmittelbar aus dem dargestellten Wert oder der vorhandenen Typinformation abgeleitet werden. Bei zusammengesetzten Ausdrücken ergibt er sich aus den Typen der einzelnen Elemente und deren Verwendung innerhalb der übergeordneten Konstruktion.
+
+Können abhängig von der jeweiligen Konstruktion unterschiedliche Ergebnisse entstehen, müssen sämtliche möglichen Ergebnistypen berücksichtigt werden. Sind diese nicht identisch, werden sie zu einem [Union-Typ](./06_Typensystem.md#165-union-typen) zusammengefasst. Dabei werden gleiche Typen nicht mehrfach berücksichtigt.
+
+Beispiel:
+
+```pulsar
+value : condition ? 42 : "Hallo"
+```
+
+Der Ausdruck kann abhängig von der Bedingung einen `int`- oder einen `string`-Wert liefern. Sein inferierter Typ ist daher `int|string`.
+
+vgl. [1.6 Typsystem](./06_Typensystem.md)
