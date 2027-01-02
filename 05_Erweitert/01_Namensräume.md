@@ -122,3 +122,14 @@ namespace math :
 ```
 
 Im obigen Beispiel würde für `math.integer.max_value` die kürzere Schreibweise `self.max_value` vorgeschlagen.
+
+## 5.1.5 Sichtbarkeit
+
+Definitionen innerhalb von Namespaces sind standardmäßig öffentlich zugänglich. Sie können auch außerhalb ihres eigenen Namespace über ihren qualifizierten Namen verwendet werden.
+
+Für die [Einschränkung der Sichtbarkeit](../03_Funktionen/10_Sichtbarkeit.md) stehen die Zugriffsmodifikatoren `private` und `protected` zur Verfügung. Sie legen fest, aus welchen Namenskontexten eine Definition verwendet werden darf:
+
+- `private`: Eine Definition ist ausschließlich innerhalb des unmittelbar umschließenden Namespace zugänglich.
+- `protected`: Eine Definition ist innerhalb des unmittelbar umschließenden Namespace sowie dessen untergeordneter Namespaces zugänglich.
+
+Ein qualifizierter Namenspfad allein hebt eine bestehende Zugriffsbeschränkung nicht auf.
