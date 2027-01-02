@@ -201,3 +201,25 @@ Nach der Auswertung gilt:
 Die Seiteneffekte der jeweiligen Anweisungen bleiben vollständig erhalten. Das Verwerfen eines Rückgabewerts verhindert nicht die Ausführung der zugehörigen Anweisungen.
 
 Auch Kontrollflusskonstruktionen können innerhalb wertbildender Blöcke Seiteneffekte auslösen, ohne dadurch selbst einen Rückgabewert zu erzeugen.
+
+## 1.4.5 Operatoren mit `::`
+
+Operatoren, deren Schreibweise mit `::` endet, leiten ebenso wie der gewöhnliche Doppelpunkt einen Block ein.
+
+Sie sind [besondere Operatoren](./09_Operatoren.md#191114-bedingte-zusammengesetzte-zuweisungen), die zusätzlich zur jeweiligen Operatorwirkung eine zustandsabhängige Verarbeitung des Operanden ermöglichen.
+
+Beispiel:
+
+```pulsar
+x <int>
+
+add ( a <int> ) : x +:: a
+
+add( 5 )
+>> x=5
+
+add( 5 )
+>> x=10
+```
+
+Der durch `::` eingeleitete Block unterliegt denselben grundlegenden Blockregeln wie jeder andere Block. Auch hier kann der Block einzeilig oder mehrzeilig sein und beliebig komplexe Anweisungen enthalten.
