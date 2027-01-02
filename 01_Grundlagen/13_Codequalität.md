@@ -68,3 +68,9 @@ Lange Ausdrücke und Verkettungen sollten an syntaktisch sinnvollen Stellen umge
 Für jede Einrückungsebene sollten zwei Leerzeichen verwendet werden. Die Einrückung sollte innerhalb zusammengehöriger Codebereiche konsistent sein.
 
 Abweichende Einrückungsschritte können durch einen Compiler oder Linter angezeigt werden. Die strukturelle Bedeutung der Einrückung und die zulässigen Fortsetzungen richten sich ausschließlich nach den [Regeln des Blockmodells](./04_Blockmodell.md).
+
+### 1.13.3.5 Verschachtelungstiefe
+
+Pulsar erlaubt beliebige Verschachtelungstiefen, soweit keine andere Sprachregel entgegensteht. Dennoch sollte eine übermäßig tiefe Verschachtelung vermieden werden, da sie die Übersichtlichkeit und Verständlichkeit des Quellcodes beeinträchtigen kann.
+
+Ab ungefähr 10 bis 12 Verschachtelungsebenen kann ein Compiler oder Linter einen Hinweis ausgeben. Die konkrete Bewertung sollte die Art der Verschachtelung berücksichtigen. Eine tiefe Datenstruktur ist beispielsweise nicht ohne Weiteres mit einer tief verschachtelten [Kontrollflussstruktur](../04_Kontrollfluss/01_Kontrollfluss.md) gleichzusetzen.
