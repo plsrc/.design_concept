@@ -145,3 +145,15 @@ Die folgenden Operatoren werden in [Abschnitt 1.9](./09_Operatoren.md) behandelt
 | `nor` | Negiertes logisches ODER |
 | `xor` | Exklusives logisches ODER |
 | `xnor` | Negiertes exklusives logisches ODER |
+
+### 1.14.3.2 Zugehörigkeits- und Typprüfungsoperatoren
+
+Weiterführende Informationen finden sich in den Abschnitten [1.6](./06_Typensystem.md) und [1.9](./09_Operatoren.md).
+
+| Operator | Beschreibung |
+|:-:|---|
+| `in` | Prüft die Zugehörigkeit zu einer Menge |
+| `not in` | Prüft die Nichtzugehörigkeit zu einer Menge |
+| `is` | Prüft die Übereinstimmung mit einem Typ |
+| `is not` | Prüft die Nichtübereinstimmung mit einem Typ |
+| `assert` |	Erzwingt eine Typprüfung mit Fehlerauslösung |
