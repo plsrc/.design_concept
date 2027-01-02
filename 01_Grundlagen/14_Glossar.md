@@ -98,3 +98,13 @@ Weiter Informationen finden sich u.a. in den Abschnitten [3.7](../03_Funktionen/
 | `readonly` | Schreibgeschützter Zugriff |
 | `delete` | Entfernen einer Definition oder Eigenschaft |
 | `lazy` | Verzögerte Auswertung |
+
+### 1.14.2.7 Funktionsmodifikatoren
+
+Für weiterführende Informationen, vgl. [Abschnitt 3.3](../03_Funktionen/03_Funktionen.md).
+
+| Funktionswort | Beschreibung |
+|:-:|---|
+| `pure` | Seiteneffektfreie, deterministische Funktion |
+| `const` | Compile-Time-fähige Funktion |
+| `async` | Asynchrone Funktionsausführung |
