@@ -24,3 +24,30 @@ Namespace-Deklarationen sind auf [Modulebene](../06_Umgebung/03_Dateimodule.md) 
 Der Name des Namespace bezeichnet seinen Namenskontext und dient als Bestandteil qualifizierter Namen.
 
 Ein Namespace kann innerhalb seines unmittelbar übergeordneten Namenskontexts nur einmal deklariert werden. Eine nachträgliche Erweiterung durch eine weitere Deklaration desselben Namespace ist nicht zulässig.
+
+## 5.1.3 Verschachtelung
+
+Namespaces können beliebig tief ineinander verschachtelt werden. Jeder verschachtelte Namespace eröffnet einen eigenen Namenskontext.
+
+Beispielsweise:
+
+```pulsar
+namespace graphics :
+  namespace color :
+    namespace rgb :
+      red : 0xFF0000
+      green : 0x00FF00
+      blue : 0x0000FF
+```
+
+Die Definitionen können über ihren vollständigen Namenspfad angesprochen werden:
+
+```pulsar
+graphics.color.rgb.red
+graphics.color.rgb.green
+graphics.color.rgb.blue
+```
+
+Jeder Namespace besitzt seinen eigenen Namenskontext. Bei einem Wechsel in einen untergeordneten Namespace bezieht sich `self` auf diesen neuen Kontext.
+
+Die Verschachtelung dient ausschließlich der Organisation von Namenskontexten. Sie begründet keine Vererbungshierarchie und führt insbesondere nicht dazu, dass Definitionen übergeordneter Namespaces automatisch im untergeordneten Namenskontext sichtbar werden.
