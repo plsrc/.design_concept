@@ -27,13 +27,13 @@ result : calculate( a + b, c * 2 ) / 5
 
 ## 1.10.2 Ausdrücke als Anweisungen
 
-Nicht jeder Ausdruck darf eigenständig als Anweisung verwendet werden. Voraussetzung dafür ist, dass der Ausdruck selbst oder mindestens einer seiner Bestandteile [Seiteneffektpotenzial](../05_Erweitert/06_Seiteneffekte.md) besitzt.
+Nicht jeder Ausdruck darf eigenständig als Anweisung verwendet werden. Voraussetzung dafür ist, dass der Ausdruck selbst oder mindestens einer seiner Bestandteile Seiteneffektpotenzial besitzt.
 
 Diese Regel ermöglicht es, neben Zuweisungen und Aufrufen auch komplexere Ausdrücke als Anweisungen zu verwenden, sofern sie eine potenziell wirksame Operation enthalten. Reine Berechnungen und Zugriffe ohne Seiteneffektpotenzial sind dagegen keine zulässigen eigenständigen Anweisungen.
 
 ### 1.10.2.1 Seiteneffektpotenzial
 
-Seiteneffektpotenzial bezeichnet die Möglichkeit, dass die Auswertung eines Ausdrucks den Zustand des [Programms](../06_Umgebung/04_Programmausführung.md) oder seiner Umgebung beeinflusst. Entscheidend ist dabei die grundsätzliche Möglichkeit einer solchen Wirkung, nicht deren tatsächliches Eintreten bei einer konkreten Ausführung.
+Seiteneffektpotenzial bezeichnet die [Möglichkeit](../05_Erweitert/06_Seiteneffekte.md), dass die Auswertung eines Ausdrucks den Zustand des [Programms](../06_Umgebung/04_Programmausführung.md) oder seiner Umgebung beeinflusst. Entscheidend ist dabei die grundsätzliche Möglichkeit einer solchen Wirkung, nicht deren tatsächliches Eintreten bei einer konkreten Ausführung.
 
 Insbesondere Zuweisungen, [Inkrement- und Dekrementoperationen](./09_Operatoren.md) sowie [Funktions- und Methodenaufrufe](../03_Funktionen/03_Funktionen.md) besitzen Seiteneffektpotenzial. Bei Zuweisungen umfasst dies sämtliche einfachen, zusammengesetzten und bedingten Zuweisungsformen.
 
@@ -60,3 +60,31 @@ Die bloße Erzeugung temporärer Werte und Datenstrukturen besitzt hingegen kein
 { x : 10 }
 a + b
 ```
+
+### 1.10.2.2 Rekursive Prüfung
+
+Das Seiteneffektpotenzial eines Ausdrucks wird anhand seiner Bestandteile bestimmt. Enthält ein Ausdruck an beliebiger Stelle einen Bestandteil mit Seiteneffektpotenzial, darf der gesamte Ausdruck eigenständig als Anweisung verwendet werden.
+
+Die Prüfung erfolgt unabhängig von der syntaktischen Verschachtelung und berücksichtigt auch Bestandteile innerhalb zusammengesetzter Ausdrücke und eingebetteter Blöcke.
+
+Beispiele:
+
+```pulsar
+[ x ]       -- unzulässig
+[ x + 5 ]   -- unzulässig
+[ [ 0 ] ]   -- unzulässig
+
+[ x++ ]     -- zulässig
+[ fn() ]    -- zulässig
+[ x : 42 ]  -- zulässig
+```
+
+Auch bei tiefer verschachtelten Ausdrücken genügt ein einzelner Bestandteil mit Seiteneffektpotenzial:
+
+```pulsar
+{ x : { y : [ a++ ] } }
+
+[ [ 0 ], [ 3 ], [ fn() ] ]
+```
+
+Im ersten Beispiel befindet sich die mutierende Operation innerhalb mehrerer verschachtelter Blöcke. Im zweiten Beispiel reicht der Funktionsaufruf innerhalb des letzten Elements aus, damit der gesamte Ausdruck als Anweisung zulässig ist.
