@@ -76,7 +76,7 @@ Entscheidend ist die jeweilige Sprachkonstruktion. Ein einzeiliger Schleifenrump
 
 ### 1.4.2.1 Mindestinhalt eines Blocks
 
-Jeder Block muss mindestens einen zulässigen Ausdruck oder eine zulässige Anweisung enthalten. Ein Block ohne einen solchen Inhalt ist syntaktisch ungültig und verursacht einen Syntaxfehler. Leerzeilen und Kommentare gelten nicht als Blockinhalt.
+Jeder Block muss mindestens einen [zulässigen Ausdruck oder eine zulässige Anweisung](./10_Ausdrücke.md) enthalten. Ein Block ohne einen solchen Inhalt ist syntaktisch ungültig und verursacht einen Syntaxfehler. Leerzeilen und Kommentare gelten nicht als Blockinhalt.
 
 Der Ausdruck `void` und die Anweisung `return` sind zulässige Blockinhalte. Ein Block muss somit keinen konkreten Wert hervorbringen, darf aber nicht vollständig leer sein.
 
@@ -84,9 +84,7 @@ Beispiele:
 
 ```pulsar
 x : void
-
 y : return
-
 z : return void
 ```
 
@@ -98,7 +96,7 @@ a :
 
 Wenn ausdrücklich kein Rückgabewert hervorgebracht werden soll, ist `void` die bevorzugte Schreibweise. Bei einem alleinstehenden `return` ohne Rückgabewert kann der Compiler oder Linter darauf hinweisen, dass `void` die Absicht direkter ausdrückt. Bei `return void` kann ein Hinweis auf das redundante `return` ausgegeben werden.
 
-Solche Hinweise betreffen ausschließlich die Codequalität und ändern nichts an der syntaktischen Gültigkeit der jeweiligen Schreibweise.
+Solche Hinweise betreffen ausschließlich die [Codequalität](./13_Codeformatierung.md) und ändern nichts an der syntaktischen Gültigkeit der jeweiligen Schreibweise.
 
 ## 1.4.3 Blockwerte und Rückgaben
 
