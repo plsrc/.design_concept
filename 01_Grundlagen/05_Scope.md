@@ -19,3 +19,23 @@ Klammerungen mit `()` eröffnen ebenfalls grundsätzlich einen eigenen Scope. Ge
 Diese Regel gilt unabhängig davon, zu welchem Sprachkonstrukt der Block gehört. Sie betrifft insbesondere Funktionsdefinitionen, Variablen- und andere Definitionen, Kontrollflussstrukturen sowie wertbildende Konstrukte.
 
 Die Übernahme ermöglicht es, auf Definitionen aus den betreffenden Klammer-Scopes innerhalb des zugehörigen Blocks zuzugreifen. Die Klammer-Scopes behalten dabei ihre Eigenständigkeit und werden nicht mit dem Scope des Blockkörpers zusammengelegt.
+
+Beispielsweise:
+
+```pulsar
+fn ( a <int>, b <int> ) : a + b
+```
+
+Auch ein Block innerhalb der Parameterklammer kann auf diese Weise einen Wert und seinen Scope einbringen:
+
+```pulsar
+fn ( a <int>, b <int> : 42 ) : a + b
+```
+
+Verschachtelte Klammer-Scopes werden dagegen nicht automatisch übernommen:
+
+```pulsar
+fn ( a <int>, ( b : 42 ) ) : a + b
+```
+
+Diese Schreibweise ist syntaktisch unzulässig.
