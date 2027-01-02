@@ -77,3 +77,30 @@ Entscheidend ist die jeweilige Sprachkonstruktion. Ein einzeiliger Schleifenrump
 Wertbildende Konstruktionen können einen Wert aus ihrem Block übernehmen. Kontrollflusskonstruktionen erzeugen dagegen keine implizite Rückgabe.
 
 Die Rückgabesemantik richtet sich somit nicht ausschließlich nach der Anzahl der enthaltenen Anweisungen, sondern berücksichtigt zusätzlich die semantische Rolle der jeweiligen Konstruktion.
+
+### 1.4.3.1 Implizite Rückgabe
+
+Ein wertbildender Block mit genau einer geeigneten Anweisung übernimmt deren Ergebnis unmittelbar als eigenen Blockwert. Der Compiler behandelt dies semantisch wie eine explizite Rückgabe.
+
+Ein zusätzliches `return` ist dafür nicht erforderlich und wird vom Compiler als redundanter Code erkannt.
+
+```pulsar
+x : 42
+
+add ( a <int>, b <int> ) :
+  a + b
+
+test () : print( "Hallo Welt" )
+```
+
+Die implizite Rückgabe gilt unabhängig davon, ob die jeweilige Anweisung einen gewöhnlichen Wert oder `void` liefert.
+
+Auch eine Definition, deren einzige Anweisung selbst einen umfangreichen Block enthält, benötigt kein zusätzliches `return`.
+
+Kontrollflusskonstruktionen lösen diese implizite Rückgabe dagegen nicht aus. Selbst wenn ein Kontrollflussblock die einzige Anweisung eines umschließenden wertbildenden Blocks darstellt, wird er nicht automatisch zurückgegeben.
+
+```pulsar
+test ( x <int> ) : while x > 0 : for i in 0..10 : y *: i + x
+```
+
+Die Funktion enthält ausschließlich Kontrollflusskonstruktionen. Die darin ausgeführten Zuweisungen und sonstigen Seiteneffekte bleiben vollständig erhalten. Da keine Rückgabe erfolgt, besitzt die Funktion den Rückgabewert `void`.
