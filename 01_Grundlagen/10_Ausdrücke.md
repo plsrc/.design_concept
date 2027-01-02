@@ -247,3 +247,21 @@ Die möglichen Ergebnistypen der einzelnen Elemente werden entsprechend ihrer je
 Im genannten Beispiel wird für `value` der Typ `arr<int|string|bool>` inferiert.
 
 Die Typinferenz erfolgt grundsätzlich anhand der statisch bestimmbaren Eigenschaften eines Ausdrucks. Die konkreten Regeln zur Ableitung des Typs einzelner Sprachkonstrukte werden in den jeweiligen Abschnitten festgelegt.
+
+### 1.10.6.2 Kontrollflussabhängige Ergebnistypen
+
+Bei wertbildenden Konstruktionen können enthaltene [Kontrollflussstrukturen](../04_Kontrollfluss/01_Kontrollfluss.md) beeinflussen, welche Ergebnisse die Konstruktion hervorbringen kann.
+
+Kann eine wertbildende Konstruktion abhängig vom Kontrollfluss entweder einen Wert eines bestimmten Typs liefern oder ohne einen solchen Wert regulär abgeschlossen werden, muss `void` in den inferierten Typ aufgenommen werden.
+
+Beispiel:
+
+```pulsar
+value :
+  if condition :
+    return 42
+```
+
+Der inferierte Typ von `value` umfasst in diesem Fall sowohl `int` als auch `void`, da die Rückgabe abhängig von der Bedingung erfolgen kann oder die Konstruktion ohne Rückgabewert abgeschlossen wird.
+
+Die Typinferenz berücksichtigt somit nicht nur die ausdrücklich angegebenen Rückgabewerte, sondern auch mögliche reguläre Abschlüsse ohne Rückgabewert. Die genaue Bedeutung und das Verhalten der beteiligten Kontrollflussstrukturen werden in Kapitel 4 festgelegt.
