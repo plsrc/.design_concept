@@ -36,3 +36,7 @@ Für die Formatierung gelten insbesondere folgende Anforderungen:
 - Die Trennung von Elementen zusammengesetzter Konstruktionen richtet sich nach den jeweiligen syntaktischen Regeln. Ein abschließendes Komma ist nur zulässig, wenn die betreffende Sprachkonstruktion es ausdrücklich erlaubt.
 
 Die verbindlichen Regeln zur Block- und Zeilenstruktur sind in [Abschnitt 1.4](./1.4_Blockmodell.md) festgelegt.
+
+## 1.13.3 Konventionen
+
+Konventionen beschreiben empfohlene Schreibweisen und Formatierungsmuster, die einen einheitlichen und gut lesbaren Quellcode fördern. Ihre Nichteinhaltung verhindert die Kompilierung nicht. Ein Compiler oder Linter kann jedoch entsprechende Hinweise ausgeben.
