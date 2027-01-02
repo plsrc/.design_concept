@@ -33,7 +33,7 @@ Diese Regel ermöglicht es, neben Zuweisungen und Aufrufen auch komplexere Ausdr
 
 ### 1.10.2.1 Seiteneffektpotenzial
 
-Seiteneffektpotenzial bezeichnet die [Möglichkeit](../05_Erweitert/06_Seiteneffekte.md), dass die Auswertung eines Ausdrucks den Zustand des [Programms](../06_Umgebung/04_Programmausführung.md) oder seiner Umgebung beeinflusst. Entscheidend ist dabei die grundsätzliche Möglichkeit einer solchen Wirkung, nicht deren tatsächliches Eintreten bei einer konkreten Ausführung.
+Seiteneffektpotenzial bezeichnet die Möglichkeit, dass die Auswertung eines Ausdrucks den Zustand des [Programms](../06_Umgebung/04_Programmausführung.md) oder seiner Umgebung beeinflusst. Entscheidend ist dabei die grundsätzliche Möglichkeit einer solchen Wirkung, nicht deren tatsächliches Eintreten bei einer konkreten Ausführung.
 
 Insbesondere Zuweisungen, [Inkrement- und Dekrementoperationen](./09_Operatoren.md) sowie [Funktions- und Methodenaufrufe](../03_Funktionen/03_Funktionen.md) besitzen Seiteneffektpotenzial. Bei Zuweisungen umfasst dies sämtliche einfachen, zusammengesetzten und bedingten Zuweisungsformen.
 
@@ -88,3 +88,20 @@ Auch bei tiefer verschachtelten Ausdrücken genügt ein einzelner Bestandteil mi
 ```
 
 Im ersten Beispiel befindet sich die mutierende Operation innerhalb mehrerer verschachtelter Blöcke. Im zweiten Beispiel reicht der Funktionsaufruf innerhalb des letzten Elements aus, damit der gesamte Ausdruck als Anweisung zulässig ist.
+
+### 1.10.2.3 Potenzielle und tatsächliche Seiteneffekte
+
+Die Zulässigkeit einer Ausdrucksanweisung richtet sich nach dem Seiteneffektpotenzial und nicht danach, ob bei einer konkreten Auswertung tatsächlich eine Zustandsänderung eintritt.
+
+Ein Funktionsaufruf bleibt deshalb auch dann als eigenständige Anweisung zulässig, wenn die aufgerufene Funktion nachweislich keine [Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md) verursacht. Ebenso ist ein Aufruf zulässig, dessen Ergebnis nicht weiterverwendet wird.
+
+Beispiel:
+
+```pulsar
+fn () : void
+fn()
+```
+
+Der Aufruf ist als eigenständige Anweisung zulässig, obwohl sein Ergebnis verworfen wird. Ob die Funktion tatsächlich eine Zustandsänderung verursacht, ist für diese Zulässigkeit nicht entscheidend.
+
+Ein [Compiler](../07_Ökosystem/01_Compilerarchitektur.md) kann nachweislich wirkungslose Auswertungen optimieren oder entsprechende Hinweise ausgeben.
