@@ -160,3 +160,25 @@ a : [ x : 42, true ]
 Hier enthält `x` ebenfalls den Wert `42` und `a` das Array `[ 42, true ]`.
 
 Der untergeordnete Block besitzt dabei weiterhin seinen eigenen Scope. Sein Ergebnis wird als Bestandteil des umgebenden Ausdrucks verwendet.
+
+## 1.5.6 Verzögerte Blockauswertung und Rekursion
+
+Bei Konstruktionen mit vorangestellten `()` wird ein Block zunächst definiert und an den zugehörigen Namen gebunden. Seine Auswertung erfolgt erst durch einen entsprechenden Aufruf.
+
+Der Name ist dadurch bereits gebunden, wenn der Funktionsblock später [ausgewertet](../03_Funktionen/01_Auswertung.md) wird. Rekursive Aufrufe können deshalb nach den gewöhnlichen Regeln der lexikalischen Namensauflösung erfolgen.
+
+Beispielsweise:
+
+```pulsar
+factorial ( n <int> ) <int> :
+  if n <= 1 : return 1
+  else : return n * factorial( n - 1 )
+```
+
+Der rekursive Aufruf von `factorial` kann auf die bereits bestehende Funktionsbindung zugreifen.
+
+Die expliziten Rückgaben sind erforderlich, weil `if` und `else` [Kontrollflussstrukturen](../04_Kontrollfluss/02_Bedingungen.md) sind und selbst keine implizite Rückgabe auslösen. Die Rückgaben durchlaufen die Kontrollflussblöcke und beenden den umschließenden wertbildenden Funktionsblock, siehe [Abschnitt 1.4](./04_Blockmodell.md).
+
+Rekursion erfordert somit keine besondere Selbstreferenzregel und kein implizites `this` oder `self`. Sie ergibt sich unmittelbar aus der verzögerten Auswertung und der gewöhnlichen Namensauflösung.
+
+Diese Eigenschaft gilt für entsprechend verzögert definierte Blöcke. Kontrollflussstrukturen werden dagegen unmittelbar ausgewertet und folgen nicht diesem Modell.
