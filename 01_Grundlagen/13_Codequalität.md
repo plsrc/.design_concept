@@ -222,3 +222,29 @@ Neben den Formatierungs- und Schreibkonventionen können weitere potenziell prob
 - Unnötig tief verschachtelte Kontrollflussstrukturen, die sich durch eine einfachere Konstruktion ersetzen lassen.
 
 Die Erkennung und Bewertung solcher Fälle sollte berücksichtigen, ob die jeweilige Konstruktion tatsächlich redundant oder lediglich ungewöhnlich ist. Insbesondere dürfen dynamische Eigenschaften, [Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md) und bewusst nicht [ausgewertete Werte](../03_Funktionen/01_Auswertung.md) nicht ohne ausreichende Grundlage als überflüssig eingestuft werden.
+
+## 1.13.4 Empfehlungen für die Implementierung
+
+Die folgenden Empfehlungen dienen als allgemeine Orientierung für die Entwicklung gut strukturierter und wartbarer Pulsar-Programme. Ihre Einhaltung ist freiwillig und wird vom Compiler nicht als Konformitätsanforderung bewertet.
+
+### 1.13.4.1 Englische Sprache
+
+Namen, Bezeichner und Kommentare sollten vorzugsweise in englischer Sprache formuliert werden. Dies gilt insbesondere für [Pakete und Bibliotheken](../07_Ökosystem/05_Paketverwaltung.md), die von anderen Entwicklern verwendet oder in unterschiedlichen Sprachräumen eingesetzt werden.
+
+Eine einheitliche englische Schreibweise erleichtert die Zusammenarbeit und verbessert die allgemeine Verständlichkeit gemeinsam genutzten Quellcodes.
+
+### 1.13.4.2 Thematische Gruppierung
+
+Semantisch zusammengehörige Definitionen und Anweisungen sollten möglichst gruppiert angeordnet werden. Dadurch lassen sich funktionale Zusammenhänge leichter erkennen und zusammengehörige Bestandteile einfacher warten.
+
+### 1.13.4.3 Single Responsibility Principle und Modularisierung
+
+Funktionen, Typen und Namespaces sollten möglichst klar abgegrenzte Verantwortlichkeiten besitzen. Zusammengehörige Funktionalität sollte sinnvoll gruppiert und voneinander unabhängige Funktionalität angemessen getrennt werden.
+
+Bei der [Modularisierung](../06_Umgebung/03_Dateimodule.md) sollte ein ausgewogenes Verhältnis zwischen Wiederverwendbarkeit, Übersichtlichkeit und tatsächlicher Komplexität angestrebt werden. Eine übermäßige Aufteilung in sehr kleine Dateien und Namespaces sollte vermieden werden, wenn dadurch lediglich zusätzliche Struktur ohne erkennbaren Nutzen entsteht.
+
+### 1.13.4.4 Vermeidung von Redundanz
+
+Doppelte Implementierungen, unnötige Definitionen und nicht benötigter Quellcode sollten vermieden werden. Dazu gehören insbesondere ungenutzte Variablen, Funktionen, Imports und andere nicht verwendete Definitionen.
+
+Gemeinsame Funktionalität sollte nach Möglichkeit an geeigneter Stelle zusammengefasst werden, anstatt sie mehrfach unabhängig voneinander zu implementieren. Eine Zusammenfassung ist jedoch nur dann sinnvoll, wenn dadurch tatsächlich eine gemeinsame Verantwortung oder ein wiederverwendbarer Zusammenhang entsteht.
