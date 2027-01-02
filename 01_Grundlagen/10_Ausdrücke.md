@@ -15,7 +15,7 @@ Die Unterscheidung richtet sich somit nicht danach, ob ein Quelltextstück eine 
 - Ein Ausdruck kann Bestandteil einer Anweisung sein.
 - Bestimmte Ausdrücke dürfen in Pulsar eigenständig als Ausdrucksanweisungen verwendet werden. Ihr Ergebnis wird in diesem Fall nicht weiterverwendet.
 
-Pulsar verwendet beide Formen. Neben gewöhnlichen Anweisungen können insbesondere Ausdrücke mit [Seiteneffektpotenzial](#1104-seiteneffektpotenzial) eigenständig ausgeführt werden. Nicht jeder Ausdruck ist deshalb automatisch auch als eigenständige Anweisung zulässig.
+Pulsar verwendet beide Formen. Neben gewöhnlichen Anweisungen können insbesondere Ausdrücke mit [Seiteneffektpotenzial](#1103-seiteneffektpotenzial) eigenständig ausgeführt werden. Nicht jeder Ausdruck ist deshalb automatisch auch als eigenständige Anweisung zulässig.
 
 ## 1.10.2 Ausdrucksformen
 
@@ -56,7 +56,7 @@ Ein Block enthält Anweisungen. Dazu gehören insbesondere Definitionen, [Kontro
 
 Daneben können bestimmte Ausdrücke unmittelbar als Anweisungen auftreten. In diesem Fall handelt es sich um **Ausdrucksanweisungen** (expression statements): Der Ausdruck wird vollständig ausgewertet, sein Ergebnis wird jedoch nicht als Wert eines übergeordneten Ausdrucks übernommen.
 
-Pulsar schränkt diese Verwendung ein. Ein Ausdruck darf nur dann eigenständig als Ausdrucksanweisung auftreten, wenn er selbst oder mindestens einer seiner Bestandteile [Seiteneffektpotenzial](#1104-seiteneffektpotenzial) besitzt.
+Pulsar schränkt diese Verwendung ein. Ein Ausdruck darf nur dann eigenständig als Ausdrucksanweisung auftreten, wenn er selbst oder mindestens einer seiner Bestandteile [Seiteneffektpotenzial](#1103-seiteneffektpotenzial) besitzt.
 
 Reine Werte, Zugriffe und Berechnungen ohne Seiteneffektpotenzial sind daher keine zulässigen eigenständigen Anweisungen.
 
@@ -82,7 +82,7 @@ x +: 5
 
 Die Zulässigkeit als Ausdrucksanweisung ändert nichts daran, dass die jeweilige Konstruktion ein Ausdruck bleibt. Sie wird lediglich in einem Anweisungskontext verwendet und ihr Ergebnis wird dort verworfen.
 
-## 1.10.4 Seiteneffektpotenzial
+### 1.10.3.1 Seiteneffektpotenzial
 
 Seiteneffektpotenzial bezeichnet die Möglichkeit, dass die Auswertung eines Ausdrucks den Zustand des Programms oder seiner Umgebung beeinflusst. Entscheidend ist die grundsätzliche Möglichkeit einer solchen Wirkung, nicht deren tatsächliches Eintreten bei einer konkreten Ausführung.
 
@@ -119,7 +119,7 @@ Die bloße Erzeugung temporärer Werte und Datenstrukturen besitzt hingegen kein
 a + b
 ```
 
-### 1.10.4.1 Rekursive Prüfung
+### 1.10.3.2 Rekursive Prüfung
 
 Das Seiteneffektpotenzial eines Ausdrucks wird anhand seiner Bestandteile bestimmt. Enthält ein Ausdruck an beliebiger Stelle einen Bestandteil mit Seiteneffektpotenzial, darf der gesamte Ausdruck eigenständig als Anweisung verwendet werden.
 
@@ -147,7 +147,7 @@ Auch bei tiefer verschachtelten Ausdrücken genügt ein einzelner Bestandteil mi
 
 Im ersten Beispiel befindet sich die mutierende Operation innerhalb mehrerer verschachtelter Konstruktionen. Im zweiten Beispiel reicht der Funktionsaufruf innerhalb des letzten Elements aus, damit der gesamte Ausdruck als Ausdrucksanweisung zulässig ist.
 
-### 1.10.2.3 Potenzielle und tatsächliche Seiteneffekte
+### 1.10.3.3 Potenzielle und tatsächliche Seiteneffekte
 
 Die Zulässigkeit einer Ausdrucksanweisung richtet sich nach dem Seiteneffektpotenzial und nicht danach, ob bei einer konkreten Auswertung tatsächlich eine Zustandsänderung eintritt.
 
@@ -162,15 +162,13 @@ fn()
 
 Der Aufruf ist als eigenständige Anweisung zulässig, obwohl sein Ergebnis verworfen wird. Ob die Funktion tatsächlich eine Zustandsänderung verursacht, ist für diese Zulässigkeit nicht entscheidend.
 
-Ein [Compiler](../07_Ökosystem/01_Compilerarchitektur.md) kann nachweislich wirkungslose Auswertungen optimieren oder entsprechende Hinweise ausgeben.
+Ein [Compiler](../07_Ökosystem/01_Compilerarchitektur.md) kann nachweislich wirkungslose Auswertungen optimieren oder entsprechende Hinweise ausgeben. Die statische Zulässigkeit der Ausdrucksanweisung bleibt davon unberührt.
 
-## 1.10.3 Zusammengesetzte Ausdrücke
+## 1.10.4 Zusammengesetzte Ausdrücke
 
-Zusammengesetzte Ausdrücke bestehen aus mehreren Elementen, die gemeinsam einen übergeordneten Ausdruck bilden. Die einzelnen Elemente werden durch Kommata voneinander getrennt und können jeweils eigenständige Ausdrücke oder Blöcke enthalten.
+Zusammengesetzte Ausdrücke bestehen aus mehreren Elementen, die gemeinsam einen übergeordneten Ausdruck bilden. Die einzelnen Elemente werden durch Kommata voneinander getrennt und können jeweils eigenständige Ausdrücke enthalten.
 
-Jedes Element eines zusammengesetzten Ausdrucks ist ein Block. Für diese Blöcke gelten die allgemeinen Regeln aus [Abschnitt 1.4](./04_Blockmodell.md). Insbesondere bestimmen diese Regeln, welchen Wert ein Element zum umgebenden Ausdruck beiträgt.
-
-Ein Element kann aus einer einzelnen Anweisung oder aus mehreren Anweisungen bestehen. Dadurch können innerhalb eines zusammengesetzten Ausdrucks auch mehrere Verarbeitungsschritte ausgeführt werden, bevor das jeweilige Element sein Ergebnis liefert.
+Jedes Element wird entsprechend seiner Position innerhalb der zusammengesetzten Konstruktion ausgewertet. Das Ergebnis jedes Elements geht gemäß der jeweiligen Konstruktion in den übergeordneten Ausdruck ein. Die Elemente sind dabei Bestandteile des zusammengesetzten Ausdrucks und keine eigenständigen Blöcke.
 
 Beispiel:
 
@@ -178,21 +176,9 @@ Beispiel:
 result : [ 10, 20, calculate( 10, 20 ) ]
 ```
 
-Die drei Elemente werden getrennt ausgewertet. Das Ergebnis jedes Elements geht entsprechend der jeweiligen Konstruktion in den zusammengesetzten Ausdruck ein.
+Die drei Elemente werden getrennt ausgewertet. Die umschließenden eckigen Klammern bilden die zusammengesetzte Datenstruktur; sie eröffnen nicht automatisch eigene Blöcke oder [Scopes](./05_Scope.md).
 
-Auch ein Block mit mehreren Anweisungen kann ein Element bilden:
-
-```pulsar
-result : [
-  a : 10
-  b : 20
-  return a + b
-]
-```
-
-Das Element führt zunächst beide Zuweisungen aus und liefert anschließend das Ergebnis der Berechnung.
-
-### 1.10.3.1 Segmentierung zusammengesetzter Ausdrücke
+### 1.10.4.1 Segmentierung zusammengesetzter Ausdrücke
 
 Die Kommata legen die Grenzen der Elemente fest. Diese Trennung hat Vorrang vor der Interpretation einer enthaltenen Schreibweise als Mehrfachzuweisung. Soll eine Mehrfachzuweisung ein einzelnes Element bilden, muss sie entsprechend geklammert werden.
 
@@ -208,23 +194,15 @@ x : [ ( a, b : 42 ) ]
 
 Im ersten Ausdruck bilden `a` und `b : 42` zwei getrennte Elemente. Im zweiten Ausdruck bildet die geklammerte Mehrfachzuweisung ein einzelnes Element.
 
-Mehrzeilige Ausdrucksfortsetzungen verändern die Elementstruktur nicht und eröffnen keine zusätzlichen Blockebenen. Die dafür geltenden Regeln sind in [Abschnitt 1.4.7](./04_Blockmodell.md#147-fortgesetzte-ausdrücke) festgelegt.
+Mehrzeilige Ausdrucksfortsetzungen verändern die Elementstruktur nicht. Die dafür geltenden Regeln sind in [Abschnitt 1.4.7](./04_Blockmodell.md#147-fortgesetzte-ausdrücke) festgelegt.
 
-```pulsar
-a : [
-  1,
-  2,
-  calculate( 10, 20 )
-]
-```
-
-## 1.10.4 Auswertung von Ausdrücken
+## 1.10.5 Auswertung von Ausdrücken
 
 Die Auswertung eines Ausdrucks bestimmt dessen Ergebnis anhand seiner syntaktischen Struktur und der Bedeutung seiner Bestandteile. Dabei gilt grundsätzlich eine Auswertungsreihenfolge von links nach rechts.
 
 Zusammengesetzte und verschachtelte Ausdrücke folgen demselben Prinzip: Ihre Bestandteile werden entsprechend ihrer Position im Quellcode berücksichtigt. Jeder tatsächlich ausgewertete Teilausdruck wird dabei einmal ausgewertet. Ausdrücklich festgelegte Ausnahmen, beispielsweise durch Kurzschlussregeln, bleiben davon unberührt.
 
-Die [Operatorpriorität](./09_Operatoren.md#192-priorität-der-operatoren) bestimmt die Gruppierung der Bestandteile, nicht deren zeitliche Auswertungsreihenfolge. So werden bei `foo() + bar() * baz()` zunächst die enthaltenen Aufrufe entsprechend ihrer Position berücksichtigt, auch wenn die Multiplikation aufgrund ihrer höheren Priorität zuerst mit ihren Operanden gruppiert wird. Seiteneffekte treten im Zuge der jeweiligen Auswertung auf und sind Bestandteil der allgemeinen Auswertungssemantik.
+Die [Operatorpriorität](./09_Operatoren.md#192-priorität-der-operatoren) bestimmt die Gruppierung der Bestandteile, nicht deren zeitliche Auswertungsreihenfolge. So werden bei `foo() + bar() * baz()` die enthaltenen Aufrufe zunächst entsprechend ihrer Position berücksichtigt, auch wenn die Multiplikation aufgrund ihrer höheren Priorität zuerst mit ihren Operanden gruppiert wird. [Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md) treten im Zuge der jeweiligen Auswertung auf und sind Bestandteil der allgemeinen Auswertungssemantik.
 
 Beispiel:
 
@@ -233,11 +211,11 @@ a : 10
 b : a++ + a++
 ```
 
-Beide Inkrementoperationen werden jeweils einmal ausgewertet. Das Ergebnis hängt dabei von ihrer Reihenfolge innerhalb des Ausdrucks ab.
+Beide Inkrementoperationen werden jeweils einmal ausgewertet. Das Ergebnis berücksichtigt ihre festgelegte Auswertungsreihenfolge.
 
-Konkrete Regeln sind im Abschnitt [Auswertung von Ausdrücken](../03_Funktionen/01_Auswertung.md) beschrieben.
+Die konkreten Regeln sind im Abschnitt [3.1 Auswertung von Ausdrücken](../03_Funktionen/01_Auswertung.md) beschrieben.
 
-## 1.10.5 Typinferenz
+## 1.10.6 Typinferenz
 
 Der Typ eines Ausdrucks ergibt sich aus den möglichen Ergebnissen seiner Auswertung. Die [Typinferenz](./06_Typensystem.md#162-typangaben-und-typinferenz) berücksichtigt dabei sowohl die Ausdrucksform als auch die Typen der enthaltenen Bestandteile.
 
@@ -253,9 +231,7 @@ value : condition ? 42 : "Hallo"
 
 Der Ausdruck kann abhängig von der Bedingung einen `int`- oder einen `string`-Wert liefern. Sein inferierter Typ ist daher `int|string`.
 
-vgl. [1.6 Typsystem](./06_Typensystem.md)
-
-### 1.10.5.1 Zusammengesetzte Ausdrücke
+### 1.10.6.1 Zusammengesetzte Ausdrücke
 
 Dasselbe Prinzip gilt für verschachtelte Ausdrücke. Die möglichen Ergebnistypen eines enthaltenen Ausdrucks fließen in die Typbestimmung des übergeordneten Ausdrucks ein. Dadurch kann sich ein Union-Typ auch über mehrere Verschachtelungsebenen hinweg ergeben.
 
@@ -269,3 +245,5 @@ value : [
 Die möglichen Ergebnistypen der einzelnen Elemente werden entsprechend ihrer jeweiligen Konstruktion berücksichtigt. Die Typbestimmung des zusammengesetzten Ausdrucks baut auf diesen Ergebnissen auf.
 
 Im genannten Beispiel wird für `value` der Typ `arr<int|string|bool>` inferiert.
+
+Die Typinferenz erfolgt grundsätzlich anhand der statisch bestimmbaren Eigenschaften eines Ausdrucks. Die konkreten Regeln zur Ableitung des Typs einzelner Sprachkonstrukte werden in den jeweiligen Abschnitten festgelegt.
