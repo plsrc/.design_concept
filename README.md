@@ -58,7 +58,7 @@ Design-Konzept für die Programmiersprache Pulsar.
 
 ## 5. Erweiterte Sprach- und Laufzeitkonzepte
 
-- [ ] [5.1 Namensräume](./05_Erweitert/01_Namensräume.md)
+- [x] [5.1 Namensräume](./05_Erweitert/01_Namensräume.md)
 - [ ] [5.2 Pointer und Referenzen](./05_Erweitert/02_Pointer.md)
 - [ ] [5.3 Speichermodelle und Lebensdauer](./05_Erweitert/03_Speichermodelle.md)
 - [ ] [5.4 Speicherverwaltung und Garbage Collection](./05_Erweitert/04_Speicherverwaltung.md)
