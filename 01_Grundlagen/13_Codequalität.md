@@ -54,3 +54,11 @@ Eine Quelldatei sollte mit einem Zeilenumbruch enden und nicht mit einer Leerzei
 Zwischen eigenständigen Definitionen sollten Leerzeilen stehen, sofern dies die Abgrenzung und Lesbarkeit verbessert. Dies betrifft insbesondere [Funktionen](../03_Funktionen/03_Funktionen.md), [Namespaces](../05_Erweitert/01_Namensräume.md), [Klassen](../03_Funktionen/07_OOP.md) und andere umfangreichere Definitionen. Innerhalb längerer Funktionen können Leerzeilen verwendet werden, um unterschiedliche Verarbeitungsschritte optisch voneinander zu trennen.
 
 Zusammengehörige Anweisungen sollten dagegen nicht durch unnötige Leerzeilen auseinandergerissen werden.
+
+### 1.13.3.3 Zeilenlänge
+
+Eine Zeilenlänge von ungefähr 100 Zeichen sollte im Normalfall eingehalten werden. Längere Zeilen sind zulässig, wenn eine kompakte Darstellung im jeweiligen Kontext die bessere Lesbarkeit ermöglicht.
+
+Erst bei deutlich längeren Zeilen, beispielsweise ab ungefähr 140 Zeichen, sollte ein Compiler oder Linter einen Hinweis ausgeben. Solche Grenzwerte sind konfigurierbare Prüfparameter und keine Sprachregeln.
+
+Lange Ausdrücke und Verkettungen sollten an syntaktisch sinnvollen Stellen umgebrochen werden. Zusammengehörige Bestandteile sollten dabei möglichst nicht unnötig voneinander getrennt werden.
