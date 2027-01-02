@@ -154,3 +154,31 @@ Umfangreiche [Funktionssignaturen und Parameterlisten](../03_Funktionen/04_Argum
 Eine Aufteilung ist insbesondere dann sinnvoll, wenn die Signatur andernfalls die empfohlene Zeilenlänge deutlich überschreiten würde oder ihre Bestandteile nur schwer zu unterscheiden wären.
 
 Im Allgemeinen sollten die Parameter einer Funktion jedoch nicht unnötig auf mehrere Zeilen verteilt werden.
+
+### 1.13.3.12 Verkettungen und Ausdrücke
+
+Lange [Aufruf- und Member-Verkettungen](../03_Funktionen/09_Funktionsverkettung.md) sollten bei Bedarf über mehrere Zeilen verteilt werden. Zeilenumbrüche sollten dabei an Stellen erfolgen, an denen die logische Zusammengehörigkeit der einzelnen Bestandteile erhalten bleibt.
+
+Auch längere zusammengesetzte Ausdrücke sollten so formatiert werden, dass ihre Struktur und Verschachtelung unmittelbar nachvollziehbar sind. Die dabei zulässigen Zeilenumbrüche richten sich nach den Regeln zur Ausdrucksfortsetzung.
+
+### 1.13.3.13 Klammerung
+
+Überflüssige Klammern sollten vermieden werden, sofern sie keinen zusätzlichen Beitrag zur Lesbarkeit leisten. Klammern, die der eindeutigen Gruppierung oder der besseren Verständlichkeit eines Ausdrucks dienen, können dagegen bewusst verwendet werden.
+
+Insbesondere sollten Klammern nicht allein deshalb entfernt werden, weil die [Operatorpriorität](./09_Operatoren.md#192-priorität-der-operatoren) die Auswertung bereits eindeutig festlegt. Eine explizite Gruppierung kann das Verständnis erleichtern.
+
+### 1.13.3.14 Gruppierung von Definitionen und Imports
+
+Zusammengehörige Definitionen und [Imports](../06_Umgebung/02_Import_Export.md) sollten möglichst gruppiert angeordnet werden. Unabhängige Definitionen sollten nicht unnötig in einer einzigen Zeile zusammengefasst werden.
+
+Imports sollten übersichtlich gegliedert und innerhalb zusammengehöriger Gruppen möglichst einheitlich angeordnet werden. Die Gruppierung darf die festgelegte Ausführungs- und Namensauflösungssemantik nicht verändern.
+
+### 1.13.3.15 Kommentare
+
+[Kommentare](./12_Kommentare.md) sollten vor allem zusätzliche Informationen vermitteln, die sich nicht unmittelbar aus dem Quellcode ergeben. Sie sollten insbesondere den Zweck, die Hintergründe oder besondere Entscheidungen einer Implementierung erläutern, statt lediglich den unmittelbar erkennbaren Ablauf zu wiederholen.
+
+Kommentare sollten durch geeignete Abstände klar vom umgebenden Quellcode und voneinander unterscheidbar sein. Veraltete oder irreführende Kommentare sollten entfernt oder angepasst werden.
+
+### 1.13.3.16 Zahlenliterale
+
+Große [Zahlen](../02_Datenstrukturen/02_Zahlen.md) sollten möglichst gut lesbar dargestellt werden. Pulsar unterstützt für die jeweiligen Zahlentypen eine geeignete Schreibweise zur Gruppierung von Ziffern. Die dafür geltenden Schreibweisen sind im [Abschnitt zu Zahlensystemen](./07_Zahlensysteme.md) festgelegt.
