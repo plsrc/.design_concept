@@ -63,7 +63,7 @@ Weiterführende Informationen finden sich in den Abschnitten [4.6](../04_Kontrol
 
 ### 1.14.2.4 Definitionen und Namensräume
 
-Weitere Informationen zu Klassen in [Abschnitt 3.7](../03_Funktionen/07_OOP.md), zu Namensräumen in [5.1](../05_Erweitert/01_Namensräume.md) und -kontexten in [1.5](../01_Grundlagen/05_Scope.md).
+Weitere Informationen zu Klassen in [Abschnitt 3.7](../03_Funktionen/07_OOP.md), zu Namensräumen in [5.1](../05_Erweitert/01_Namensräume.md), -kontexten in [1.5](../01_Grundlagen/05_Scope.md), Enums in [2.10](../02_Datenstrukturen/10_Enums.md) und Typen in [5.10](../05_Erweitert/10_Typensystem.md).
 
 | Funktionswort | Beschreibung |
 |:-:|---|
@@ -76,6 +76,8 @@ Weitere Informationen zu Klassen in [Abschnitt 3.7](../03_Funktionen/07_OOP.md),
 | `namespace` | Deklaration eines Namensraums |
 | `self` | Aktueller Namensraum (bzw. Namenskontext) |
 | `global` | Globaler Namenskontext |
+| `enum` | Deklaration eines Aufzählungstyps |
+| `type` | Deklaration eines Alias-Typs |
 
 ### 1.14.2.5 Importe und Exporte
 
