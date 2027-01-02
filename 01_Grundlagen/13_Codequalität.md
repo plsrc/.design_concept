@@ -146,3 +146,11 @@ Die kompakte Schreibweise ist jedoch nicht grundsätzlich vorzuziehen, wenn eine
 [Blöcke](./05_Scope.md) mit wenigen und übersichtlichen Anweisungen sollten möglichst kompakt dargestellt werden. Umfangreichere Blöcke sollten mehrzeilig formatiert werden, damit ihre Struktur und Verarbeitungsschritte gut erkennbar bleiben.
 
 Die Entscheidung zwischen einzeiliger und mehrzeiliger Darstellung sollte sich an der tatsächlichen Komplexität und Lesbarkeit orientieren. Einzeilige und mehrzeilige Schreibweisen bleiben semantisch gleichwertig, sofern die Sprachregeln nichts anderes bestimmen.
+
+### 1.13.3.11 Funktionssignaturen und Parameterlisten
+
+Umfangreiche [Funktionssignaturen und Parameterlisten](../03_Funktionen/04_Argumente.md) können zur besseren Lesbarkeit über mehrere Zeilen verteilt werden. Dabei sollten die einzelnen Parameter übersichtlich angeordnet und einheitlich eingerückt werden.
+
+Eine Aufteilung ist insbesondere dann sinnvoll, wenn die Signatur andernfalls die empfohlene Zeilenlänge deutlich überschreiten würde oder ihre Bestandteile nur schwer zu unterscheiden wären.
+
+Im Allgemeinen sollten die Parameter einer Funktion jedoch nicht unnötig auf mehrere Zeilen verteilt werden.
