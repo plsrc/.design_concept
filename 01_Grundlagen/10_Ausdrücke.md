@@ -133,3 +133,29 @@ result : [
 ```
 
 Das Element führt zunächst beide Zuweisungen aus und liefert anschließend das Ergebnis der Berechnung.
+
+### 1.10.3.1 Segmentierung zusammengesetzter Ausdrücke
+
+Die Kommata legen die Grenzen der Elemente fest. Diese Trennung hat Vorrang vor der Interpretation einer enthaltenen Schreibweise als Mehrfachzuweisung. Soll eine Mehrfachzuweisung ein einzelnes Element bilden, muss sie entsprechend geklammert werden.
+
+Beispiel:
+
+```pulsar
+a : 42
+b <int>
+
+x : [ a, b : 42 ]
+x : [ ( a, b : 42 ) ]
+```
+
+Im ersten Ausdruck bilden `a` und `b : 42` zwei getrennte Elemente. Im zweiten Ausdruck bildet die geklammerte Mehrfachzuweisung ein einzelnes Element.
+
+Mehrzeilige Ausdrucksfortsetzungen verändern die Elementstruktur nicht und eröffnen keine zusätzlichen Blockebenen. Die dafür geltenden Regeln sind in [Abschnitt 1.4.7](./04_Blockmodell.md#147-fortgesetzte-ausdrücke) festgelegt.
+
+```pulsar
+a : [
+  1,
+  2,
+  calculate( 10, 20 )
+]
+```
