@@ -196,3 +196,18 @@ value : condition ? 42 : "Hallo"
 Der Ausdruck kann abhängig von der Bedingung einen `int`- oder einen `string`-Wert liefern. Sein inferierter Typ ist daher `int|string`.
 
 vgl. [1.6 Typsystem](./06_Typensystem.md)
+
+### 1.10.5.1 Zusammengesetzte Ausdrücke
+
+Dasselbe Prinzip gilt für verschachtelte Ausdrücke. Die möglichen Ergebnistypen eines enthaltenen Ausdrucks fließen in die Typbestimmung des übergeordneten Ausdrucks ein. Dadurch kann sich ein Union-Typ auch über mehrere Verschachtelungsebenen hinweg ergeben.
+
+```pulsar
+value : [
+  condition ? 42 : "Hallo",
+  anotherCondition ? true : 0
+]
+```
+
+Die möglichen Ergebnistypen der einzelnen Elemente werden entsprechend ihrer jeweiligen Konstruktion berücksichtigt. Die Typbestimmung des zusammengesetzten Ausdrucks baut auf diesen Ergebnissen auf.
+
+Im genannten Beispiel wird für `value` der Typ `arr<int|string|bool>` inferiert.
