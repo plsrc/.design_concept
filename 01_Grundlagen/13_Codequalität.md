@@ -112,3 +112,31 @@ result : a + b * c
 ```
 
 Der Compiler oder Linter sollte auf fehlende oder inkonsistente Abstände hinweisen. Die konkreten Abstandsregeln können für einzelne syntaktische Konstruktionen präzisiert werden.
+
+### 1.13.3.9 Kompakte Schreibweise
+
+Kürzere Ausdrucksformen sollten bevorzugt werden, wenn sie dieselbe Bedeutung verständlich und übersichtlich ausdrücken. Insbesondere einfache Bedingungen und Rückgabewerte sollten nicht unnötig in mehrere [Anweisungen](./10_Ausdrücke.md) aufgeteilt werden.
+
+Ein Ausdruck sollte möglichst direkt verwendet oder zurückgegeben werden, wenn er bereits den benötigten Wert und Typ liefert. Zusätzliche Vergleiche, [ternäre Ausdrücke](../04_Kontrollfluss/02_Bedingungen.md), Konvertierungen oder Zwischenschritte sind zu vermeiden, wenn sie weder die Semantik noch die Verständlichkeit verbessern.
+
+Beispielsweise liefert ein Vergleich bereits einen booleschen Wert. Ein ternärer Ausdruck, der diesen Wert lediglich erneut auf `true` oder `false` abbildet, ist daher überflüssig.
+
+Bevorzugt:
+
+```pulsar
+fn ( x <int> ) : x > 10
+```
+
+Unnötig umständlich:
+
+```pulsar
+fn ( x <int> ) : x > 10 ? true : false
+
+fn ( x <int> ) :
+  if x > 10 : return true
+  return false
+```
+
+Eine vergleichbare Vereinfachung gilt für [Rückgabewerte](../03_Funktionen/01_Auswertung.md): Wenn ein einzelner Ausdruck bereits das gewünschte Ergebnis liefert, sollte er nicht ohne zusätzlichen Nutzen in eine mehrzeilige [Kontrollflussstruktur](../04_Kontrollfluss/01_Kontrollfluss.md) aufgeteilt werden.
+
+Die kompakte Schreibweise ist jedoch nicht grundsätzlich vorzuziehen, wenn eine ausführlichere Darstellung die Verständlichkeit verbessert oder wenn einzelne Schritte bewusst sichtbar gemacht werden sollen. Lesbarkeit und semantische Eindeutigkeit haben Vorrang vor einer möglichst geringen Anzahl an Zeilen oder Zeichen. Eine Vereinfachung darf insbesondere keine Änderung des Ergebnistyps, des Auswertungsverhaltens oder möglicher [Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md) verursachen.
