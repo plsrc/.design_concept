@@ -182,3 +182,23 @@ Die expliziten Rückgaben sind erforderlich, weil `if` und `else` [Kontrollfluss
 Rekursion erfordert somit keine besondere Selbstreferenzregel und kein implizites `this` oder `self`. Sie ergibt sich unmittelbar aus der verzögerten Auswertung und der gewöhnlichen Namensauflösung.
 
 Diese Eigenschaft gilt für entsprechend verzögert definierte Blöcke. Kontrollflussstrukturen werden dagegen unmittelbar ausgewertet und folgen nicht diesem Modell.
+
+## 1.5.7 Qualifizierte Namenskontexte
+
+Neben gewöhnlichen lexikalischen Scopes existieren eigenständige Namenskontexte. Auch der Top-Level-Scope eines Moduls bildet einen solchen Namenskontext. Weitere Namenskontexte können innerhalb eines Moduls entstehen und jeweils eigene Definitionen enthalten.
+
+Definitionen innerhalb eines Namenskontexts können über einen qualifizierten Namenspfad angesprochen werden. Dabei werden die Namen der beteiligten Kontexte durch Punkte voneinander getrennt.
+
+Beispielsweise:
+
+```pulsar
+a.b.c.add()
+```
+
+Gleichlautende Namen in unterschiedlichen Namenskontexten stellen kein Shadowing dar, da sie über ihre jeweiligen Kontexte eindeutig unterschieden werden.
+
+Auch [Dateimodule](../06_Umgebung/03_Dateimodule.md) besitzen jeweils einen eigenen Top-Level-Namenskontext. Beim gewöhnlichen [Modulimport](../06_Umgebung/02_Import_Export.md) wird dieser Namenskontext unter dem lokalen Importnamen im TL-Scope des importierenden Moduls eingebunden. Die exportierten Definitionen werden anschließend über diesen lokalen Importnamen angesprochen. Der lokale Name ergibt sich aus dem letzten Bestandteil der Importquelle oder wird ausdrücklich über einen Alias festgelegt.
+
+Bei einem Elementimport werden ausschließlich die ausdrücklich ausgewählten Definitionen als eigenständige Namen im TL-Scope eingebunden. Der Name des übergeordneten Moduls wird dabei nicht reserviert. Ein globaler Import bindet dagegen sämtliche exportierten Definitionen unmittelbar unter ihren jeweiligen Namen im TL-Scope ein.
+
+Die konkreten Regeln für Modulimporte, Elementimporte, globale Importe und die daraus entstehende Namensreservierung sind in [Abschnitt 6.2](../06_Umgebung/02_Import_Export.md) festgelegt. Die Regeln für die Entstehung, Verschachtelung und Sichtbarkeit von Namenskontexten werden in [Abschnitt 5.1](../05_Erweitert/01_Namensräume.md) näher beschrieben.
