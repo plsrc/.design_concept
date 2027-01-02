@@ -86,3 +86,29 @@ Die tatsächliche Dateilänge allein ist jedoch kein Qualitätsmaßstab. Umfangr
 [Funktionssignaturen](../03_Funktionen/04_Argumente.md) sollten eine überschaubare Anzahl an Parametern besitzen. Eine übermäßig große Anzahl kann die Verwendung und Verständlichkeit einer Funktion erschweren.
 
 Ein Compiler oder Linter kann bei auffällig umfangreichen Parameterlisten einen Hinweis ausgeben. Die Bewertung sollte nicht ausschließlich anhand einer festen Grenze erfolgen, sondern auch den jeweiligen Kontext berücksichtigen. Zusammengehörige Parameter können beispielsweise eine eigene zusammengesetzte Datenstruktur rechtfertigen, sofern diese dadurch tatsächlich verständlicher wird.
+
+### 1.13.3.8 Leerzeichen und Abstände
+
+Leerzeichen sollten entsprechend der vorgesehenen Schreibweise der jeweiligen Sprachkonstruktionen verwendet werden. Insbesondere sollten Funktionsdefinitionen, Funktionsaufrufe, Doppelpunkte, [Operatoren](./09_Operatoren.md) und Klammern einheitlich formatiert sein.
+
+Zwischen dem Funktionsschlüsselwort und der öffnenden Klammer einer Funktionsdefinition sollte ein Leerzeichen stehen. Auch um Doppelpunkte und binäre Operatoren sollten die vorgesehenen Abstände eingehalten werden.
+
+Innerhalb von Klammern sollten öffnende und schließende Begrenzungen durch die vorgesehenen Leerzeichen vom jeweiligen Inhalt getrennt werden. Dies betrifft insbesondere runde, eckige und geschweifte Klammern, jedoch nicht die [Typangaben](./06_Typensystem.md).
+
+Binäre Operatoren sollten auf beiden Seiten von Leerzeichen umgeben sein. Bei unären Operatoren sollte dagegen kein zusätzliches Leerzeichen zwischen Operator und Operand stehen.
+
+Beispiele:
+
+```pulsar
+fn ( x <int> ) : x + 10
+
+result : calculate( a, b )
+
+value : condition ? first : second
+
+counter++
+
+result : a + b * c
+```
+
+Der Compiler oder Linter sollte auf fehlende oder inkonsistente Abstände hinweisen. Die konkreten Abstandsregeln können für einzelne syntaktische Konstruktionen präzisiert werden.
