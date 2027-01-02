@@ -21,3 +21,18 @@ Dabei gelten folgende Grundsätze:
 - **Angemessene Modularität:** Funktionalität soll sinnvoll abgegrenzt werden, ohne eine unnötig kleinteilige Struktur zu erzwingen.
 
 Diese Grundsätze können miteinander in Konflikt stehen. Ihre Bewertung muss deshalb den jeweiligen Kontext berücksichtigen. Keine einzelne Kennzahl und keine isolierte Konvention kann die Qualität eines Programms vollständig bestimmen.
+
+## 1.13.2 Verbindliche Formatierungsregeln
+
+Verbindliche Formatierungsregeln sind Bestandteil der sprachlichen Konformität, sofern sie ausdrücklich durch die Sprachspezifikation festgelegt sind. Ihre Verletzung wird entsprechend der jeweils geltenden lexikalischen und syntaktischen Regeln diagnostiziert.
+
+Dieser Abschnitt führt solche Regeln nicht unabhängig von den dafür zuständigen Sprachkapiteln erneut ein. Insbesondere gelten die dort festgelegten Vorgaben zur Zeilenstruktur, Einrückung, Blockbildung und Fortsetzung von Ausdrücken unverändert.
+
+Für die Formatierung gelten insbesondere folgende Anforderungen:
+
+- Leerzeilen enthalten keine Leerzeichen oder sonstigen Whitespace-Zeichen.
+- Am Ende einer Quelltextzeile befinden sich keine überflüssigen Leerzeichen oder Whitespace-Zeichen.
+- Tabulatorzeichen sind außerhalb von Stringliteralen unzulässig, soweit keine ausdrücklich definierte Ausnahme besteht.
+- Die Trennung von Elementen zusammengesetzter Konstruktionen richtet sich nach den jeweiligen syntaktischen Regeln. Ein abschließendes Komma ist nur zulässig, wenn die betreffende Sprachkonstruktion es ausdrücklich erlaubt.
+
+Die verbindlichen Regeln zur Block- und Zeilenstruktur sind in [Abschnitt 1.4](./1.4_Blockmodell.md) festgelegt.
