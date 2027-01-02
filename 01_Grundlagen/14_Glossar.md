@@ -21,3 +21,28 @@ Details werden in den Abschnitten [1.10](./10_Ausdrücke.md), [2.1](../02_Datens
 | `null` | Ausdrücklich vorhandener Nullwert |
 | `undefined` | Nicht definierter Wert |
 | `void` | Fehlender regulärer Rückgabewert |
+
+### 1.14.2.2 Kontrollfluss
+
+Die genannten Funktionswörter werden in [4.1](../04_Kontrollfluss/01_Kontrollfluss.md) bis [4.6](../04_Kontrollfluss/06_Exceptions.md) erläutert.
+
+| Funktionswort | Beschreibung |
+|:-:|---|
+| `if` | Bedingte Ausführung |
+| `elif` | Weitere Bedingung |
+| `else` | Alternativer Ausführungszweig |
+| `switch` | Mehrfachverzweigung anhand eines Wertes |
+| `case` | Einzelfall einer Mehrfachverzweigung |
+| `default` | Standardfall einer Mehrfachverzweigung |
+| `match` | Musterbasierte Verzweigung |
+| `while` | Bedingungsgesteuerte Schleife |
+| `do while` | Nachbedingungsgesteuerte Schleife |
+| `for` | Zählschleife oder Iteration |
+| `for of` | Iteration über Werte |
+| `for in` | Iteration über Schlüssel |
+| `by` | Schrittweite für Schleifen |
+| `each` | Elementweise Iteration |
+| `break` | Vorzeitiger Schleifenabbruch |
+| `continue` | Fortsetzung mit nächster Iteration |
+| `return` | Rückkehr aus einer Funktion |
+| `yield` | Übergabe eines Generatorwertes |
