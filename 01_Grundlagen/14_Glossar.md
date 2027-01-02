@@ -96,8 +96,9 @@ Weiter Informationen finden sich u.a. in den Abschnitten [3.7](../03_Funktionen/
 | `private` | Ausschließlich intern zugänglich |
 | `protected` | Für abgeleitete Definitionen zugänglich |
 | `readonly` | Schreibgeschützter Zugriff |
-| `delete` | Entfernen einer Definition oder Eigenschaft |
+| `namespace` | Definition eines Namensraums |
 | `lazy` | Verzögerte Auswertung |
+| `delete` | Entfernen einer Definition oder Eigenschaft |
 
 ### 1.14.2.7 Funktionsmodifikatoren
 
