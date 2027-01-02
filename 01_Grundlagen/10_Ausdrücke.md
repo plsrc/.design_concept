@@ -24,3 +24,9 @@ Ausdrücke können beliebig miteinander kombiniert werden. So kann beispielsweis
 ```pulsar
 result : calculate( a + b, c * 2 ) / 5
 ```
+
+## 1.10.2 Ausdrücke als Anweisungen
+
+Nicht jeder Ausdruck darf eigenständig als Anweisung verwendet werden. Voraussetzung dafür ist, dass der Ausdruck selbst oder mindestens einer seiner Bestandteile [Seiteneffektpotenzial](../05_Erweitert/06_Seiteneffekte.md) besitzt.
+
+Diese Regel ermöglicht es, neben Zuweisungen und Aufrufen auch komplexere Ausdrücke als Anweisungen zu verwenden, sofern sie eine potenziell wirksame Operation enthalten. Reine Berechnungen und Zugriffe ohne Seiteneffektpotenzial sind dagegen keine zulässigen eigenständigen Anweisungen.
