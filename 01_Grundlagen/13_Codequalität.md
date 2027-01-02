@@ -46,3 +46,11 @@ Konventionen beschreiben empfohlene Schreibweisen und Formatierungsmuster, die e
 Für Namen und Bezeichner sollten die in den dafür vorgesehenen Abschnitten festgelegten [Schreibkonventionen](./02_Namenskonventionen.md) eingehalten werden. Abweichungen können durch statische Prüfungen erkannt werden, sofern eine eindeutige Bewertung möglich ist.
 
 Die Schreibweise eines Namens sollte insbesondere dessen Zweck und Rolle im jeweiligen Kontext erkennen lassen. Abkürzungen und sehr allgemeine Bezeichnungen sollten nur verwendet werden, wenn ihre Bedeutung im Kontext eindeutig ist.
+
+### 1.13.3.2 Zeilenumbrüche und Leerzeilen
+
+Eine Quelldatei sollte mit einem Zeilenumbruch enden und nicht mit einer Leerzeile beginnen.
+
+Zwischen eigenständigen Definitionen sollten Leerzeilen stehen, sofern dies die Abgrenzung und Lesbarkeit verbessert. Dies betrifft insbesondere [Funktionen](../03_Funktionen/03_Funktionen.md), [Namespaces](../05_Erweitert/01_Namensräume.md), [Klassen](../03_Funktionen/07_OOP.md) und andere umfangreichere Definitionen. Innerhalb längerer Funktionen können Leerzeilen verwendet werden, um unterschiedliche Verarbeitungsschritte optisch voneinander zu trennen.
+
+Zusammengehörige Anweisungen sollten dagegen nicht durch unnötige Leerzeilen auseinandergerissen werden.
