@@ -140,3 +140,9 @@ fn ( x <int> ) :
 Eine vergleichbare Vereinfachung gilt für [Rückgabewerte](../03_Funktionen/01_Auswertung.md): Wenn ein einzelner Ausdruck bereits das gewünschte Ergebnis liefert, sollte er nicht ohne zusätzlichen Nutzen in eine mehrzeilige [Kontrollflussstruktur](../04_Kontrollfluss/01_Kontrollfluss.md) aufgeteilt werden.
 
 Die kompakte Schreibweise ist jedoch nicht grundsätzlich vorzuziehen, wenn eine ausführlichere Darstellung die Verständlichkeit verbessert oder wenn einzelne Schritte bewusst sichtbar gemacht werden sollen. Lesbarkeit und semantische Eindeutigkeit haben Vorrang vor einer möglichst geringen Anzahl an Zeilen oder Zeichen. Eine Vereinfachung darf insbesondere keine Änderung des Ergebnistyps, des Auswertungsverhaltens oder möglicher [Seiteneffekte](../05_Erweitert/06_Seiteneffekte.md) verursachen.
+
+### 1.13.3.10 Einzeilige und mehrzeilige Blöcke
+
+[Blöcke](./05_Scope.md) mit wenigen und übersichtlichen Anweisungen sollten möglichst kompakt dargestellt werden. Umfangreichere Blöcke sollten mehrzeilig formatiert werden, damit ihre Struktur und Verarbeitungsschritte gut erkennbar bleiben.
+
+Die Entscheidung zwischen einzeiliger und mehrzeiliger Darstellung sollte sich an der tatsächlichen Komplexität und Lesbarkeit orientieren. Einzeilige und mehrzeilige Schreibweisen bleiben semantisch gleichwertig, sofern die Sprachregeln nichts anderes bestimmen.
