@@ -105,3 +105,31 @@ fn()
 Der Aufruf ist als eigenständige Anweisung zulässig, obwohl sein Ergebnis verworfen wird. Ob die Funktion tatsächlich eine Zustandsänderung verursacht, ist für diese Zulässigkeit nicht entscheidend.
 
 Ein [Compiler](../07_Ökosystem/01_Compilerarchitektur.md) kann nachweislich wirkungslose Auswertungen optimieren oder entsprechende Hinweise ausgeben.
+
+## 1.10.3 Zusammengesetzte Ausdrücke
+
+Zusammengesetzte Ausdrücke bestehen aus mehreren Elementen, die gemeinsam einen übergeordneten Ausdruck bilden. Die einzelnen Elemente werden durch Kommata voneinander getrennt und können jeweils eigenständige Ausdrücke oder Blöcke enthalten.
+
+Jedes Element eines zusammengesetzten Ausdrucks ist ein Block. Für diese Blöcke gelten die allgemeinen Regeln aus [Abschnitt 1.4](./04_Blockmodell.md). Insbesondere bestimmen diese Regeln, welchen Wert ein Element zum umgebenden Ausdruck beiträgt.
+
+Ein Element kann aus einer einzelnen Anweisung oder aus mehreren Anweisungen bestehen. Dadurch können innerhalb eines zusammengesetzten Ausdrucks auch mehrere Verarbeitungsschritte ausgeführt werden, bevor das jeweilige Element sein Ergebnis liefert.
+
+Beispiel:
+
+```pulsar
+result : [ 10, 20, calculate( 10, 20 ) ]
+```
+
+Die drei Elemente werden getrennt ausgewertet. Das Ergebnis jedes Elements geht entsprechend der jeweiligen Konstruktion in den zusammengesetzten Ausdruck ein.
+
+Auch ein Block mit mehreren Anweisungen kann ein Element bilden:
+
+```pulsar
+result : [
+  a : 10
+  b : 20
+  return a + b
+]
+```
+
+Das Element führt zunächst beide Zuweisungen aus und liefert anschließend das Ergebnis der Berechnung.
