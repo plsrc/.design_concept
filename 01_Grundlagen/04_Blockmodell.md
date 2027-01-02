@@ -10,7 +10,7 @@ Für sämtliche Blöcke gelten dieselben grundlegenden syntaktischen Regeln. Ihr
 
 ### 1.4.1.1 Blockarten
 
-Pulsar unterscheided grundsätzlich zwischen zwei Arten von Konstruktionen:
+Pulsar unterscheided grundsätzlich zwischen zwei Blockarten:
 
 - **Wertbildende Konstruktionen:** Sie erzeugen einen Wert oder übernehmen das Ergebnis ihres Blocks. Dazu gehören insbesondere [Variablen- und Konstantendefinitionen](../03_Funktionen/02_Variablen.md), [Funktionen](../03_Funktionen/03_Funktionen.md) und Methoden, `match`, der ternäre Operator sowie `each`.
 - **Kontrollflusskonstruktionen:** Sie steuern die Ausführung und deren Ablauf, erzeugen aber selbst keine implizite Rückgabe. Dazu gehören insbesondere `if` und `else`, `switch`, `try` mit `catch` und `finally` sowie Schleifenkonstruktionen wie `while` und `for`.
